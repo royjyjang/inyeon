@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const elements = ['Wood','Fire','Earth','Metal','Water'];
-  const colors = ['#a9bfa2','#e2a498','#e0c58a','#cdc8c0','#9db2c6'];
+  const colors = ['#8fd8a7','#f7a8c6','#ffe45f','#c8b6fa','#91c9f9'];
   const oldTone = ['#8fd8a7','#f7a8c6','#ffe45f','#c8b6fa','#91c9f9'], deep=['#8ba083','#c4877c','#c2a66c','#aea9a1','#7f95aa'];
   const stems = ['Great Tree','Climbing Vine','Sun','Candle','Mountain','Garden','Sword','Jewel','Ocean','Rain'];
   const korean = ['큰나무','덩굴','태양','촛불','산','정원','칼','보석','바다','비'];
@@ -174,7 +174,7 @@
       const svg=root.querySelector('.portrait svg');
       svg.setAttribute('viewBox','-130 -140 260 240');
       const stars=[...svg.children].filter(n=>n.localName==='g'&&n.getAttribute('fill')==='#fff'&&n.children.length===2).pop();if(stars)stars.remove();
-      const soft={'#ffb3c8':'#eabfb6','#ffc6d6':'#eabfb6','#ff8fab':'#e6b0a6','#fff':'#f8f4ea','#ffffff':'#f8f4ea','#fff4ea':'#f8f4ea','#d1ba4d':deep[index],'#76a4cc':deep[index]};
+      const soft={'#ffb3c8':'#eabfb6','#ffc6d6':'#eabfb6','#ff8fab':'#e6b0a6','#fff':'#f8f4ea','#ffffff':'#f8f4ea','#fff4ea':'#f8f4ea'};
       svg.querySelectorAll('*').forEach(n=>{
         const f=(n.getAttribute('fill')||'').toLowerCase(),s=(n.getAttribute('stroke')||'').toLowerCase(),w=parseFloat(n.getAttribute('stroke-width'));
         if(f==='#1d1a2b')n.setAttribute('fill','#3e2723');else if(f===oldTone[index])n.setAttribute('fill',colors[index]);else if(soft[f])n.setAttribute('fill',soft[f]);
