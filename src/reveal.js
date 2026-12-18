@@ -156,14 +156,7 @@
       ${options.demo?'<div class="options">'+elements.map((e,i)=>'<button aria-pressed="'+(i===index)+'">'+e+'</button>').join('')+'</div>':''}</div></section>`;
       const svg=root.querySelector('.portrait svg');
       svg.setAttribute('viewBox','-130 -140 260 240');
-      const stars=[...svg.children].filter(n=>n.localName==='g'&&n.getAttribute('fill')==='#fff'&&n.children.length===2).pop();if(stars)stars.remove();
-      const soft={};
-      svg.querySelectorAll('*').forEach(n=>{
-        const f=(n.getAttribute('fill')||'').toLowerCase(),s=(n.getAttribute('stroke')||'').toLowerCase(),w=parseFloat(n.getAttribute('stroke-width'));
-        if(f==='#1d1a2b')n.setAttribute('fill','#3e2723');else if(f===oldTone[index])n.setAttribute('fill',colors[index]);else if(soft[f])n.setAttribute('fill',soft[f]);
-        if(s==='#1d1a2b')n.setAttribute('stroke','#3e2723');
-        if(w)n.setAttribute('stroke-width',Math.max(1.2,w*.5).toFixed(2));
-      });
+
       const eyes=[...svg.children].filter(node=>['ellipse','circle'].includes(node.localName)&&Math.abs(+node.getAttribute('cx'))>=28&&Math.abs(+node.getAttribute('cx'))<=43&&+node.getAttribute('cy')>=10&&+node.getAttribute('cy')<=36);
       if(eyes.length){
         const group=document.createElementNS(svg.namespaceURI,'g');

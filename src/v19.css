@@ -286,3 +286,24 @@ body.v20t #f details.more label{text-transform:none!important;letter-spacing:0!i
 @keyframes bl19{40%,60%{transform:scaleY(.08)}}
 .tilt19{animation:tl19 3.2s ease-in-out .4s infinite}
 @keyframes tl19{0%,100%{transform:rotate(0) translateY(0)}50%{transform:rotate(-2.5deg) translateY(-2px)}}
+
+/* v31 editorial card (A) */
+.pc19.pcA{background:#fffdf9;color:#3e2723;box-shadow:0 0 0 1px #3e27231a,0 18px 36px -20px #3e272366}
+.pcA .meta{top:4.4%;left:7.2%;right:7.2%;display:flex!important;flex-direction:row!important;justify-content:space-between!important;align-items:center!important}
+.pcA .sq{width:6.4cqw;height:6.4cqw;border-radius:1cqw;background:#c8402f;color:#fffdf9;font:800 2.4cqw/1.05 PKR,Pretendard,sans-serif;font-style:normal;display:grid;place-items:center;text-align:center;padding-top:.3cqw}
+.pcA .serial{font:600 2.7cqw/1 Pretendard,Rubik,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.pcA .win{position:absolute;left:19.5%;right:19.5%;top:13.4%;height:48.7%;border-radius:30.5cqw 30.5cqw 1.4cqw 1.4cqw;overflow:hidden;background:var(--c);background:linear-gradient(color-mix(in srgb,var(--c) 62%,#fff),var(--c))}
+.pcA .win .ch{position:absolute;left:-6%;width:112%;top:16%;aspect-ratio:auto}
+.pcA .win .ch svg{width:100%!important;height:auto!important;display:block;overflow:visible}
+.pcA .nm{top:65.5%;bottom:auto;height:13%;display:flex;align-items:center;justify-content:center;gap:.22em;font-family:var(--disp);line-height:1}
+.pcA .kr{position:absolute;top:79.6%;left:0;right:0;text-align:center;font:400 3.6cqw/1 PKR,Pretendard,sans-serif;letter-spacing:.5em;text-indent:.5em;opacity:.75}
+.pcA .ed{bottom:4.4%;left:7.2%;right:7.2%;border-top:1px solid #3e272355;font:600 2.7cqw/1 Pretendard,Rubik,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.pcA .rose{display:none}
+#tcard .pcn{display:none}
+.v19stage{display:grid;place-items:center}
+.v19stage .who{width:min(40vw,176px);transform:rotate(-3deg);transition:opacity .35s,transform .35s}
+.v19stage .who.out{opacity:0;transform:rotate(-3deg) translateY(8px)}
+.v19stage .who .pc19{width:100%;margin:0;transform:none}
+.v19stage .sky{display:none}
+
+.spk19{display:none!important}

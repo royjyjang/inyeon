@@ -1,3 +1,4 @@
+(function(){var raw=window.__CHARF;if(!raw||raw.__v31)return;var f=function(el,b,bg){var s=raw(el,b,bg);s=s.replace(/<g fill="#fff" stroke="#1d1a2b" stroke-width="4" stroke-linejoin="round">[\s\S]*?<\/g>/,"");s=s.replace(/stroke-width="([\d.]+)"/g,function(m,w){return 'stroke-width="'+Math.max(1.6,w*.55).toFixed(2)+'"'});return s.replace(/#1d1a2b/g,"#3e2723")};f.__v31=1;window.__CHARF=f})();
 window.__FOIL=function(P){var TRI=function(b){return b%4},PEACH={0:9,2:3,1:6,3:0},NOBLE=[[1,7],[0,8],[11,9],[11,9],[1,7],[0,8],[1,7],[2,6],[5,3],[5,3]];
  var ds=P.day[0],db=P.day[1],tri=[TRI(P.year[1]),TRI(db)];
  var pc=["year","month","hour"].filter(function(k){return P[k]&&tri.some(function(t){return PEACH[t]===P[k][1]})}).length;
@@ -14,9 +15,10 @@ var ELS=["Wood","Wood","Fire","Fire","Earth","Earth","Metal","Metal","Water","Wa
 function rose(){var s='';[0,45,90,135].forEach(function(b){for(var k=0;k<9;k++){var a=b-9+k*2.25;s+='<ellipse rx="'+(60.8+k*1.55).toFixed(2)+'" ry="'+(171.6-k*1.4).toFixed(1)+'" transform="rotate('+a+')"/>'}});return '<svg class="rose" viewBox="-180 -180 360 360" fill="none" stroke="currentColor" stroke-width=".85" aria-hidden="true">'+s+'</svg>'}
 var ROSE=rose();
 function nameHTML(t){t=String(t||"").replace(/^The /,"");var w=t.split(" ");var last=w.pop();return (w.length?w.join(" ")+" ":"")+"<em>"+last+"</em>"}
-window.__PC=function(r,el){var ds=r.ds,b=r.P.day[1];el=el||ELS[ds];
- var fo=window.__FOIL?__FOIL(r.P):null,fi=fo&&__FOILINFO[fo];
- return '<div class="pc pc19 e19-'+el+(fo?' foil foil-'+fo:'')+'" style="--c:'+COL[el]+'"><div class="meta"><svg aria-hidden="true"><use href="#seal"/></svg>'+(fi?'<span class="ftag">✦ '+fi[0]+'</span>':'')+'<span class="serial">No. '+String(r.bnum).padStart(3,"0")+' / 060</span></div>'+ROSE+'<div class="ch">'+(window.__CHARF?__CHARF(el,b,false):'')+'</div><div class="nm">'+nameHTML(r.btype)+'</div><div class="ed"><b>INYEON</b><span class="kr" lang="ko">'+KN[ds]+AK[b]+'</span><span>'+(ds%2?"Yin":"Yang")+' '+el+'</span></div>'+(fo?'<i class="sheen"></i>':'')+'</div>'};
+window.__PC=function(r,el,o){var ds=r.ds,b=r.P.day[1];el=el||ELS[ds];
+ var fo=!(o&&o.plain)&&window.__FOIL?__FOIL(r.P):null,fi=fo&&__FOILINFO[fo];
+ var nm=String(r.btype||"").replace(/^The /,""),fz=Math.min(15.5,190/(nm.length+1)).toFixed(2);
+ return '<div class="pc pc19 pcA e19-'+el+(fo?' foil foil-'+fo:'')+'" style="--c:'+COL[el]+'"><div class="meta"><i class="sq" aria-hidden="true">인<br>연</i>'+(fi?'<span class="ftag">✦ '+fi[0]+'</span>':'')+'<span class="serial">No. '+String(r.bnum).padStart(3,"0")+' / 060</span></div><div class="win"><div class="ch">'+(window.__CHARF?__CHARF(el,b,false):'')+'</div></div><div class="nm" style="font-size:'+fz+'cqw">'+nameHTML(r.btype)+'</div><div class="kr" lang="ko">'+KN[ds]+AK[b]+'</div><div class="ed"><span>INYEON</span><span>'+(ds%2?"Yin":"Yang")+' '+el+'</span></div>'+(fo?'<i class="sheen"></i>':'')+'</div>'};
 function setMe(el){document.documentElement.style.setProperty("--me",COL[el]||COL.Wood)}
 function ready(fn){document.readyState!="loading"?fn():document.addEventListener("DOMContentLoaded",fn)}
 ready(function(){
@@ -29,11 +31,11 @@ ready(function(){
  var sb=document.querySelector("#f button[type=submit]");if(sb&&!document.querySelector(".priv19")){var pv=document.createElement("p");pv.className="priv19";pv.textContent="Your birthday stays on your device.";sb.insertAdjacentElement("afterend",pv)}
  // stage
  var f=$("f");if(f&&!document.querySelector(".v19stage")){var st=document.createElement("div");st.className="v19stage";st.setAttribute("aria-hidden","true");
-  st.innerHTML='<svg class="sky" viewBox="0 0 340 224" fill="none" stroke="currentColor" stroke-width=".85"><g transform="translate(170 112) rotate(-19)"><ellipse rx="166" ry="61"/><ellipse rx="166" ry="61" transform="rotate(28)"/><circle cx="166" r="4" fill="currentColor"/><circle cx="-101" cy="48.4" r="3.2" fill="currentColor"/><circle cx="-141" cy="-32.2" r="3.2" fill="#f8f5ec"/></g></svg><div class="who"></div><span class="fig cap19"></span><span class="vert cap19"></span>';
+  st.innerHTML='<div class="who"></div><span class="fig cap19"></span><span class="vert cap19"></span>';
   f.parentNode.insertBefore(st,f);
   var who=st.querySelector(".who"),fig=st.querySelector(".fig"),vert=st.querySelector(".vert");
   var order=[];for(var i=0;i<60;i++)order.push(i);order.sort(function(){return Math.random()-.5});
-  var k=0;function show(){var n=order[k++%60],ds=n%10,b=n%12,el=ELS[ds];who.innerHTML=window.__CHARF?__CHARF(el,b,false):"";fig.innerHTML="No. "+String(n+1).padStart(3,"0")+" &nbsp;·&nbsp; "+EN[ds]+" "+AN[b];vert.innerHTML="";}
+  var k=0;function show(){var n=order[k++%60],ds=n%10,b=n%12,el=ELS[ds];who.innerHTML=window.__PC?__PC({ds:ds,P:{day:[0,b]},bnum:((6*ds-5*b)%60+60)%60+1,btype:EN[ds]+" "+AN[b]},el,{plain:1}):"";fig.innerHTML="No. "+String(n+1).padStart(3,"0")+" &nbsp;·&nbsp; "+EN[ds]+" "+AN[b];vert.innerHTML="";}
   show();var red=matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(!red)setInterval(function(){if(document.body.classList.contains("hasR")||document.hidden)return;who.classList.add("out");setTimeout(function(){show();who.classList.remove("out")},350)},2400);
  }
