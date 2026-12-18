@@ -35,7 +35,7 @@
   .shadow{position:absolute;left:8%;right:8%;bottom:-6%;height:9%;border-radius:50%;background:#3e2723;filter:blur(18px);opacity:.3}
   .card{width:min(75vw,320px,39vh);width:min(75vw,320px,39dvh);aspect-ratio:.69;position:relative;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform;cursor:grab}
   .face{color:#3e2723;box-shadow:0 1px 0 #fff inset,0 0 0 1px #3e27231a!important;container-type:inline-size;position:absolute;inset:0;border-radius:6%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--tone);box-shadow:inset 0 0 0 1px #ffffff40,inset 0 -2px 3px #0000001f}
-  .front{background:#fffdf9}.front .grain{opacity:.4}.back{transform:rotateY(180deg);background:#fffdf9;display:grid;place-items:center}
+  .front{background:var(--tone)}.front .grain{opacity:.4}.back{transform:rotateY(180deg);background:#fffdf9;display:grid;place-items:center}
   .back:before{content:'';position:absolute;inset:4%;border:1px solid #cbbfab;border-radius:4cqw}
   .back .mini{position:absolute;bottom:10%;letter-spacing:.35em}
   .back .emb{width:30%;opacity:.2;filter:grayscale(1)}
@@ -48,7 +48,7 @@
   .thread .bow{transition:transform .55s cubic-bezier(.5,0,1,.6),opacity .4s .12s;transform-box:fill-box;transform-origin:center}
   .loose .thread path{stroke-dashoffset:1;opacity:0}
   .loose .thread .bow{stroke-dashoffset:0;transform:translateY(120px) rotate(14deg);opacity:0}
-  .win{position:absolute;left:19.5%;right:19.5%;top:13.4%;height:48.7%;border-radius:30.5cqw 30.5cqw 1.4cqw 1.4cqw;overflow:hidden;background:var(--tone);background:linear-gradient(color-mix(in srgb,var(--tone) 65%,#f5f1e6),color-mix(in srgb,var(--tone) 90%,#f5f1e6))}
+  .win{position:absolute;left:19.5%;right:19.5%;top:13.4%;height:48.7%;border-radius:30.5cqw 30.5cqw 1.4cqw 1.4cqw;overflow:hidden;background:var(--tone);background:linear-gradient(color-mix(in srgb,var(--tone) 22%,#fff),color-mix(in srgb,var(--tone) 42%,#fff));box-shadow:inset 0 0 0 1px #3e27231f}
   .portrait{position:absolute;left:-6%;width:112%;top:16%;animation:rise 5s ease-in-out infinite}
   .portrait svg{width:100%;height:auto;display:block;overflow:visible}
   @keyframes rise{50%{translate:0 -1.5%}}
