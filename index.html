@@ -1671,7 +1671,8 @@ window.__DRAWN={sheet,toHangul};
 (() => {
   'use strict';
   const elements = ['Wood','Fire','Earth','Metal','Water'];
-  const colors = ['#8fd8a7','#f7a8c6','#ffe45f','#c8b6fa','#91c9f9'];
+  const colors = ['#a9bfa2','#e2a498','#e0c58a','#cdc8c0','#9db2c6'];
+  const oldTone = ['#8fd8a7','#f7a8c6','#ffe45f','#c8b6fa','#91c9f9'], deep=['#8ba083','#c4877c','#c2a66c','#aea9a1','#7f95aa'];
   const stems = ['Great Tree','Climbing Vine','Sun','Candle','Mountain','Garden','Sword','Jewel','Ocean','Rain'];
   const korean = ['큰나무','덩굴','태양','촛불','산','정원','칼','보석','바다','비'];
   const animals = 'Rat Ox Tiger Rabbit Dragon Snake Horse Goat Monkey Rooster Dog Pig'.split(' ');
@@ -1690,7 +1691,7 @@ window.__DRAWN={sheet,toHangul};
     }
   }
   const css=`
-  :host{display:block;--paper:#341f28;--ink:#f5f1e6;font:15px Pre,Rubik,Arial,sans-serif;color:var(--ink)}
+  :host{display:block;--paper:#1b1816;--ink:#f5f1e6;font:15px Pre,Rubik,Arial,sans-serif;color:var(--ink)}
   *{box-sizing:border-box}button{color:inherit;background:none;border:0;cursor:pointer;font:inherit;min-height:44px;padding:0 9px}
   button:focus-visible{outline:2px solid;outline-offset:2px}
   .scene{isolation:isolate;position:relative;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh;min-height:410px;background:var(--paper);padding:max(8px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom))}
@@ -1704,7 +1705,7 @@ window.__DRAWN={sheet,toHangul};
   .shadow{position:absolute;left:6%;right:6%;bottom:-8%;height:10%;border-radius:50%;background:#0a0408;filter:blur(16px);opacity:.55}
   .card{width:min(75vw,320px,39vh);width:min(75vw,320px,39dvh);aspect-ratio:.69;position:relative;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform;cursor:grab}
   .face{color:#3e2723;container-type:inline-size;position:absolute;inset:0;border-radius:6%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--tone);box-shadow:inset 0 0 0 1px #ffffff40,inset 0 -2px 3px #0000001f}
-  .front .grain{opacity:.22}.back{transform:rotateY(180deg);background:#f5f1e6;display:grid;place-items:center}
+  .front{background:#f5f1e6}.front .grain{opacity:.4}.back{transform:rotateY(180deg);background:#f5f1e6;display:grid;place-items:center}
   .back:before{content:'';position:absolute;inset:4%;border:1px solid #cbbfab;border-radius:4cqw}
   .back .mini{position:absolute;bottom:10%;letter-spacing:.35em}
   .back .emb{width:30%;opacity:.2;filter:grayscale(1)}
@@ -1717,18 +1718,18 @@ window.__DRAWN={sheet,toHangul};
   .thread .bow{transition:transform .55s cubic-bezier(.5,0,1,.6),opacity .4s .12s;transform-box:fill-box;transform-origin:center}
   .loose .thread path{stroke-dashoffset:1;opacity:0}
   .loose .thread .bow{stroke-dashoffset:0;transform:translateY(120px) rotate(14deg);opacity:0}
-  .lace{position:absolute;width:102%;left:-1%;top:8%;stroke:#fffdf5;fill:none;opacity:.55}
-  .portrait{position:absolute;top:17%;width:70%;left:15%;animation:rise 5s ease-in-out infinite}
+  .win{position:absolute;left:19.5%;right:19.5%;top:13.4%;height:48.7%;border-radius:30.5cqw 30.5cqw 1.4cqw 1.4cqw;overflow:hidden;background:var(--tone);background:linear-gradient(color-mix(in srgb,var(--tone) 65%,#f5f1e6),color-mix(in srgb,var(--tone) 90%,#f5f1e6))}
+  .portrait{position:absolute;left:-6%;width:112%;top:16%;animation:rise 5s ease-in-out infinite}
   .portrait svg{width:100%;height:auto;display:block;overflow:visible}
   @keyframes rise{50%{translate:0 -1.5%}}
   .eyes{transform-origin:0 var(--eyeline)}
   .open .eyes{animation:blink .22s .45s ease-in-out,blink .22s 3.4s ease-in-out}
   @keyframes blink{48%,56%{transform:scaleY(.09)}}
-  .meta,.foot{position:absolute;left:6.6%;right:6.6%;display:flex;align-items:center;justify-content:space-between;font-size:3.6cqw}
-  .meta{top:4.5%}.meta svg{width:8cqw;height:8cqw}
-  .foot{bottom:4.5%;border-top:1px solid #3e272366;padding-top:3cqw;letter-spacing:.04em}
-  .foot b{font-size:4.7cqw;letter-spacing:-.07em}
-  .title{position:absolute;bottom:12%;width:100%;text-align:center;font:var(--size)/1 Instr,'Times New Roman',serif;letter-spacing:-.058em;white-space:nowrap}
+  .meta,.foot{position:absolute;left:7.2%;right:7.2%;display:flex;align-items:center;justify-content:space-between;font:600 2.7cqw Pre,Rubik,Arial;letter-spacing:.2em;text-transform:uppercase}
+  .meta{top:4.4%}.meta svg{width:6.4cqw;height:6.4cqw}
+  .foot{bottom:4.4%;border-top:1px solid #3e272355;padding-top:3cqw}
+  .title{position:absolute;top:65.5%;height:13%;line-height:1;display:flex;align-items:center;justify-content:center;gap:.22em;width:100%;font:var(--size)/1 Instr,'Times New Roman',serif;letter-spacing:-.04em;white-space:nowrap}
+  .ko{position:absolute;top:79.6%;width:100%;text-align:center;font:400 3.6cqw Pre,PKR,sans-serif;letter-spacing:.5em;text-indent:.5em;opacity:.75}
   .message{position:absolute;bottom:1%;text-align:center;font:italic clamp(24px,4vh,36px)/1 Instr,'Times New Roman',serif;letter-spacing:-.04em;opacity:0;transition:opacity .5s}
   .message.hint{font:700 11px Pre,Rubik,Arial;letter-spacing:.2em;text-transform:uppercase;bottom:3%;opacity:.6;transition:opacity .25s}
   .message.on{opacity:1}
@@ -1806,22 +1807,31 @@ window.__DRAWN={sheet,toHangul};
     }
     function render(){
       cancel();
-      const size=Math.min(14.3,165/english.length);
+      const size=Math.min(16.5,205/english.length);
       root.innerHTML=`<style>${css}</style><section class="scene enter" style="--tone:${colors[index]};--size:${size}cqw">
       <div class="wave"></div>
-      <div class="row"><div class="logo"><svg viewBox="0 0 100 100" width="24" height="24"><rect x="6" y="6" width="88" height="88" rx="12" fill="#ff8e80"/><rect x="13" y="13" width="74" height="74" rx="6" fill="none" stroke="#fff" stroke-width="2.4"/><text x="50" y="47" text-anchor="middle" font-family="PKR,Pre,sans-serif" font-weight="800" font-size="34" fill="#fff">인</text><text x="50" y="82" text-anchor="middle" font-family="PKR,Pre,sans-serif" font-weight="800" font-size="34" fill="#fff">연</text></svg>INYEON</div><button class="mini sound"></button></div>
+      <div class="row"><div class="logo"><svg viewBox="0 0 100 100" width="24" height="24"><rect x="6" y="6" width="88" height="88" rx="12" fill="#c8402f"/><rect x="13" y="13" width="74" height="74" rx="6" fill="none" stroke="#fff" stroke-width="2.4"/><text x="50" y="47" text-anchor="middle" font-family="PKR,Pre,sans-serif" font-weight="800" font-size="34" fill="#fff">인</text><text x="50" y="82" text-anchor="middle" font-family="PKR,Pre,sans-serif" font-weight="800" font-size="34" fill="#fff">연</text></svg>INYEON</div><button class="mini sound"></button></div>
       <div class="stage"><div class="lift"><div class="shadow"></div><div class="card">
       <div class="face back"><img class="emb" src="img/seal19.png" alt="">${thread}<span class="mini">INYEON</span><i class="grain"></i><i class="sheen"></i><i class="dim"></i></div>
-      <div class="face front"><svg class="lace" viewBox="-180 -180 360 360">${lace}</svg>
-      <div class="meta mini"><svg viewBox="0 0 100 100" ><rect x="6" y="6" width="88" height="88" rx="12" fill="#ff8e80"/><rect x="13" y="13" width="74" height="74" rx="6" fill="none" stroke="#fff" stroke-width="2.4"/><text x="50" y="47" text-anchor="middle" font-family="PKR,Pre,sans-serif" font-weight="800" font-size="34" fill="#fff">인</text><text x="50" y="82" text-anchor="middle" font-family="PKR,Pre,sans-serif" font-weight="800" font-size="34" fill="#fff">연</text></svg><span>No. ${String(number).padStart(3,'0')} / 060</span></div>
-      <div class="portrait">${drawing}</div>
-      <div class="title">${stems[stem]} <i>${animals[animal]}</i></div>
-      <div class="foot mini"><b>INYEON</b><span lang="ko">${korean[stem]+hangul[animal]}</span><span>${stem%2?'Yin':'Yang'} ${element}</span></div><i class="grain"></i><i class="holo"></i><i class="sheen"></i><i class="dim"></i></div></div></div>
+      <div class="face front">
+      <div class="meta"><svg viewBox="0 0 100 100"><rect x="6" y="6" width="88" height="88" rx="10" fill="#c8402f"/><text x="50" y="46" text-anchor="middle" font-family="PKR,Pre,sans-serif" font-weight="800" font-size="34" fill="#f5f1e6">인</text><text x="50" y="82" text-anchor="middle" font-family="PKR,Pre,sans-serif" font-weight="800" font-size="34" fill="#f5f1e6">연</text></svg><span>No. ${String(number).padStart(3,'0')} / 060</span></div>
+      <div class="win"><div class="portrait">${drawing}</div></div>
+      <div class="title"><span>${stems[stem]}</span><i>${animals[animal]}</i></div>
+      <div class="ko" lang="ko">${korean[stem]+hangul[animal]}</div>
+      <div class="foot"><span>INYEON</span><span>${stem%2?'Yin':'Yang'} ${element}</span></div><i class="grain"></i><i class="holo"></i><i class="sheen"></i><i class="dim"></i></div></div></div>
       <div class="message hint" aria-live="polite">Tap to open</div></div>
       <div><div class="row"><button class="replay">↻ &nbsp; Replay</button><button class="primary">Skip</button></div>
       ${options.demo?'<div class="options">'+elements.map((e,i)=>'<button aria-pressed="'+(i===index)+'">'+e+'</button>').join('')+'</div>':''}</div></section>`;
       const svg=root.querySelector('.portrait svg');
-      svg.setAttribute('viewBox','-160 -206 320 332');
+      svg.setAttribute('viewBox','-130 -140 260 240');
+      const stars=[...svg.children].filter(n=>n.localName==='g'&&n.getAttribute('fill')==='#fff'&&n.children.length===2).pop();if(stars)stars.remove();
+      const soft={'#ffb3c8':'#eabfb6','#ffc6d6':'#eabfb6','#ff8fab':'#e6b0a6','#fff':'#f8f4ea','#ffffff':'#f8f4ea','#fff4ea':'#f8f4ea','#d1ba4d':deep[index],'#76a4cc':deep[index]};
+      svg.querySelectorAll('*').forEach(n=>{
+        const f=(n.getAttribute('fill')||'').toLowerCase(),s=(n.getAttribute('stroke')||'').toLowerCase(),w=parseFloat(n.getAttribute('stroke-width'));
+        if(f==='#1d1a2b')n.setAttribute('fill','#3e2723');else if(f===oldTone[index])n.setAttribute('fill',colors[index]);else if(soft[f])n.setAttribute('fill',soft[f]);
+        if(s==='#1d1a2b')n.setAttribute('stroke','#3e2723');
+        if(w)n.setAttribute('stroke-width',Math.max(1.2,w*.5).toFixed(2));
+      });
       const eyes=[...svg.children].filter(node=>['ellipse','circle'].includes(node.localName)&&Math.abs(+node.getAttribute('cx'))>=28&&Math.abs(+node.getAttribute('cx'))<=43&&+node.getAttribute('cy')>=10&&+node.getAttribute('cy')<=36);
       if(eyes.length){
         const group=document.createElementNS(svg.namespaceURI,'g');
