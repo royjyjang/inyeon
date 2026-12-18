@@ -68,10 +68,32 @@ ready(function(){
  var rk=$("rvKeep");if(rk)rk.textContent="This one’s mine →";
  // element accent
  document.addEventListener("saju",function(){var r=window.__R;if(!r)return;setTimeout(function(){var t=$("tcard");if(!t||t.querySelector(".foilnote"))return;var fo=__FOIL(r.P),fi=fo&&__FOILINFO[fo];var d=document.createElement("p");d.className="foilnote";d.innerHTML=fi?"<b>✦ "+fi[0]+" · "+fi[1]+"</b>"+fi[3]+" About 1 in "+fi[2]+" people.":"<b>Standard edition</b>Your card is clean, no foil. About 6 in 10 people get this one.";t.appendChild(d)},80);var el=window.__H&&__H.sEl?__H.sEl(r.ds):ELS[r.ds];setMe(el);
-  setTimeout(function(){var t=$("rvTop");if(t&&/yours/i.test(t.textContent))t.textContent="Your birth portrait";},0)});
+  setTimeout(function(){var t=$("rvTop");if(t&&/yours/i.test(t.textContent))t.textContent="There you are.";},0)});
  // keep reveal title editorial
- var rt=$("rvTop");if(rt)new MutationObserver(function(){if(/It's yours!/.test(rt.textContent))rt.textContent="Your birth portrait"}).observe(rt,{childList:true,characterData:true,subtree:true});
- var rr=$("rvRare");if(rr)new MutationObserver(function(){if(/^Only 1 in 60 people are/.test(rr.textContent)){var r=window.__R,fo=r&&__FOIL(r.P),fi=fo&&__FOILINFO[fo];rr.innerHTML=fi?'<span class="rvf">✦ '+fi[0]+' · '+fi[1]+'</span>Only about 1 in '+fi[2]+' people pull this foil.':"Only 1 in 60 people get this card."}}).observe(rr,{childList:true,characterData:true,subtree:true});
+ var rt=$("rvTop");if(rt)new MutationObserver(function(){if(/It's yours!|Your birth portrait/.test(rt.textContent))rt.textContent="There you are."}).observe(rt,{childList:true,characterData:true,subtree:true});
+ var rr=$("rvRare");if(rr)new MutationObserver(function(){if(/GOLD CARD/.test(rr.textContent)){rr.textContent=rr.textContent.replace(/✦ GOLD CARD ✦\s*/,"");return}if(/^Only 1 in 60 people are/.test(rr.textContent)){var r=window.__R,fo=r&&__FOIL(r.P),fi=fo&&__FOILINFO[fo];rr.innerHTML=fi?'<span class="rvf">✦ '+fi[0]+' · '+fi[1]+'</span>Only about 1 in '+fi[2]+' people pull this foil.':"Only 1 in 60 people get this card."}}).observe(rr,{childList:true,characterData:true,subtree:true});
  if(window.__R){var r=window.__R;setMe(window.__H&&__H.sEl?__H.sEl(r.ds):ELS[r.ds])}
 });
 })();
+
+/* v23: refined reveal effect instead of confetti */
+window.__confetti=function(n){if(n===0)return;if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var w=document.createElement("div");w.className="spk19";var col=getComputedStyle(document.documentElement).getPropertyValue("--me")||"#f2c14e";
+ var h='<i class="ring"></i>';for(var i=0;i<14;i++){var a=Math.random()*Math.PI*2,d=90+Math.random()*120,s=8+Math.random()*10;h+='<b style="--x:'+(Math.cos(a)*d).toFixed(0)+'px;--y:'+(Math.sin(a)*d).toFixed(0)+'px;--s:'+s.toFixed(0)+'px;--d:'+(Math.random()*.25).toFixed(2)+'s">✦</b>'}
+ w.innerHTML=h;document.body.appendChild(w);setTimeout(function(){w.remove()},1500)};
+
+/* v23: signature reveal — red thread, Inyeon seal, element flood, first blink */
+document.addEventListener("saju",function(){var orig=window.__doFlip;if(!orig||orig.v23)return;
+ var nf=function(){var fl=document.getElementById("flip");if(!fl||matchMedia("(prefers-reduced-motion: reduce)").matches){orig();return}
+  var r=fl.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,W=innerWidth,H=innerHeight;
+  var sv=document.createElementNS("http://www.w3.org/2000/svg","svg");sv.setAttribute("class","thr19");sv.setAttribute("viewBox","0 0 "+W+" "+H);
+  var back0=fl.querySelector(".face.back"),br=(back0||fl).getBoundingClientRect(),kx=br.left+br.width/2,ky=br.bottom+2;
+  var d="M -30 "+(H*.92)+" C "+(W*.55)+" "+(H*.98)+", "+(W*.02)+" "+(ky+170)+", "+(kx-14)+" "+(ky+18)+" C "+(kx+6)+" "+(ky-6)+", "+(kx+30)+" "+(ky+14)+", "+(kx+10)+" "+(ky+30)+" C "+(kx-6)+" "+(ky+42)+", "+(kx-22)+" "+(ky+18)+", "+(kx+2)+" "+(ky+8)+" C "+(kx+20)+" "+(ky+2)+", "+(kx+44)+" "+(ky+26)+", "+(kx+64)+" "+(ky+58);
+  sv.innerHTML='<path d="'+d+'" fill="none" stroke="#d8331f" stroke-width="2.6" stroke-linecap="round" pathLength="1"/>';document.body.appendChild(sv);
+  var back=back0,st=document.createElement("img");st.src="img/seal19.png";st.className="stp19";st.alt="";var ic=back&&back.querySelector(".bk svg");if(back){var b2=back.getBoundingClientRect(),i2=ic?ic.getBoundingClientRect():null;st.style.left=(i2?(i2.left+i2.width/2-b2.left):b2.width/2)+"px";st.style.top=(i2?(i2.top+i2.height/2-b2.top):b2.height/2)+"px";st.style.width=(i2?i2.width*1.05:60)+"px";back.appendChild(st)}
+  orig();
+  setTimeout(function(){st.classList.add("go");ic&&(ic.style.opacity=0);try{navigator.vibrate&&navigator.vibrate([20,30,45])}catch(e){}},640);
+  setTimeout(function(){sv.classList.add("out");var f=document.createElement("div");f.className="fld19";f.style.setProperty("--cx",cx+"px");f.style.setProperty("--cy",cy+"px");var rv0=document.getElementById("reveal");(rv0||document.body).prepend(f);setTimeout(function(){f.classList.add("settle")},700);setTimeout(function(){sv.remove()},700);
+   var kp=document.getElementById("rvKeep");kp&&kp.addEventListener("click",function(){f.remove()},{once:true})},1000);
+  setTimeout(function(){var fr=document.getElementById("rvFront");if(!fr)return;var ey=fr.querySelectorAll('ellipse[fill="#1d1a2b"]:not([stroke]),circle[fill="#fff"]');ey.forEach(function(e){e.classList.add("blink19")});var ch=fr.querySelector("svg");ch&&ch.classList.add("tilt19")},1900)};
+ nf.v23=1;window.__doFlip=nf});
