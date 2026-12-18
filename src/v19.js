@@ -53,8 +53,13 @@ ready(function(){
   var M=$("bdM"),D=$("bdD"),YY=$("bdY");function sync(){var m=+M.value,d=+D.value,y=+YY.value;if(!m||!d||!y){bd.value="";return}var mx=new Date(y,m,0).getDate();if(d>mx){d=mx;D.value=d}bd.value=y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0");bd.dispatchEvent(new Event("input",{bubbles:true}));bd.dispatchEvent(new Event("change",{bubbles:true}))}
   [M,D,YY].forEach(function(e){e.addEventListener("change",function(){e.classList.toggle("set",!!e.value);sync()})});
   function setNT(v){if(nt.checked!==v){nt.checked=v;nt.dispatchEvent(new Event("change",{bubbles:true}))}}
+  var savedNT=nt.checked,savedBD=bd.value;
   setNT(true);var open=false;$("bdT").addEventListener("click",function(){open=!open;document.body.classList.toggle("v20t",open);setNT(!open);this.innerHTML=open?"− Remove birth time":"+ Add birth time <span>optional</span>"});
   var lb=bt&&bt.parentNode;if(lb&&lb.firstChild.nodeType==3)lb.firstChild.textContent="Birth time";
+  // v24: restore a returning visitor's birthday and show their result again (no reveal replay)
+  if(/^\d{4}-\d{2}-\d{2}$/.test(savedBD)){var q=savedBD.split("-");YY.value=String(+q[0]);M.value=String(+q[1]);D.value=String(+q[2]);[M,D,YY].forEach(function(e){e.classList.toggle("set",!!e.value)});bd.value=savedBD;
+   if(!savedNT){$("bdT").click()}
+   setTimeout(function(){var f=$("f");if(!f||window.__R)return;window.__REV_SKIP=1;try{f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event("submit",{cancelable:true}))}catch(e){}},400)}
   if(bt&&!$("btH")){var tw=document.createElement("span");tw.className="bt19";var h='<select id="btH" aria-label="Hour">';for(var i=1;i<=12;i++)h+='<option>'+i+'</option>';h+='</select><b>:</b><select id="btM" aria-label="Minute">';for(var m=0;m<60;m++)h+='<option value="'+m+'">'+String(m).padStart(2,"0")+'</option>';h+='</select><select id="btP" aria-label="AM or PM"><option>AM</option><option>PM</option></select>';tw.innerHTML=h;bt.insertAdjacentElement("afterend",tw);bt.style.display="none";
    var H=$("btH"),Mi=$("btM"),Pp=$("btP");function from(){var v=(bt.value||"12:00").split(":"),hh=+v[0],mm=+v[1]||0;Pp.value=hh>=12?"PM":"AM";H.value=String(hh%12||12);Mi.value=String(mm)}
    function to(){var hh=+H.value%12+(Pp.value=="PM"?12:0);bt.value=String(hh).padStart(2,"0")+":"+String(Mi.value).padStart(2,"0");bt.dispatchEvent(new Event("input",{bubbles:true}));bt.dispatchEvent(new Event("change",{bubbles:true}))}

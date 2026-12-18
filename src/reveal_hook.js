@@ -9,6 +9,7 @@
  function close(){if(ctl){try{ctl.destroy()}catch(e){}ctl=null}if(host){host.remove();host=null}muteUntil=0;document.body.style.overflow="";if(oc){window.__confetti=oc;oc=null}}
  function keep(){close();var k=$("rvKeep"),rv=$("reveal");if(k){k.hidden=false;k.click()}else if(rv){rv.hidden=true}}
  document.addEventListener("saju",function(){var rv=$("reveal"),r=window.__R;
+  if(window.__REV_SKIP){window.__REV_SKIP=0;window.__doFlip=function(){};muteUntil=Date.now()+6000;if(rv){rv.hidden=true}return}
   if(!rv||rv.hidden||!r||!window.InyeonReveal||!window.__CHARF)return;
   close();
   window.__doFlip=function(){};rv.hidden=true;rv.setAttribute("aria-hidden","true");
