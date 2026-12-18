@@ -1694,6 +1694,18 @@ window.__DRAWN={sheet,toHangul};
 
 })();
 
+/* v32: chat paywall → opening soon (no paid chat until real readings exist) */
+(function(){const tr=(n)=>{try{window.goatcounter&&goatcounter.count({path:"click-"+n,title:n,event:true})}catch(e){}};
+ function fix(root){(root.querySelectorAll?root:document).querySelectorAll(".pay:not([data-v32])").forEach(p=>{p.dataset.v32=1;
+   p.querySelectorAll("a.buy").forEach(a=>a.remove());
+   const h=p.querySelector("h3");if(h)h.textContent="Deeper readings are coming";
+   const ps=p.querySelectorAll("p");if(ps[0])ps[0].innerHTML="Today\'s free answer is used.<br>Full readings from your whole chart open soon.";
+   const b=document.createElement("button");b.className="buy";b.type="button";b.textContent="Notify me when it opens";
+   b.onclick=ev=>{ev.stopPropagation();tr("chat-notify");try{const a=JSON.parse(localStorage.getItem("inyeon-wait")||"[]");a.push({id:"chat",t:Date.now()});localStorage.setItem("inyeon-wait",JSON.stringify(a))}catch(e){}b.textContent="You\'re on the list ✓";b.disabled=true};
+   if(ps[0])ps[0].after(b);tr("chat-wall")});
+  document.querySelectorAll("#chat .hd small, .hd small").forEach(s=>{if(/answers from your chart/.test(s.textContent))s.textContent="character chat · for fun"})}
+ new MutationObserver(()=>fix(document)).observe(document.documentElement,{childList:true,subtree:true});})();
+
 (() => {
   'use strict';
   const elements = ['Wood','Fire','Earth','Metal','Water'];
