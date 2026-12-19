@@ -36,7 +36,7 @@
   .shadow{position:absolute;left:8%;right:8%;bottom:-6%;height:9%;border-radius:50%;background:#3e2723;filter:blur(18px);opacity:.3}
   .card{width:min(75vw,320px,39vh);width:min(75vw,320px,39dvh);aspect-ratio:.69;position:relative;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform;cursor:grab}
   .face{color:#3e2723;box-shadow:0 1px 0 #fff inset,0 0 0 1px #3e27231a!important;container-type:inline-size;position:absolute;inset:0;border-radius:6%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--tone);box-shadow:inset 0 0 0 1px #ffffff40,inset 0 -2px 3px #0000001f}
-  .front{background:var(--tone)}.front .grain{opacity:.4}.back{transform:rotateY(180deg);background:#fffdf9;display:grid;place-items:center}
+  .front{background:linear-gradient(170deg,color-mix(in srgb,var(--tone) 70%,#fff) 0%,var(--tone) 45%,color-mix(in srgb,var(--tone) 82%,#3e2723) 100%)}.front:before{content:"";position:absolute;inset:-30% -30% 10%;background:var(--ray) 50% 42%/120% auto no-repeat;opacity:.22;pointer-events:none}.front:after{content:"";position:absolute;inset:3.2%;border:1px solid #ffffff8c;border-radius:4cqw;pointer-events:none}.front .grain{opacity:.4}.back{transform:rotateY(180deg);background:#fffdf9;display:grid;place-items:center}
   .back:before{content:'';position:absolute;inset:4%;border:1px solid #cbbfab;border-radius:4cqw}
   .back .mini{position:absolute;bottom:10%;letter-spacing:.35em}
   .back .emb{width:30%;opacity:.2;filter:grayscale(1)}
@@ -145,11 +145,11 @@
       const size=Math.min(16.5,205/english.length);
       root.innerHTML=`<style>${css}</style><section class="scene enter" style="--ray:${rays[index].replace(/"/g,'&quot;')};--tone:${colors[index]};--size:${size}cqw">
       <div class="wave"></div>
-      <div class="row"><div class="logo"><svg viewBox="0 0 100 100" width="24" height="24"><rect x="6" y="6" width="88" height="88" rx="12" fill="#c8402f"/><rect x="13" y="13" width="74" height="74" rx="6" fill="none" stroke="#fff" stroke-width="2.4"/><text x="50" y="47" text-anchor="middle" font-family="PKR,Pre,sans-serif" font-weight="800" font-size="34" fill="#fff">인</text><text x="50" y="82" text-anchor="middle" font-family="PKR,Pre,sans-serif" font-weight="800" font-size="34" fill="#fff">연</text></svg>INYEON</div><button class="mini sound"></button></div>
+      <div class="row"><div class="logo"><svg viewBox="0 0 100 100" width="24" height="24"><rect x="6" y="6" width="88" height="88" rx="12" fill="#e8503a"/><rect x="13" y="13" width="74" height="74" rx="6" fill="none" stroke="#fff" stroke-width="2.4"/><text x="50" y="47" text-anchor="middle" font-family="PKR,Pre,sans-serif" font-weight="800" font-size="34" fill="#fff">인</text><text x="50" y="82" text-anchor="middle" font-family="PKR,Pre,sans-serif" font-weight="800" font-size="34" fill="#fff">연</text></svg>INYEON</div><button class="mini sound"></button></div>
       <div class="stage"><div class="lift"><div class="shadow"></div><div class="card">
       <div class="face back"><img class="emb" src="img/seal19.png" alt=""><span class="mini">INYEON</span><i class="grain"></i><i class="sheen"></i><i class="dim"></i></div>
       <div class="face front">
-      <div class="meta"><svg viewBox="0 0 100 100"><rect x="6" y="6" width="88" height="88" rx="10" fill="#c8402f"/><text x="50" y="46" text-anchor="middle" font-family="PKR,Pre,sans-serif" font-weight="800" font-size="34" fill="#f5f1e6">인</text><text x="50" y="82" text-anchor="middle" font-family="PKR,Pre,sans-serif" font-weight="800" font-size="34" fill="#f5f1e6">연</text></svg><span>No. ${String(number).padStart(3,'0')} / 060</span></div>
+      <div class="meta"><svg viewBox="0 0 100 100"><rect x="6" y="6" width="88" height="88" rx="10" fill="#e8503a"/><text x="50" y="46" text-anchor="middle" font-family="PKR,Pre,sans-serif" font-weight="800" font-size="34" fill="#f5f1e6">인</text><text x="50" y="82" text-anchor="middle" font-family="PKR,Pre,sans-serif" font-weight="800" font-size="34" fill="#f5f1e6">연</text></svg><span>No. ${String(number).padStart(3,'0')} / 060</span></div>
       <div class="win"><div class="portrait">${drawing}</div></div>
       <div class="title"><span>${stems[stem]}</span><i>${animals[animal]}</i></div>
       <div class="ko" lang="ko">${korean[stem]+hangul[animal]}</div>

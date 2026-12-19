@@ -88,3 +88,5 @@ window.__confetti=function(n){if(n===0)return;if(matchMedia("(prefers-reduced-mo
  var w=document.createElement("div");w.className="spk19";var col=getComputedStyle(document.documentElement).getPropertyValue("--me")||"#f2c14e";
  var h='<i class="ring"></i>';for(var i=0;i<14;i++){var a=Math.random()*Math.PI*2,d=90+Math.random()*120,s=8+Math.random()*10;h+='<b style="--x:'+(Math.cos(a)*d).toFixed(0)+'px;--y:'+(Math.sin(a)*d).toFixed(0)+'px;--s:'+s.toFixed(0)+'px;--d:'+(Math.random()*.25).toFixed(2)+'s">✦</b>'}
  w.innerHTML=h;document.body.appendChild(w);setTimeout(function(){w.remove()},1500)};
+
+;(function(){function f(){var r=document.querySelector('#seal rect');if(r)r.setAttribute('fill','#e8503a')}if(document.readyState!='loading')f();else document.addEventListener('DOMContentLoaded',f)})();
