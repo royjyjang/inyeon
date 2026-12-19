@@ -326,3 +326,17 @@ body.v20t #f details.more label{text-transform:none!important;letter-spacing:0!i
 .tabs button.on .li{stroke:#e8503a!important}
 
 .pcA .sq{background:none!important;padding:0!important;font-size:0!important;width:7cqw!important;height:7cqw!important}.pcA .sq svg{width:100%;height:100%;display:block}
+
+/* v37 type: Fraunces display + readable sizes */
+@font-face{font-family:"Instr";src:url(fonts/fraunces-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instr";font-style:italic;src:url(fonts/fraunces-italic.woff2) format("woff2");font-display:swap}
+p:not(.pc p),.box div:not(.pc *),details:not(.pc *) div{font-size:max(16px,1em)}
+p.note:not(.pc *),p.foilnote,#f p,#f small,form small{font-size:14px!important;line-height:1.5!important}
+small:not(.pc small){font-size:13.5px!important}
+h3:not(.pc h3){font-size:12.5px!important;letter-spacing:.14em}
+.pl .lab{font-size:13px!important}.pl .rm{font-size:14px!important}
+.tabs button{font-size:11px!important}
+summary:not(.pc *){font-size:13px!important}
+.pcm,.pcm b{font-size:12.5px!important}.foilnote b{font-size:12.5px!important}
+.bias19,.bias19 *{font-size:min(41px,10.4vw)!important;letter-spacing:-.025em!important;line-height:1.02!important}
+p.note:not(.pc *),.box p:not(.pc *),.sub{color:#5a514a!important}
