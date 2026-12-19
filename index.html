@@ -1393,6 +1393,18 @@ button.buy.hot *{color:#fbf8f2!important}
 #out #card,#out #card.buy.hot{background:#3e2723!important;background-image:none!important;color:#fbf8f2!important;border-color:#3e2723!important;flex:1.45!important;white-space:nowrap;padding-left:12px!important;padding-right:12px!important}
 #out #copy{flex:1!important;white-space:nowrap}
 
+/* v41 rarity ladder: visible foil rims */
+.pc19.pcA.foil-steel,.pc19.pcA.foil-gold,.pc19.pcA.foil-double,.pc19.pcA.foil-ultra{border:7px solid transparent!important}
+.pc19.pcA.foil-steel{background:linear-gradient(170deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 45%,color-mix(in srgb,var(--c) 82%,#3e2723)) padding-box,linear-gradient(135deg,#7d848c,#f6f8fa 28%,#a3aab2 48%,#ffffff 64%,#868d95) border-box!important}
+.pc19.pcA.foil-gold{background:linear-gradient(170deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 45%,color-mix(in srgb,var(--c) 82%,#3e2723)) padding-box,linear-gradient(135deg,#a8741c,#ffe9a3 26%,#c99a3a 46%,#fff6d0 62%,#9c6a16) border-box!important}
+.pc19.pcA.foil-double{background:linear-gradient(170deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 45%,color-mix(in srgb,var(--c) 82%,#3e2723)) padding-box,linear-gradient(135deg,#d4a04a,#ffd1e6 26%,#e7b85a 46%,#fff 60%,#f29cc4 78%,#b8862b) border-box!important}
+.pc19.pcA.foil-ultra{background:linear-gradient(170deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 45%,color-mix(in srgb,var(--c) 82%,#3e2723)) padding-box,linear-gradient(120deg,#ffd76a,#ff9fd0 20%,#a9c8ff 40%,#9ff0d0 58%,#fff1a8 76%,#ff9fd0) border-box!important;background-size:100% 100%,300% 300%!important;animation:ult19 5s linear infinite}
+@keyframes ult19{to{background-position:0 0,300% 0}}
+.pcA.foil-gold .nm,.pcA.foil-gold .nm *,.pcA.foil-double .nm,.pcA.foil-double .nm *,.pcA.foil-ultra .nm,.pcA.foil-ultra .nm *{background:linear-gradient(100deg,#4d3206,#8f6418 35%,#55390a 55%,#9c7020 80%,#4d3206);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.pcA.foil-gold .win,.pcA.foil-double .win,.pcA.foil-ultra .win{box-shadow:0 0 0 .9cqw #fff3c4,0 0 5cqw 1cqw #ffe08a99}
+.pcA.foil-steel .win{box-shadow:0 0 0 .9cqw #f4f6f8}
+.pc19.pcA.foil-peach{border:3.5px solid transparent!important;background:linear-gradient(170deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 45%,color-mix(in srgb,var(--c) 82%,#3e2723)) padding-box,linear-gradient(120deg,#ffd1e6,#fff 30%,#c9d8ff 55%,#ffe7f2 80%) border-box!important}
+
 /* v21 shop */
 #shop19{margin-bottom:8px}
 #shop19 .lede{color:var(--k19)!important;font:400 16px/1.5 Rubik,sans-serif;margin:8px 0 22px}
