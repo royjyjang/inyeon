@@ -61,7 +61,7 @@
   .open .eyes{animation:blink .22s .45s ease-in-out,blink .22s 3.4s ease-in-out}
   @keyframes blink{48%,56%{transform:scaleY(.09)}}
   .meta,.foot{position:absolute;left:7.2%;right:7.2%;display:flex;align-items:center;justify-content:space-between;font:600 2.7cqw Pre,Rubik,Arial;letter-spacing:.2em;text-transform:uppercase}
-  .meta{top:4.4%}.meta svg{width:6.4cqw;height:6.4cqw}
+  .meta{top:4.4%}.meta svg{width:7.4cqw;height:7.4cqw}
   .foot{bottom:4.4%;border-top:1px solid #3e272355;padding-top:3cqw}
   .title{position:absolute;top:65.5%;height:13%;line-height:1;display:flex;align-items:center;justify-content:center;gap:.22em;width:100%;font:var(--size)/1 Instr,'Times New Roman',serif;letter-spacing:-.04em;white-space:nowrap}
   .ko{position:absolute;top:79.6%;width:100%;text-align:center;font:400 3.6cqw Pre,PKR,sans-serif;letter-spacing:.5em;text-indent:.5em;opacity:.75}
@@ -145,11 +145,11 @@
       const size=Math.min(16.5,205/english.length);
       root.innerHTML=`<style>${css}</style><section class="scene enter" style="--ray:${rays[index].replace(/"/g,'&quot;')};--tone:${colors[index]};--size:${size}cqw">
       <div class="wave"></div>
-      <div class="row"><div class="logo"><svg viewBox="0 0 100 100" width="24" height="24"><rect x="6" y="6" width="88" height="88" rx="12" fill="#e8503a"/><rect x="13" y="13" width="74" height="74" rx="6" fill="none" stroke="#fff" stroke-width="2.4"/><text x="50" y="47" text-anchor="middle" font-family="PKR,Pre,sans-serif" font-weight="800" font-size="34" fill="#fff">인</text><text x="50" y="82" text-anchor="middle" font-family="PKR,Pre,sans-serif" font-weight="800" font-size="34" fill="#fff">연</text></svg>INYEON</div><button class="mini sound"></button></div>
+      <div class="row"><div class="logo"><svg width="24" height="24" viewBox="0 0 100 100" aria-hidden="true"><filter id="sealr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter><g filter="url(#sealr)"><rect x="6" y="6" width="88" height="88" rx="12" fill="#e8503a"/><rect x="13" y="13" width="74" height="74" rx="6" fill="none" stroke="#fff" stroke-width="2.4"/><text x="50" y="47" text-anchor="middle" font-family="Song Myung,serif" font-size="38" fill="#fff">인</text><text x="50" y="82" text-anchor="middle" font-family="Song Myung,serif" font-size="38" fill="#fff">연</text></g></svg>INYEON</div><button class="mini sound"></button></div>
       <div class="stage"><div class="lift"><div class="shadow"></div><div class="card">
       <div class="face back"><img class="emb" src="img/seal19.png" alt=""><span class="mini">INYEON</span><i class="grain"></i><i class="sheen"></i><i class="dim"></i></div>
       <div class="face front">
-      <div class="meta"><svg viewBox="0 0 100 100"><rect x="6" y="6" width="88" height="88" rx="10" fill="#e8503a"/><text x="50" y="46" text-anchor="middle" font-family="PKR,Pre,sans-serif" font-weight="800" font-size="34" fill="#f5f1e6">인</text><text x="50" y="82" text-anchor="middle" font-family="PKR,Pre,sans-serif" font-weight="800" font-size="34" fill="#f5f1e6">연</text></svg><span>No. ${String(number).padStart(3,'0')} / 060</span></div>
+      <div class="meta"><svg viewBox="0 0 100 100" aria-hidden="true"><filter id="sealr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter><g filter="url(#sealr)"><rect x="6" y="6" width="88" height="88" rx="12" fill="#e8503a"/><rect x="13" y="13" width="74" height="74" rx="6" fill="none" stroke="#fff" stroke-width="2.4"/><text x="50" y="47" text-anchor="middle" font-family="Song Myung,serif" font-size="38" fill="#fff">인</text><text x="50" y="82" text-anchor="middle" font-family="Song Myung,serif" font-size="38" fill="#fff">연</text></g></svg><span>No. ${String(number).padStart(3,'0')} / 060</span></div>
       <div class="win"><div class="portrait">${drawing}</div></div>
       <div class="title"><span>${stems[stem]}</span><i>${animals[animal]}</i></div>
       <div class="ko" lang="ko">${korean[stem]+hangul[animal]}</div>
