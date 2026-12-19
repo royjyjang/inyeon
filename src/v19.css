@@ -340,3 +340,17 @@ summary:not(.pc *){font-size:13px!important}
 .pcm,.pcm b{font-size:12.5px!important}.foilnote b{font-size:12.5px!important}
 .bias19,.bias19 *{font-size:min(41px,10.4vw)!important;letter-spacing:-.025em!important;line-height:1.02!important}
 p.note:not(.pc *),.box p:not(.pc *),.sub{color:#5a514a!important}
+
+/* v38 wordmark, one primary color, shorter result */
+@font-face{font-family:"WM";src:url(fonts/fraunces-600.woff2) format("woff2");font-display:block}
+nav .logo{font-family:"WM",serif!important;font-weight:400!important;letter-spacing:.015em!important;font-size:23px!important}
+.bias19,.bias19 *,h1:not(.pc *),h2:not(.pc *){color:#3e2723!important}
+#f button[type=submit],button.buy.hot,#fgo,#dpBtn{background:#3e2723!important;color:#fbf8f2!important;border-color:#3e2723!important}
+button.buy.hot *{color:#fbf8f2!important}
+#tcard+.ctas{margin:6px 0 14px!important;display:flex;gap:10px;justify-content:center}
+#tcard+.ctas button{flex:1;margin:0!important}
+.coll19c{max-height:84px;overflow:hidden;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent);cursor:pointer}
+.coll19c.open{max-height:none;-webkit-mask:none;mask:none}
+.dp19h{display:none!important}
+#out #card,#out #card.buy.hot{background:#3e2723!important;background-image:none!important;color:#fbf8f2!important;border-color:#3e2723!important;flex:1.45!important;white-space:nowrap;padding-left:12px!important;padding-right:12px!important}
+#out #copy{flex:1!important;white-space:nowrap}

@@ -8,10 +8,10 @@ function grad(x,x0,y0,x1,y1,cs){var g=x.createLinearGradient(x0,y0,x1,y1);cs.for
 async function draw(r){var H=window.__H,el=H.sEl(r.ds),b=r.P.day[1],C=COL[el];
  var fo=window.__FOIL?__FOIL(r.P):null,fi=fo&&__FOILINFO[fo];
  var c=document.createElement("canvas");c.width=1080;c.height=1920;var x=c.getContext("2d");
- try{await Promise.all(["400 140px Instr","italic 400 140px Instr","800 40px Rubik","600 30px Rubik","800 60px PKR"].map(function(f){return document.fonts.load(f)}))}catch(e){}
+ try{await Promise.all(["400 48px WM","38px 'Song Myung'","400 140px Instr","italic 400 140px Instr","800 40px Rubik","600 30px Rubik","800 60px PKR"].map(function(f){return document.fonts.load(f)}))}catch(e){}
  x.fillStyle="#efe9df";x.fillRect(0,0,1080,1920);
  // header
- x.fillStyle=INK;x.textBaseline="alphabetic";x.textAlign="left";x.font="900 46px Rubik, sans-serif";x.letterSpacing="-3px";x.save();x.translate(69,73);x.scale(56/100,56/100);x.fillStyle="#e8503a";x.beginPath();x.roundRect(6,6,88,88,12);x.fill();x.strokeStyle="#fff";x.lineWidth=2.4;x.beginPath();x.roundRect(13,13,74,74,6);x.stroke();x.fillStyle="#fff";x.textAlign="center";x.letterSpacing="0px";x.font="38px 'Song Myung', serif";x.fillText("인",50,47);x.fillText("연",50,82);x.restore();x.fillStyle=INK;x.textAlign="left";x.font="900 46px Rubik, sans-serif";x.letterSpacing="-3px";x.fillText("INYEON",136,118);x.letterSpacing="0px";
+ x.fillStyle=INK;x.textBaseline="alphabetic";x.textAlign="left";x.font="900 46px Rubik, sans-serif";x.letterSpacing="-3px";x.save();x.translate(69,73);x.scale(56/100,56/100);x.fillStyle="#e8503a";x.beginPath();x.roundRect(6,6,88,88,12);x.fill();x.strokeStyle="#fff";x.lineWidth=2.4;x.beginPath();x.roundRect(13,13,74,74,6);x.stroke();x.fillStyle="#fff";x.textAlign="center";x.letterSpacing="0px";x.font="38px 'Song Myung', serif";x.fillText("인",50,47);x.fillText("연",50,82);x.restore();x.fillStyle=INK;x.textAlign="left";x.font="400 48px WM, serif";x.letterSpacing="1px";x.fillText("INYEON",140,118);x.letterSpacing="0px";
  x.textAlign="right";x.font="600 24px Rubik, sans-serif";x.letterSpacing="4px";x.fillText("KOREAN SAJU",880,112);x.letterSpacing="0px";x.font="800 34px PKR, Rubik, sans-serif";x.fillText("인연",1008,114);
  x.fillRect(72,150,936,2);
  // headline

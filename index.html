@@ -1379,6 +1379,20 @@ summary:not(.pc *){font-size:13px!important}
 .bias19,.bias19 *{font-size:min(41px,10.4vw)!important;letter-spacing:-.025em!important;line-height:1.02!important}
 p.note:not(.pc *),.box p:not(.pc *),.sub{color:#5a514a!important}
 
+/* v38 wordmark, one primary color, shorter result */
+@font-face{font-family:"WM";src:url(fonts/fraunces-600.woff2) format("woff2");font-display:block}
+nav .logo{font-family:"WM",serif!important;font-weight:400!important;letter-spacing:.015em!important;font-size:23px!important}
+.bias19,.bias19 *,h1:not(.pc *),h2:not(.pc *){color:#3e2723!important}
+#f button[type=submit],button.buy.hot,#fgo,#dpBtn{background:#3e2723!important;color:#fbf8f2!important;border-color:#3e2723!important}
+button.buy.hot *{color:#fbf8f2!important}
+#tcard+.ctas{margin:6px 0 14px!important;display:flex;gap:10px;justify-content:center}
+#tcard+.ctas button{flex:1;margin:0!important}
+.coll19c{max-height:84px;overflow:hidden;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent);cursor:pointer}
+.coll19c.open{max-height:none;-webkit-mask:none;mask:none}
+.dp19h{display:none!important}
+#out #card,#out #card.buy.hot{background:#3e2723!important;background-image:none!important;color:#fbf8f2!important;border-color:#3e2723!important;flex:1.45!important;white-space:nowrap;padding-left:12px!important;padding-right:12px!important}
+#out #copy{flex:1!important;white-space:nowrap}
+
 /* v21 shop */
 #shop19{margin-bottom:8px}
 #shop19 .lede{color:var(--k19)!important;font:400 16px/1.5 Rubik,sans-serif;margin:8px 0 22px}
@@ -1540,6 +1554,10 @@ window.__confetti=function(n){if(n===0)return;if(matchMedia("(prefers-reduced-mo
  w.innerHTML=h;document.body.appendChild(w);setTimeout(function(){w.remove()},1500)};
 
 ;(function(){function f(){var r=document.querySelector('#seal rect');if(r)r.setAttribute('fill','#e8503a')}if(document.readyState!='loading')f();else document.addEventListener('DOMContentLoaded',f)})();
+;(function(){function tidy(){var t=document.getElementById('tcard'),c=document.querySelector('#out .ctas');if(t&&c&&t.nextElementSibling!==c)t.after(c);
+var k=document.getElementById('coll');if(k&&!k.__v38){k.__v38=1;k.classList.add('coll19c');k.addEventListener('click',function(){k.classList.toggle('open')})}
+var L=document.getElementById('dpList');if(L){var n=0;[].forEach.call(L.children,function(d){var lk=d.textContent.indexOf('••')>-1;if(lk){n++;d.classList.toggle('dp19h',n>2)}else d.classList.remove('dp19h')});if(!L.__v38){L.__v38=1;new MutationObserver(function(){setTimeout(tidy,0)}).observe(L,{childList:true,subtree:true,characterData:true})}}}
+document.addEventListener('saju',function(){setTimeout(tidy,50);setTimeout(tidy,600)});if(document.readyState!='loading')setTimeout(tidy,300);else document.addEventListener('DOMContentLoaded',function(){setTimeout(tidy,300)})})();
 
 (function(){
 var COL={Wood:"#8fd8a7",Fire:"#f7a8c6",Earth:"#ffe45f",Metal:"#c8b6fa",Water:"#91c9f9"};
@@ -1551,10 +1569,10 @@ function grad(x,x0,y0,x1,y1,cs){var g=x.createLinearGradient(x0,y0,x1,y1);cs.for
 async function draw(r){var H=window.__H,el=H.sEl(r.ds),b=r.P.day[1],C=COL[el];
  var fo=window.__FOIL?__FOIL(r.P):null,fi=fo&&__FOILINFO[fo];
  var c=document.createElement("canvas");c.width=1080;c.height=1920;var x=c.getContext("2d");
- try{await Promise.all(["400 140px Instr","italic 400 140px Instr","800 40px Rubik","600 30px Rubik","800 60px PKR"].map(function(f){return document.fonts.load(f)}))}catch(e){}
+ try{await Promise.all(["400 48px WM","38px 'Song Myung'","400 140px Instr","italic 400 140px Instr","800 40px Rubik","600 30px Rubik","800 60px PKR"].map(function(f){return document.fonts.load(f)}))}catch(e){}
  x.fillStyle="#efe9df";x.fillRect(0,0,1080,1920);
  // header
- x.fillStyle=INK;x.textBaseline="alphabetic";x.textAlign="left";x.font="900 46px Rubik, sans-serif";x.letterSpacing="-3px";x.save();x.translate(69,73);x.scale(56/100,56/100);x.fillStyle="#e8503a";x.beginPath();x.roundRect(6,6,88,88,12);x.fill();x.strokeStyle="#fff";x.lineWidth=2.4;x.beginPath();x.roundRect(13,13,74,74,6);x.stroke();x.fillStyle="#fff";x.textAlign="center";x.letterSpacing="0px";x.font="38px 'Song Myung', serif";x.fillText("인",50,47);x.fillText("연",50,82);x.restore();x.fillStyle=INK;x.textAlign="left";x.font="900 46px Rubik, sans-serif";x.letterSpacing="-3px";x.fillText("INYEON",136,118);x.letterSpacing="0px";
+ x.fillStyle=INK;x.textBaseline="alphabetic";x.textAlign="left";x.font="900 46px Rubik, sans-serif";x.letterSpacing="-3px";x.save();x.translate(69,73);x.scale(56/100,56/100);x.fillStyle="#e8503a";x.beginPath();x.roundRect(6,6,88,88,12);x.fill();x.strokeStyle="#fff";x.lineWidth=2.4;x.beginPath();x.roundRect(13,13,74,74,6);x.stroke();x.fillStyle="#fff";x.textAlign="center";x.letterSpacing="0px";x.font="38px 'Song Myung', serif";x.fillText("인",50,47);x.fillText("연",50,82);x.restore();x.fillStyle=INK;x.textAlign="left";x.font="400 48px WM, serif";x.letterSpacing="1px";x.fillText("INYEON",140,118);x.letterSpacing="0px";
  x.textAlign="right";x.font="600 24px Rubik, sans-serif";x.letterSpacing="4px";x.fillText("KOREAN SAJU",880,112);x.letterSpacing="0px";x.font="800 34px PKR, Rubik, sans-serif";x.fillText("인연",1008,114);
  x.fillRect(72,150,936,2);
  // headline
@@ -1771,7 +1789,7 @@ window.__DRAWN={sheet,toHangul};
   button:focus-visible{outline:2px solid;outline-offset:2px}
   .scene{isolation:isolate;position:relative;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh;min-height:410px;background:var(--paper);padding:max(8px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom))}
   .row{display:flex;align-items:center;justify-content:space-between;width:min(100%,460px);margin:auto}
-  .logo{display:flex;gap:5px;align-items:center;font:900 21px Pre,Arial;letter-spacing:-1.4px}
+  .logo{display:flex;gap:6px;align-items:center;font:400 21px WM,serif;letter-spacing:.015em}
   .mini{font:700 10px Pre,Rubik,Arial;letter-spacing:.12em;text-transform:uppercase}
   .stage{position:relative;display:grid;place-items:center;perspective:900px;touch-action:none;-webkit-user-select:none;user-select:none}
   .wave{position:absolute;inset:0;background:radial-gradient(closest-side at 50% 46%,var(--tone),transparent);z-index:-1;opacity:0}
