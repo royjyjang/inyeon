@@ -94,3 +94,18 @@ window.__confetti=function(n){if(n===0)return;if(matchMedia("(prefers-reduced-mo
 var k=document.getElementById('coll');if(k&&!k.__v38){k.__v38=1;k.classList.add('coll19c');k.addEventListener('click',function(){k.classList.toggle('open')})}
 var L=document.getElementById('dpList');if(L){var n=0;[].forEach.call(L.children,function(d){var lk=d.textContent.indexOf('••')>-1;if(lk){n++;d.classList.toggle('dp19h',n>2)}else d.classList.remove('dp19h')});if(!L.__v38){L.__v38=1;new MutationObserver(function(){setTimeout(tidy,0)}).observe(L,{childList:true,subtree:true,characterData:true})}}}
 document.addEventListener('saju',function(){setTimeout(tidy,50);setTimeout(tidy,600)});if(document.readyState!='loading')setTimeout(tidy,300);else document.addEventListener('DOMContentLoaded',function(){setTimeout(tidy,300)})})();
+;(function(){
+var ORDER=['ultra','double','gold','steel','peach',null];
+var MEAN={ultra:'Noble Guardian and Peach Blossom, both in one chart.',double:'The attraction star appears twice in the chart.',gold:'The helper star sits in your own day seat.',steel:'A commanding star in the day pillar.',peach:'The attraction star, the mark of natural charm.'};
+function open(){var r=window.__R;if(!r||!window.__PC)return;var mine=window.__FOIL?__FOIL(r.P):null;var orig=window.__FOIL;
+ var el=(document.querySelector('#tcard .pc19')||{}).className||'';var m=el.match(/e19-(\w+)/);el=m?m[1]:(r.el||'Fire');
+ var rows=ORDER.map(function(t){window.__FOIL=function(){return t};var c=__PC(r,el,{});var fi=t&&__FOILINFO[t];
+  var name=fi?fi[0]+' · '+fi[1]:'Standard',odds=fi?'About 1 in '+fi[2]+' people':'About 6 in 10 people',mean=fi?MEAN[t]:'A clean card, no foil. Most people start here.';
+  return '<div class="row'+(t===mine?' me':'')+'">'+c+'<div class="tx"><b>'+name+(t===mine?'<span class="yt">YOURS</span>':'')+'</b><div class="od">'+odds+'</div><p>'+mean+'</p></div></div>'}).join('');
+ window.__FOIL=orig;
+ var o=document.createElement('div');o.id='rar19';o.innerHTML='<div class="sh"><button class="x" aria-label="Close">×</button><h3>Card rarities</h3><p class="sub">Your birth chart decides your card, so every rarity is earned, not bought. Rarer cards come from rarer star patterns in a chart.</p>'+rows+'</div>';
+ o.addEventListener('click',function(e){if(e.target===o||e.target.closest('.x'))o.remove()});document.body.appendChild(o);try{track&&track('click-rarity')}catch(e){}}
+window.__RAR=open;
+document.addEventListener('saju',function(){setTimeout(function(){var n=document.querySelector('#tcard .foilnote');if(n&&!n.querySelector('.rarbtn')){var b=document.createElement('button');b.className='rarbtn';b.textContent='See all 6 rarities';b.onclick=open;n.appendChild(b)}},400)});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#tcard .ftag'))open()});
+})();
