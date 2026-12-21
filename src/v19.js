@@ -109,3 +109,20 @@ window.__RAR=open;
 document.addEventListener('saju',function(){setTimeout(function(){var n=document.querySelector('#tcard .foilnote');if(n&&!n.querySelector('.rarbtn')){var b=document.createElement('button');b.className='rarbtn';b.textContent='See all 6 rarities';b.onclick=open;n.appendChild(b)}},400)});
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#tcard .ftag'))open()});
 })();
+
+/* Logo = home: tapping INYEON (top left) goes back to the screen the site opens on, at the top
+   (no birthday yet: the start screen; birthday saved: My Type, same as a fresh visit) */
+(function(){
+ function home(){
+  document.querySelectorAll('.tview').forEach(function(v){v.remove()});
+  var g=document.body.classList.contains('has')?'type':'today';
+  var t=document.querySelector('#tabs [data-g="'+g+'"]');
+  if(t)t.click();else{try{history.replaceState(null,"","#"+g)}catch(e){}}
+  window.scrollTo(0,0);
+ }
+ window.__INY_HOME=home;
+ var L=document.querySelector('nav .logo');if(!L||L.__home)return;L.__home=1;
+ L.setAttribute('role','link');L.setAttribute('tabindex','0');L.setAttribute('aria-label','INYEON home');L.style.cursor='pointer';
+ L.addEventListener('click',function(e){e.preventDefault();home()});
+ L.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();home()}});
+})();

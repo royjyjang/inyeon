@@ -17,6 +17,7 @@
   host=document.createElement("div");host.id="rev24";host.style.cssText="position:fixed;inset:0;z-index:11000;overflow:auto";document.body.appendChild(host);document.body.style.overflow="hidden";
   var snd=soundPref();if(snd)window.InyeonReveal.activateSound();
   try{ctl=window.InyeonReveal.play(host,r,{sound:snd,haptic:true,onKeep:keep});
+   host.shadowRoot&&host.shadowRoot.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".logo")){keep();window.__INY_HOME&&window.__INY_HOME()}});
    host.shadowRoot&&host.shadowRoot.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".sound")){setTimeout(function(){var s=host&&host.shadowRoot.querySelector(".sound");try{localStorage.setItem("inyeon-sound",s&&s.getAttribute("aria-pressed")==="true"?"on":"off")}catch(_){}},0)}});
   }catch(err){console.warn(err);close();rv.hidden=false}
  });

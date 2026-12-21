@@ -1766,6 +1766,23 @@ document.addEventListener('saju',function(){setTimeout(function(){var n=document
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#tcard .ftag'))open()});
 })();
 
+/* Logo = home: tapping INYEON (top left) goes back to the screen the site opens on, at the top
+   (no birthday yet: the start screen; birthday saved: My Type, same as a fresh visit) */
+(function(){
+ function home(){
+  document.querySelectorAll('.tview').forEach(function(v){v.remove()});
+  var g=document.body.classList.contains('has')?'type':'today';
+  var t=document.querySelector('#tabs [data-g="'+g+'"]');
+  if(t)t.click();else{try{history.replaceState(null,"","#"+g)}catch(e){}}
+  window.scrollTo(0,0);
+ }
+ window.__INY_HOME=home;
+ var L=document.querySelector('nav .logo');if(!L||L.__home)return;L.__home=1;
+ L.setAttribute('role','link');L.setAttribute('tabindex','0');L.setAttribute('aria-label','INYEON home');L.style.cursor='pointer';
+ L.addEventListener('click',function(e){e.preventDefault();home()});
+ L.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();home()}});
+})();
+
 (function(){
 var COL={Wood:"#8fd8a7",Fire:"#f7a8c6",Earth:"#ffe45f",Metal:"#c8b6fa",Water:"#91c9f9"};
 var KN=["큰나무","덩굴","태양","촛불","산","정원","칼","보석","바다","비"],AK=["쥐","소","호랑이","토끼","용","뱀","말","양","원숭이","닭","개","돼지"];
@@ -1996,7 +2013,7 @@ window.__DRAWN={sheet,toHangul};
   button:focus-visible{outline:2px solid;outline-offset:2px}
   .scene{isolation:isolate;position:relative;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh;min-height:410px;background:var(--paper);padding:max(8px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom))}
   .row{display:flex;align-items:center;justify-content:space-between;width:min(100%,460px);margin:auto}
-  .logo{display:flex;gap:6px;align-items:center;font:400 21px WM,serif;letter-spacing:.015em}
+  .logo{display:flex;gap:6px;align-items:center;font:400 21px WM,serif;letter-spacing:.015em;cursor:pointer}
   .mini{font:700 10px Pre,Rubik,Arial;letter-spacing:.12em;text-transform:uppercase}
   .stage{position:relative;display:grid;place-items:center;perspective:900px;touch-action:none;-webkit-user-select:none;user-select:none}
   .wave{position:absolute;inset:0;background:radial-gradient(closest-side at 50% 46%,var(--tone),transparent);z-index:-1;opacity:0}
@@ -2223,6 +2240,7 @@ window.__DRAWN={sheet,toHangul};
   host=document.createElement("div");host.id="rev24";host.style.cssText="position:fixed;inset:0;z-index:11000;overflow:auto";document.body.appendChild(host);document.body.style.overflow="hidden";
   var snd=soundPref();if(snd)window.InyeonReveal.activateSound();
   try{ctl=window.InyeonReveal.play(host,r,{sound:snd,haptic:true,onKeep:keep});
+   host.shadowRoot&&host.shadowRoot.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".logo")){keep();window.__INY_HOME&&window.__INY_HOME()}});
    host.shadowRoot&&host.shadowRoot.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".sound")){setTimeout(function(){var s=host&&host.shadowRoot.querySelector(".sound");try{localStorage.setItem("inyeon-sound",s&&s.getAttribute("aria-pressed")==="true"?"on":"off")}catch(_){}},0)}});
   }catch(err){console.warn(err);close();rv.hidden=false}
  });
