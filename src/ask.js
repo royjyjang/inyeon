@@ -40,12 +40,14 @@ let S={love:null,work:null,q:"",name:""},root;
 /* v46 · paid unlock. Fill the two Gumroad links when the products exist; codes live on the Gumroad receipt. */
 const PAY={g5:"https://seoulite74.gumroad.com/l/readings5",g1:"https://seoulite74.gumroad.com/l/reading1",codes:{"0ec3cfc01d3c30c0d5bb90d3a23e3c5ff63c41fa908973541444623cc8e6b859":5,"201dd5c64c80141511ab53be135e5da42c65ed53521cbfd74a1e146af3a49064":1}}; /* codes: {sha256(CODE): credits} */
 const CR="inyeon-credits",UL="inyeon-unlocked";
-const cred=()=>{try{return+localStorage.getItem(CR)||0}catch(e){return 0}};
-const setCred=n=>{try{localStorage.setItem(CR,String(Math.max(0,n)))}catch(e){}};
-const opened=()=>{try{return JSON.parse(localStorage.getItem(UL)||"[]")}catch(e){return[]}};
-const isOpen=id=>opened().includes(id);
-const markOpen=id=>{try{const L=opened();if(!L.includes(id))L.push(id);localStorage.setItem(UL,JSON.stringify(L.slice(-50)))}catch(e){}};
-const usedCodes=()=>{try{return JSON.parse(localStorage.getItem("inyeon-codes")||"[]")}catch(e){return[]}};
+/* memory fallback: if storage is blocked (some private modes), a paid unlock still works for this visit */
+const MEM={cr:null,ul:null,codes:null};
+const cred=()=>{try{const v=localStorage.getItem(CR);if(v!=null)return+v||0}catch(e){}return MEM.cr||0};
+const setCred=n=>{MEM.cr=Math.max(0,n);try{localStorage.setItem(CR,String(MEM.cr))}catch(e){}};
+const opened=()=>{try{const v=localStorage.getItem(UL);if(v)return JSON.parse(v)}catch(e){}return MEM.ul||[]};
+const isOpen=id=>opened().includes(id)||(MEM.ul||[]).includes(id);
+const markOpen=id=>{const L=opened();if(!L.includes(id))L.push(id);MEM.ul=L.slice(-50);try{localStorage.setItem(UL,JSON.stringify(MEM.ul))}catch(e){}};
+const usedCodes=()=>{try{const v=localStorage.getItem("inyeon-codes");if(v)return JSON.parse(v)}catch(e){}return MEM.codes||[]};
 async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 const top=()=>`<div class="top"><span>INYEON</span><button class="x" aria-label="Close" type="button">×</button></div>`;
 function shell(html){if(!root){root=document.createElement("div");root.id="ask";document.body.appendChild(root)}
@@ -55,7 +57,7 @@ function close(){if(root)root.hidden=true;document.documentElement.style.overflo
 function open(src){track("ask-open-"+(src||"x"));const r=window.__R;
  if(!r){tab("today");setTimeout(()=>{const b=$("bd");b&&b.scrollIntoView({behavior:"smooth",block:"center"});b&&b.focus()},80);window.__W&&__W.toast&&__W.toast("Enter your birthday first. Then ask your chart anything.");return}
  form()}
-function form(){const r=window.__R,L=lib();
+function form(){const r=window.__R,L=lib().filter(x=>String(x.id).split("|")[0]===String(r.bnum));
  shell(`<div class="lab">Ask your chart · first 2 parts free</div>
  <h1>What's on your mind, <i>${esc(r.btype)}</i>?</h1>
  <p class="lede">Three quick taps. We read your four pillars against it and write you a 17-part reading.</p>
@@ -137,9 +139,9 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
  $("askHave").onclick=()=>{$("askCodeBox").hidden=false;$("askCode").focus()};
  $("askUse").onclick=async()=>{const c=$("askCode").value.trim().toUpperCase().replace(/\s+/g,"");if(!c)return;
   let h="";try{h=await sha(c)}catch(e){}
-  const n=PAY.codes[h];if(!n){track("ask-code-bad");$("askThx").innerHTML=`<div class="thanks">That code didn't work. Check for typos, or email us and we'll fix it fast.</div>`;return}
+  const n=PAY.codes[h];if(!n){track("ask-code-bad");$("askThx").innerHTML=`<div class="thanks">That code didn't work. Check for typos, or email <b>inyeon.seoul@gmail.com</b> with your receipt and we'll fix it fast.</div>`;return}
   const U=usedCodes();if(U.includes(h)){$("askThx").innerHTML=`<div class="thanks">This code was already used on this device.</div>`;return}
-  try{U.push(h);localStorage.setItem("inyeon-codes",JSON.stringify(U))}catch(e){}
+  U.push(h);MEM.codes=U;try{localStorage.setItem("inyeon-codes",JSON.stringify(U))}catch(e){}
   setCred(cred()+n-1);markOpen(id);track("ask-code-ok-"+n);report(true)};
  $("askShare").onclick=shareFn;
  function shareFn(){return shareIt()}
