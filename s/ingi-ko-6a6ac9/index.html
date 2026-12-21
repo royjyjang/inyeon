@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>이인기 님의 재물부 · INYEON</title>
+<style>
+:root{--ver:#e8503a;--cream:#f4ecdc;--ser:'Noto Serif KR','AppleMyungjo','Nanum Myeongjo',serif;--sans:-apple-system,'Apple SD Gothic Neo','Pretendard','Noto Sans KR',sans-serif}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#211a15;color:var(--cream);font:16px/1.7 var(--ser);word-break:keep-all}
+body{min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(120% 70% at 50% 30%,#3a2d23 0%,#211a15 60%,#17120e 100%);z-index:-1}
+.sans{font-family:var(--sans);letter-spacing:.12em;font-size:12px}
+.logo{display:flex;align-items:center;gap:8px;justify-content:center;font:700 15px/1 var(--sans);letter-spacing:.06em;color:var(--cream);padding:22px 0 0}
+.logo svg{width:24px;height:24px;color:var(--ver)}
+#stage{position:relative;height:calc(100svh - 60px);min-height:620px;display:flex;align-items:center;justify-content:center;perspective:1400px}
+.env{position:relative;width:min(84vw,360px);aspect-ratio:1.45;cursor:pointer;transition:transform .9s cubic-bezier(.6,0,.3,1),opacity .6s}
+.env .back,.env .front,.env .flap{position:absolute;inset:0;border-radius:6px}
+.paper{background-color:#efe3cb;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .24 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(160deg,#f4ead6,#e6d6b8)}
+.env .back{box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.env .front{clip-path:polygon(0 30%,50% 64%,100% 30%,100% 100%,0 100%);z-index:3}
+.env .flap{clip-path:polygon(0 0,100% 0,50% 64%);z-index:4;transform-origin:50% 0;transition:transform .9s cubic-bezier(.5,0,.2,1),z-index 0s .45s;filter:brightness(.97) drop-shadow(0 3px 3px rgba(0,0,0,.12))}
+.band{position:absolute;left:0;right:0;top:48%;height:15%;background:var(--ver);z-index:5;transition:transform .6s,opacity .6s;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.band:after{content:"";position:absolute;inset:4px 0;border-top:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35)}
+.stamp{position:absolute;left:50%;top:55.5%;width:19%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-4deg);z-index:6;background:#f1e5cd;border-radius:50%;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .6s,opacity .5s}
+.stamp img{width:74%;mix-blend-mode:multiply}
+.to{position:absolute;left:0;right:0;bottom:8%;text-align:center;color:#6a5a45;z-index:6;font-size:clamp(15px,4.4vw,19px);transition:opacity .4s}
+.env.open .flap{transform:rotateX(180deg);z-index:1}
+.env.open .band{transform:translateX(110%);opacity:0}
+.env.open .stamp{transform:translate(-50%,-50%) rotate(40deg) scale(.4);opacity:0}
+.env.open .to{opacity:0}
+.env.gone{opacity:0;transform:translateY(40vh) scale(.9)}
+.hint{position:absolute;bottom:24px;left:0;right:0;text-align:center;color:#b8a78c;transition:opacity .4s}
+.hint b{display:block;font:400 16px var(--ser);letter-spacing:0;color:#e8dcc4;margin-top:6px}
+#reveal{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .6s}
+#reveal.on{opacity:1;pointer-events:auto}
+.sheet{position:relative;width:min(72vw,calc((100svh - 230px)*480/928),360px);aspect-ratio:480/928;background:url(s0.jpg) center/cover;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:scale(.94);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+#reveal.on .sheet{transform:scale(1)}
+.lay{position:absolute;inset:0;background:url(s1.jpg) center/cover;-webkit-mask-image:linear-gradient(to bottom,#000 40%,transparent 60%);mask-image:linear-gradient(to bottom,#000 40%,transparent 60%);-webkit-mask-size:100% 250%;mask-size:100% 250%;-webkit-mask-position:0 100%;mask-position:0 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.lay.go{transition:-webkit-mask-position 3.4s cubic-bezier(.45,.05,.4,1),mask-position 3.4s cubic-bezier(.45,.05,.4,1);-webkit-mask-position:0 0;mask-position:0 0}
+.nm{position:absolute;background:url(name.jpg) center/100% 100%;-webkit-mask-image:linear-gradient(to right,#000 42%,transparent 58%);mask-image:linear-gradient(to right,#000 42%,transparent 58%);-webkit-mask-size:260% 100%;mask-size:260% 100%;-webkit-mask-position:100% 0;mask-position:100% 0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.nm.go{transition:-webkit-mask-position 2.1s cubic-bezier(.5,.1,.4,1),mask-position 2.1s cubic-bezier(.5,.1,.4,1);-webkit-mask-position:0 0;mask-position:0 0}
+.sl{position:absolute;opacity:0;mix-blend-mode:multiply;transform:scale(2.3) rotate(-8deg);transition:transform .22s cubic-bezier(.5,0,.8,.4),opacity .12s}
+.sl.go{opacity:.95;transform:scale(1) rotate(6deg)}
+.shake{animation:sh .35s}
+@keyframes sh{20%{transform:translate(2px,1px)}40%{transform:translate(-2px,-1px)}60%{transform:translate(1px,-1px)}80%{transform:translate(-1px,1px)}}
+.step{height:26px;margin-top:18px;color:#cdbb9c;font-size:15px;text-align:center;transition:opacity .4s}
+.cap{text-align:center;opacity:0;transform:translateY(8px);transition:all .8s;margin-top:-26px}
+.cap.on{opacity:1;transform:none}
+.cap .k{font-size:22px;letter-spacing:.04em}
+.cap .s{color:#b8a78c;margin-top:2px}
+.down{margin-top:10px;color:#b8a78c;animation:bob 1.6s infinite}
+@keyframes bob{50%{transform:translateY(5px)}}
+main{max-width:520px;margin:0 auto;padding:30px 22px 70px;display:none}
+main.on{display:block}
+h2{font-weight:500;font-size:27px;line-height:1.35;margin:6px 0 14px;color:#f6eedf}
+.sec{margin:56px 0}
+.lab{color:#e58a76}
+.img{width:100%;display:block;border-radius:3px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+p.lead{color:#d6c9b1}
+ol{list-style:none;padding:0;counter-reset:i}
+ol li{counter-increment:i;position:relative;padding:16px 0 16px 44px;border-top:1px solid rgba(244,236,220,.14);color:#d6c9b1}
+ol li:before{content:counter(i,decimal-leading-zero);position:absolute;left:0;top:19px;font:12px var(--sans);letter-spacing:.12em;color:#e58a76}
+ol li b{display:block;color:#f6eedf;font-weight:500;font-size:18px;margin-bottom:2px}
+.hour{display:flex;gap:16px;align-items:center;background:rgba(244,236,220,.06);border:1px solid rgba(244,236,220,.14);border-radius:12px;padding:16px;margin:16px 0 6px}
+.hour .big{font-size:24px;color:#f6eedf;white-space:nowrap}
+.hour small{color:#b8a78c;display:block;font-size:13px}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.files a{display:block;text-decoration:none;color:var(--cream);background:rgba(244,236,220,.06);border:1px solid rgba(244,236,220,.14);border-radius:12px;overflow:hidden}
+.files a .th{height:150px;background-size:cover;background-position:center top}
+.files a div.t{padding:10px 12px 12px;font-size:15px}
+.files a div.t small{display:block;color:#b8a78c;font:12px var(--sans);margin-top:2px}
+.serial{text-align:center;color:#b8a78c;margin-top:50px}
+.serial b{display:block;font:400 22px Georgia,serif;letter-spacing:.08em;color:#f6eedf;margin-top:6px}
+.replay{display:block;margin:26px auto 0;background:none;border:1px solid rgba(244,236,220,.3);color:var(--cream);border-radius:99px;padding:10px 22px;font:inherit;font-size:14px;cursor:pointer}
+footer{text-align:center;color:#8f7f68;font:12px/1.8 var(--sans);margin-top:40px}
+</style></head><body>
+<div class="logo"><svg viewBox="0 0 100 100"><rect x="6" y="6" width="88" height="88" rx="12" fill="currentColor"/><rect x="13" y="13" width="74" height="74" rx="6" fill="none" stroke="#fff" stroke-width="2.4"/><text x="50" y="47" text-anchor="middle" font-family="serif" font-size="38" fill="#fff">인</text><text x="50" y="82" text-anchor="middle" font-family="serif" font-size="38" fill="#fff">연</text></svg>INYEON</div>
+<section id="stage">
+ <div class="env" id="env" role="button" aria-label="부적 열기">
+  <div class="back paper"></div><div class="front paper"></div><div class="flap paper"></div>
+  <div class="band"></div><div class="stamp"><img src="seal.png" alt=""></div>
+  <div class="to">이인기 님께</div>
+ </div>
+ <div class="hint sans" id="hint">2026년 12월 21일<b>눌러서 열어 보세요</b></div>
+ <div id="reveal">
+  <div class="sheet" id="sheet"><div class="lay" id="lay"></div><div class="nm" id="nm"></div><img class="sl" id="sl" src="seal.png" alt=""></div>
+  <div class="step" id="step"></div>
+  <div class="cap" id="cap"><div class="k">이인기</div><div class="sans s">이인기 님만을 위한 재물부</div><div class="sans down">▾ 아래로</div></div>
+ </div>
+</section>
+<main id="main">
+ <div class="sec">
+  <div class="sans lab">소장 증서</div>
+  <h2>이 부적에 담긴 이야기</h2>
+  <img class="img" src="cert.jpg" alt="이인기 님의 소장 증서">
+ </div>
+ <div class="sec">
+  <div class="sans lab">나의 재물 지도</div>
+  <h2>비어 있던 재물 자리</h2>
+  <p class="lead" style="margin-bottom:16px">사주 여덟 글자에 재물을 뜻하는 토가 하나도 없어요. 재물부가 그 자리를 채워요.</p>
+  <img class="img" src="map.jpg" alt="이인기 님의 재물 지도">
+ </div>
+ <div class="sec">
+  <div class="sans lab">간직하는 법</div>
+  <h2>나를 위한 작은 의식</h2>
+  <p class="lead">옛날에는 부적을 작게 접어 늘 몸에 지녔어요. 이인기 님의 부적은 휴대폰 속에 지니면 돼요.</p>
+  <div class="hour"><div class="big">오후 5~7시</div><div>이인기 님이 태어난 유시, 닭의 시간<small>이 시간을 기준으로 사주를 세웠어요.</small></div></div>
+  <ol>
+   <li><b>배경화면으로 두기</b>유시에 하루 한 번, 조용히 바라보며 소원을 읽어 주세요. "살림에 여유가 깃들기를."</li>
+   <li><b>좋은 달 첫날 다시 읽기</b>1월, 4월, 7월 첫날에는 소원 한 줄을 소리 내어 읽어 보세요.</li>
+   <li><b>증서 간직하기</b>증서의 고유 번호는 세상에 이 부적 하나뿐이에요.</li>
+  </ol>
+ </div>
+ <div class="sec">
+  <div class="sans lab">내 파일</div>
+  <h2>저장해 두세요</h2>
+  <div class="files">
+   <a href="lock.jpg" download="이인기_재물부_배경화면.jpg"><div class="th" style="background-image:url(lock.jpg)"></div><div class="t">배경화면<small>휴대폰 잠금화면용</small></div></a>
+   <a href="bujeok.jpg" download="이인기_재물부.jpg"><div class="th" style="background-image:url(bujeok.jpg)"></div><div class="t">부적 원본<small>고해상도</small></div></a>
+   <a href="cert.jpg" download="이인기_소장증서.jpg"><div class="th" style="background-image:url(cert.jpg)"></div><div class="t">소장 증서<small>전체 한 장</small></div></a>
+   <a href="map.jpg" download="이인기_재물지도.jpg"><div class="th" style="background-image:url(map.jpg)"></div><div class="t">재물 지도<small>전체 한 장</small></div></a>
+  </div>
+ </div>
+ <div class="serial sans">고유 번호<b>IY · 261221 · B3V</b></div>
+ <button class="replay" id="replay">처음부터 다시 보기</button>
+ <footer>한국 전통 부적에서 영감을 받은 디자인 작품이에요<br>재미로, 마음을 담아 간직해 주세요</footer>
+</main>
+<script>
+const P={W:480,H:928,nb:[134.99,767.59,130.01,108.83],seal:[270.9,788.94,67.93,66.11]}
+const $=id=>document.getElementById(id)
+const pc=(v,t)=>v/t*100+'%'
+Object.assign($('nm').style,{left:pc(P.nb[0],P.W),top:pc(P.nb[1],P.H),width:pc(P.nb[2],P.W),height:pc(P.nb[3],P.H)})
+Object.assign($('sl').style,{left:pc(P.seal[0],P.W),top:pc(P.seal[1],P.H),width:pc(P.seal[2],P.W)})
+const step=t=>{const s=$('step');s.style.opacity=0;setTimeout(()=>{s.textContent=t;s.style.opacity=t?1:0},250)}
+let busy=false,T=[]
+const at=(ms,f)=>T.push(setTimeout(f,ms))
+function play(){if(busy)return;busy=true
+ $('env').classList.add('open');$('hint').style.opacity=0;navigator.vibrate&&navigator.vibrate(12)
+ at(1400,()=>$('env').classList.add('gone'))
+ at(1700,()=>{$('reveal').classList.add('on');step('부적을 그리고 있어요')})
+ at(2300,()=>$('lay').classList.add('go'))
+ at(5800,()=>step('이름을 쓰고 있어요'))
+ at(6100,()=>$('nm').classList.add('go'))
+ at(8400,()=>step(''))
+ at(8500,()=>$('sl').classList.add('go'))
+ at(8720,()=>{$('sheet').classList.add('shake');navigator.vibrate&&navigator.vibrate([30,20,60])})
+ at(9400,()=>{$('cap').classList.add('on');$('main').classList.add('on')})
+}
+$('env').onclick=play
+$('replay').onclick=()=>{T.forEach(clearTimeout);T=[];window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{busy=false;$('env').className='env';$('hint').style.opacity=1;$('reveal').classList.remove('on');['lay','nm','sl'].forEach(i=>$(i).classList.remove('go'));$('sheet').classList.remove('shake');$('cap').classList.remove('on');$('main').classList.remove('on');$('step').textContent=''},500)}
+</script>
+</body></html>
