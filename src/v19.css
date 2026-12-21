@@ -410,3 +410,10 @@ button.buy.hot *{color:#fbf8f2!important}
    Otherwise the panels shrink to a narrow column on phones (80px in from each side). */
 #fullSlot>.band{padding-left:0!important;padding-right:0!important}
 #fullSlot>.band>.wrap{padding-left:0!important;padding-right:0!important;max-width:none!important}
+
+/* Phones: fill the screen. Side gutter 40px -> 20px, grey panels run edge to edge with text inset 20px. */
+@media (max-width:600px){
+ .wrap{padding-left:4px!important;padding-right:4px!important}
+ #out2 .wrap{padding:16px!important}
+ .band .box{margin-left:-20px!important;margin-right:-20px!important;padding-left:20px!important;padding-right:20px!important;border-radius:0!important}
+}
