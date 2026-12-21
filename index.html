@@ -2419,7 +2419,7 @@ const lib=()=>{try{return JSON.parse(localStorage.getItem(LIB)||"[]")}catch(e){r
 const saveLib=x=>{try{const L=lib().filter(r=>r.id!==x.id);L.unshift(x);localStorage.setItem(LIB,JSON.stringify(L.slice(0,10)))}catch(e){}};
 let S={love:null,work:null,q:"",name:""},root;
 /* v46 · paid unlock. Fill the two Gumroad links when the products exist; codes live on the Gumroad receipt. */
-const PAY={g5:"https://seoulite74.gumroad.com/l/readings5",g1:"https://seoulite74.gumroad.com/l/reading1",codes:{"0ec3cfc01d3c30c0d5bb90d3a23e3c5ff63c41fa908973541444623cc8e6b859":5,"201dd5c64c80141511ab53be135e5da42c65ed53521cbfd74a1e146af3a49064":1}}; /* codes: {sha256(CODE): credits} */
+const PAY={g5:"https://inyeon.gumroad.com/l/readings5",g1:"https://inyeon.gumroad.com/l/reading1",codes:{"0ec3cfc01d3c30c0d5bb90d3a23e3c5ff63c41fa908973541444623cc8e6b859":5,"201dd5c64c80141511ab53be135e5da42c65ed53521cbfd74a1e146af3a49064":1}}; /* codes: {sha256(CODE): credits} */
 const CR="inyeon-credits",UL="inyeon-unlocked";
 /* memory fallback: if storage is blocked (some private modes), a paid unlock still works for this visit */
 const MEM={cr:null,ul:null,codes:null};
