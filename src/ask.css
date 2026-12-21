@@ -112,3 +112,27 @@
 #goodDays .gdl small{display:block;color:#777}
 #goodDays .gdl em{display:block;font-style:normal;font-size:10.5px;color:#3e2723;margin-top:3px;line-height:1.2}
 #goodDays .gdn{font:12px/1.45 Rubik,sans-serif;color:#666;margin:8px 2px 0}
+/* v46 · opened parts + code entry */
+#ask .sec.op{border-bottom:1px solid var(--line);padding-bottom:14px}
+#ask .sec.op h2 em{font-style:normal;margin-right:6px}
+#ask .sec.op.sec2{background:linear-gradient(135deg,#3e2723,#5b3a2e);color:#fff;border-radius:18px;padding:18px;margin-top:18px;border:0}
+#ask .sec.op.sec2 .lab{color:#ffd27a}#ask .sec.op.sec2 h2{color:#fff}
+#ask .secret{font:italic 500 22px/1.45 AF,serif;margin:8px 0 2px}
+#ask .code{margin-top:12px;text-align:center}
+#ask #askHave{background:none;border:0;color:#6b5f57;text-decoration:underline;font:500 13px Rubik,sans-serif;cursor:pointer;padding:6px}
+#ask #askCodeBox{display:flex;gap:8px;margin-top:8px}
+#ask #askCodeBox[hidden]{display:none}
+#ask #askCode{flex:1;min-width:0;padding:12px;border:1px solid var(--line);border-radius:12px;font:600 15px Rubik,sans-serif;letter-spacing:.04em}
+#ask #askUse{padding:12px 16px;border:0;border-radius:12px;background:#3e2723;color:#fff;font:600 14px Rubik,sans-serif}
+#ask .sec.op.sec2 h2,#ask .sec.op.sec2 .secret,#ask .sec.op.sec2 p{color:#fff!important}
+#ask .more2{margin:22px 0 0;padding:18px;border:1px solid var(--line);border-radius:18px;background:#fff;text-align:center}
+#ask .more2 b{font:500 20px AF,serif}#ask .more2 p{margin:6px 0 12px;color:#6b5f57}
+#ask .more2 .go{background:#3e2723;color:#fff;margin:0}
+#dailyS{display:none!important}
+/* v46 · birth city autocomplete */
+.bcw{margin:10px 0;text-align:left}.bcw label{display:block;font-weight:600}.bcw small{font-weight:400;opacity:.7}
+.bcbox{position:relative;margin-top:6px}.bcbox input{width:100%;box-sizing:border-box}
+.bcbox ul{position:absolute;left:0;right:0;top:100%;z-index:50;margin:4px 0 0;padding:4px;list-style:none;background:#fff;border:1px solid #e4dcd3;border-radius:12px;box-shadow:0 10px 30px #0002;max-height:300px;overflow:auto}
+.bcbox li{padding:10px 12px;border-radius:8px;cursor:pointer;display:flex;flex-direction:column;gap:2px;font-size:15px}
+.bcbox li span{font-size:12px;color:#8a7f76}.bcbox li.on,.bcbox li:hover{background:#f6efe7}
+.bcok{margin:6px 0 0;font-size:12px;color:#3d7a4f;min-height:0}

@@ -37,6 +37,16 @@ const LIB="inyeon-readings";
 const lib=()=>{try{return JSON.parse(localStorage.getItem(LIB)||"[]")}catch(e){return[]}};
 const saveLib=x=>{try{const L=lib().filter(r=>r.id!==x.id);L.unshift(x);localStorage.setItem(LIB,JSON.stringify(L.slice(0,10)))}catch(e){}};
 let S={love:null,work:null,q:"",name:""},root;
+/* v46 · paid unlock. Fill the two Gumroad links when the products exist; codes live on the Gumroad receipt. */
+const PAY={g5:"",g1:"",codes:{"0ec3cfc01d3c30c0d5bb90d3a23e3c5ff63c41fa908973541444623cc8e6b859":5,"201dd5c64c80141511ab53be135e5da42c65ed53521cbfd74a1e146af3a49064":1}}; /* codes: {sha256(CODE): credits} */
+const CR="inyeon-credits",UL="inyeon-unlocked";
+const cred=()=>{try{return+localStorage.getItem(CR)||0}catch(e){return 0}};
+const setCred=n=>{try{localStorage.setItem(CR,String(Math.max(0,n)))}catch(e){}};
+const opened=()=>{try{return JSON.parse(localStorage.getItem(UL)||"[]")}catch(e){return[]}};
+const isOpen=id=>opened().includes(id);
+const markOpen=id=>{try{const L=opened();if(!L.includes(id))L.push(id);localStorage.setItem(UL,JSON.stringify(L.slice(-50)))}catch(e){}};
+const usedCodes=()=>{try{return JSON.parse(localStorage.getItem("inyeon-codes")||"[]")}catch(e){return[]}};
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 const top=()=>`<div class="top"><span>INYEON</span><button class="x" aria-label="Close" type="button">×</button></div>`;
 function shell(html){if(!root){root=document.createElement("div");root.id="ask";document.body.appendChild(root)}
  root.hidden=false;document.documentElement.style.overflow="hidden";root.innerHTML=`<div class="w">${top()}${html}</div>`;root.scrollTop=0;
@@ -82,7 +92,8 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
   ["⏳","Your 10-year cycle",C?`Age ${C.a0} to ${C.a0+9}: what this decade is for`:"What this decade of your life is for"],
   ["🧲","People","Who you attract, and who you should"],
   ["🔐","Only for you","One secret line, just for "+(S.name?esc(S.name):"you")]];
- const lock=(x,i)=>`<div class="lk${i===T.length-1?" sec2":""}"><div class="lab">${String(i+3).padStart(2,"0")} · ${x[1]}</div><h2><em>${x[0]}</em>${x[2]}</h2><div class="bars"><i style="width:96%"></i><i style="width:88%"></i><i style="width:64%"></i></div></div>`;
+ const OPEN=isOpen(id),BODY=OPEN&&window.__READ?__READ(r,S,{key,hard,C}):null;
+ const lock=(x,i)=>BODY?`<div class="sec op${i===T.length-1?" sec2":""}"><div class="lab">${String(i+3).padStart(2,"0")} · ${x[1]}</div><h2><em>${x[0]}</em>${x[2]}</h2>${BODY[i]||""}</div>`:`<div class="lk${i===T.length-1?" sec2":""}"><div class="lab">${String(i+3).padStart(2,"0")} · ${x[1]}</div><h2><em>${x[0]}</em>${x[2]}</h2><div class="bars"><i style="width:96%"></i><i style="width:88%"></i><i style="width:64%"></i></div></div>`;
  const parts=T.length+2;
  shell(`<div class="ahero"><div class="lab">${PRODUCTS.ask.lab}</div><h1>${S.name?esc(S.name)+", the ":"The "}<i>${esc(r.btype.replace(/^the /i,""))}</i></h1>
  <div class="meta"><span>${LOVE.find(x=>x[0]===S.love)[1]}</span><span>${WORK.find(x=>x[0]===S.work)[1]}</span><span>No. ${r.bnum} of 60</span></div></div>
@@ -96,23 +107,43 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
  <p class="note">Real calculation from your birthday. The meaning is in the parts below.</p>
  <div class="sec"><div class="lab">01 · Who you are <span class="free">FREE</span></div><h2>${esc(r.btype)}, explained</h2>${p1.map(t=>`<p>${t}</p>`).join("")}</div>
  <div class="sec"><div class="lab">02 · The big picture <span class="free">FREE</span></div><h2>${esc(GX.jong||GX.geok||"Your pattern")}</h2>${p2.map(t=>`<p>${t}</p>`).join("")}</div>
- <div class="cnt">${T.length} more parts are ready for ${S.name?esc(S.name):"you"} 👇</div>
+ <div class="cnt">${OPEN?`All ${parts} parts are open. Yours to keep 🤍`:`${T.length} more parts are ready for ${S.name?esc(S.name):"you"} 👇`}</div>
  ${T.map(lock).join("")}
- <div class="price" id="askPrice"><div class="lab">Unlock all ${parts} parts</div><h3>Read the rest of your answer</h3>
+ ${OPEN?"":`<div class="price" id="askPrice"><div class="lab">Unlock all ${parts} parts</div><h3>Read the rest of your answer</h3>
   <div class="opt on" data-p="5"><i></i><div><b>5 readings<span class="best">BEST</span></b>$0.99 each · ask 4 more questions later</div><span class="p">$4.99</span></div>
   <div class="opt" data-p="1"><i></i><div><b>This reading only</b>All ${parts} parts, yours to keep</div><span class="p">$1.99</span></div>
   <button class="go" id="askBuy" type="button" style="background:#3e2723;color:#fff">Opening soon · I want this</button>
   <div id="askThx"></div>
-  <p class="fine" style="margin-top:10px">Unused readings: full refund within 7 days.</p></div>
+  <div class="code"><button type="button" id="askHave">I have a code</button><div id="askCodeBox" hidden><input type="text" id="askCode" placeholder="INYEON-…" autocomplete="off" autocapitalize="characters"><button type="button" id="askUse">Unlock</button></div></div>
+  <p class="fine" style="margin-top:10px">Unused readings: full refund within 7 days.</p></div>`}
  <button class="go" id="askShare" type="button" style="background:#fff;margin-top:22px">Share my type and question</button>
  <div class="rec"><div class="lab">You might also like</div><h3>Picked for your chart</h3><div id="askRec"></div></div>
  <p class="fine" style="margin-top:30px">INYEON · Made in Seoul<br>Korean saju reading for reflection and fun. Not financial, medical or legal advice.</p>
- <div class="sticky"><button type="button" id="askStick">Unlock all ${parts} parts · from $0.99</button></div>`);
+ ${OPEN?"":`<div class="sticky"><button type="button" id="askStick">Unlock all ${parts} parts · from $0.99</button></div>`}`);
+ if(OPEN){$("askShare").onclick=shareFn;const m=document.createElement("div");m.className="more2";const n=cred();
+  m.innerHTML=`<b>Still wondering about something?</b><p>Ask your chart the next question. ${n?`You have ${n} reading${n>1?"s":""} left.`:"Your first 2 parts are always free."}</p><button type="button" class="go">Ask another question</button>`;
+  $("askShare").before(m);m.querySelector("button").onclick=()=>{track("ask-again");S={love:S.love,work:S.work,q:"",name:S.name};form()};rec(r,true);return}
+ const N=cred(),bb=$("askBuy");
+ if(N>0){bb.textContent=`Unlock with 1 reading · ${N} left`;bb.style.background="#b8432f";root.querySelectorAll(".opt").forEach(o=>o.style.display="none")}
+ else if(PAY.g5)bb.textContent="Unlock now";
  root.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{root.querySelectorAll(".opt").forEach(x=>x.classList.toggle("on",x===o))});
  $("askStick").onclick=()=>{track("ask-sticky");$("askPrice").scrollIntoView({behavior:"smooth",block:"center"})};
- $("askBuy").onclick=()=>{const p=root.querySelector(".opt.on").dataset.p;track("ask-want-"+p);try{localStorage.setItem("inyeon-ask-want",p)}catch(e){}
+ $("askBuy").onclick=()=>{const p=root.querySelector(".opt.on").dataset.p;
+  if(cred()>0){setCred(cred()-1);markOpen(id);track("ask-unlock-credit");report(true);return}
+  const url=p==="5"?PAY.g5:PAY.g1;if(url){track("ask-buy-"+p);try{localStorage.setItem("inyeon-pending",id)}catch(e){}window.open(url,"_blank","noopener");
+   $("askThx").innerHTML=`<div class="thanks"><b>Checkout opened in a new tab.</b><br>Your unlock code is on the Gumroad receipt (and in your email). Come back here and tap “I have a code”.</div>`;$("askHave").click();return}
+  track("ask-want-"+p);try{localStorage.setItem("inyeon-ask-want",p)}catch(e){}
   $("askThx").innerHTML=`<div class="thanks"><b>Thank you. You're early.</b><br>Reading sales open very soon. Your ${parts}-part reading is saved in “Your readings”, so it'll be here when we open. Follow <b>@inyeon.korea</b> to hear first.</div>`;$("askBuy").disabled=true};
- $("askShare").onclick=async()=>{track("ask-share");const url=location.origin+location.pathname+"?ref=ask";const text=`I'm the ${r.btype}, No. ${r.bnum} of 60 Korean birth types. I asked my chart: “${S.q||"what 2027 holds"}”. What's your type?`;
+ $("askHave").onclick=()=>{$("askCodeBox").hidden=false;$("askCode").focus()};
+ $("askUse").onclick=async()=>{const c=$("askCode").value.trim().toUpperCase().replace(/\s+/g,"");if(!c)return;
+  let h="";try{h=await sha(c)}catch(e){}
+  const n=PAY.codes[h];if(!n){track("ask-code-bad");$("askThx").innerHTML=`<div class="thanks">That code didn't work. Check for typos, or email us and we'll fix it fast.</div>`;return}
+  const U=usedCodes();if(U.includes(h)){$("askThx").innerHTML=`<div class="thanks">This code was already used on this device.</div>`;return}
+  try{U.push(h);localStorage.setItem("inyeon-codes",JSON.stringify(U))}catch(e){}
+  setCred(cred()+n-1);markOpen(id);track("ask-code-ok-"+n);report(true)};
+ $("askShare").onclick=shareFn;
+ function shareFn(){return shareIt()}
+ async function shareIt(){track("ask-share");const url=location.origin+location.pathname+"?ref=ask";const text=`I'm the ${r.btype}, No. ${r.bnum} of 60 Korean birth types. I asked my chart: “${S.q||"what 2027 holds"}”. What's your type?`;
   try{if(navigator.share){await navigator.share({title:"My Korean birth type",text,url});return}}catch(e){return}
   try{await navigator.clipboard.writeText(text+" "+url);$("askShare").textContent="Copied. Paste it anywhere ✨"}catch(e){}};
  rec(r,true)}

@@ -1,12 +1,15 @@
-import sys
-b=open('/home/user/rd/base.html',encoding='utf-8').read()
-css=open('/home/user/rd/src/v19.css',encoding='utf-8').read()+'\n'+open('/home/user/rd/src/shop.css',encoding='utf-8').read()+'\n'+open('/home/user/rd/src/ask.css',encoding='utf-8').read()
-js=open('/home/user/rd/src/v19.js',encoding='utf-8').read()+'\n'+open('/home/user/rd/src/share.js',encoding='utf-8').read()+'\n'+open('/home/user/rd/src/shop.js',encoding='utf-8').read()+'\n'+open('/home/user/rd/src/reveal.js',encoding='utf-8').read()+'\n'+open('/home/user/rd/src/reveal_hook.js',encoding='utf-8').read()+'\n'+open('/home/user/rd/src/ask.js',encoding='utf-8').read()
+"""Build index.html = base page (everything before the v19 layer) + src layer.
+Usage: python3 src/build.py   (run from the repo root; rewrites index.html in place)"""
+import os
+R=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.dirname(R)
+html=open(os.path.join(ROOT,'index.html'),encoding='utf-8').read()
+i=html.find('\n<style id="v19css">')
+base=html[:i]+html[html.index('</body>',i):] if i>=0 else html
+rd=lambda f:open(os.path.join(R,f),encoding='utf-8').read()
+css='\n'.join(rd(f) for f in ['v19.css','shop.css','ask.css'])
+js='\n'.join(rd(f) for f in ['v19.js','share.js','shop.js','reveal.js','reveal_hook.js','read.js','ask.js','city.js'])
 layer='\n<style id="v19css">'+css+'</style>\n<script id="v19js">'+js+'</script>\n'
-i=b.rindex('</body>')
-out=b[:i]+layer+b[i:]
-import re
-MAP={}
-for a,b2 in MAP.items(): out=re.sub(re.escape(a),b2,out,flags=re.I)
-open('/home/user/rd/site/index.html','w',encoding='utf-8').write(out)
+j=base.rindex('</body>')
+out=base[:j]+layer+base[j:]
+open(os.path.join(ROOT,'index.html'),'w',encoding='utf-8').write(out)
 print(len(out))
