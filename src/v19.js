@@ -126,3 +126,12 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
  L.addEventListener('click',function(e){e.preventDefault();home()});
  L.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();home()}});
 })();
+
+/* 10-year cycles: scroll the row so the current (outlined) decade is in view, not cut off at the edge */
+(function(){
+ function show(){var d=document.getElementById('dy');if(!d||!d.clientWidth)return;var n=d.querySelector('.now');if(!n)return;
+  var dr=d.getBoundingClientRect(),nr=n.getBoundingClientRect();d.scrollLeft=Math.max(0,d.scrollLeft+(nr.left-dr.left)-(d.clientWidth-nr.width)/2)}
+ document.addEventListener('toggle',function(e){if(e.target&&e.target.id==='fullD'&&e.target.open)setTimeout(show,30)},true);
+ document.addEventListener('saju',function(){setTimeout(show,80)});
+ window.addEventListener('resize',show);
+})();

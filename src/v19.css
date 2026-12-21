@@ -405,3 +405,8 @@ button.buy.hot *{color:#fbf8f2!important}
 #rar19 .row.me{background:#fff;border-radius:14px;padding:12px;margin:4px -12px;border-top-color:transparent;box-shadow:0 0 0 1.5px #3e2723}
 #rar19 .yt{display:inline-block;background:#3e2723;color:#fbf8f2;font:700 10.5px Pretendard;letter-spacing:.1em;padding:3px 7px;border-radius:99px;margin-left:6px;vertical-align:2px}
 #rar19 .x{float:right;background:none;border:0;font:400 26px Pretendard;color:#3e2723;cursor:pointer;line-height:1}
+
+/* Full reading: out3/out4/out5 are moved inside #fullSlot (already inside a band), so drop the second band/wrap side padding.
+   Otherwise the panels shrink to a narrow column on phones (80px in from each side). */
+#fullSlot>.band{padding-left:0!important;padding-right:0!important}
+#fullSlot>.band>.wrap{padding-left:0!important;padding-right:0!important;max-width:none!important}

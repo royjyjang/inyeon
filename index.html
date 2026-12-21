@@ -1446,6 +1446,11 @@ button.buy.hot *{color:#fbf8f2!important}
 #rar19 .yt{display:inline-block;background:#3e2723;color:#fbf8f2;font:700 10.5px Pretendard;letter-spacing:.1em;padding:3px 7px;border-radius:99px;margin-left:6px;vertical-align:2px}
 #rar19 .x{float:right;background:none;border:0;font:400 26px Pretendard;color:#3e2723;cursor:pointer;line-height:1}
 
+/* Full reading: out3/out4/out5 are moved inside #fullSlot (already inside a band), so drop the second band/wrap side padding.
+   Otherwise the panels shrink to a narrow column on phones (80px in from each side). */
+#fullSlot>.band{padding-left:0!important;padding-right:0!important}
+#fullSlot>.band>.wrap{padding-left:0!important;padding-right:0!important;max-width:none!important}
+
 /* v21 shop */
 #shop19{margin-bottom:8px}
 #shop19 .lede{color:var(--k19)!important;font:400 16px/1.5 Rubik,sans-serif;margin:8px 0 22px}
@@ -1781,6 +1786,15 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
  L.setAttribute('role','link');L.setAttribute('tabindex','0');L.setAttribute('aria-label','INYEON home');L.style.cursor='pointer';
  L.addEventListener('click',function(e){e.preventDefault();home()});
  L.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();home()}});
+})();
+
+/* 10-year cycles: scroll the row so the current (outlined) decade is in view, not cut off at the edge */
+(function(){
+ function show(){var d=document.getElementById('dy');if(!d||!d.clientWidth)return;var n=d.querySelector('.now');if(!n)return;
+  var dr=d.getBoundingClientRect(),nr=n.getBoundingClientRect();d.scrollLeft=Math.max(0,d.scrollLeft+(nr.left-dr.left)-(d.clientWidth-nr.width)/2)}
+ document.addEventListener('toggle',function(e){if(e.target&&e.target.id==='fullD'&&e.target.open)setTimeout(show,30)},true);
+ document.addEventListener('saju',function(){setTimeout(show,80)});
+ window.addEventListener('resize',show);
 })();
 
 (function(){
