@@ -11,8 +11,8 @@ window.__ODDS=function(t,P){return {ultra:[45,68],double:[24,80],gold:[22,19],st
 (function(){
 var COL={Wood:"#8fd8a7",Fire:"#f7a8c6",Earth:"#ffe45f",Metal:"#c8b6fa",Water:"#91c9f9"};
 var KR={Wood:"목",Fire:"화",Earth:"토",Metal:"금",Water:"수"};
-var KN=["큰나무","덩굴","태양","촛불","산","정원","칼","보석","바다","비"],AK=["쥐","소","호랑이","토끼","용","뱀","말","양","원숭이","닭","개","돼지"];
-var EN=["Great Tree","Climbing Vine","Sun","Candle","Mountain","Garden","Sword","Jewel","Ocean","Rain"],AN=["Rat","Ox","Tiger","Rabbit","Dragon","Snake","Horse","Goat","Monkey","Rooster","Dog","Pig"];
+var KN=["소나무","담쟁이","햇살","초롱","산속","텃밭","명검","보석","바다","봄비"],AK=["쥐","소","호랑이","토끼","용","뱀","말","양","원숭이","닭","개","돼지"];
+var EN=["Pine","Ivy","Sun","Lantern","Mountain","Garden","Sword","Jewel","Ocean","Rain"],AN=["Rat","Ox","Tiger","Rabbit","Dragon","Snake","Horse","Goat","Monkey","Rooster","Dog","Pig"];
 var ELS=["Wood","Wood","Fire","Fire","Earth","Earth","Metal","Metal","Water","Water"];
 function rose(){var s='';[0,45,90,135].forEach(function(b){for(var k=0;k<9;k++){var a=b-9+k*2.25;s+='<ellipse rx="'+(60.8+k*1.55).toFixed(2)+'" ry="'+(171.6-k*1.4).toFixed(1)+'" transform="rotate('+a+')"/>'}});return '<svg class="rose" viewBox="-180 -180 360 360" fill="none" stroke="currentColor" stroke-width=".85" aria-hidden="true">'+s+'</svg>'}
 var ROSE=rose();
@@ -22,7 +22,7 @@ function nameHTML(t){t=String(t||"").replace(/^The /,"");var w=t.split(" ");var 
 window.__PC=function(r,el,o){var ds=r.ds,b=r.P.day[1];el=el||ELS[ds];
  var fo=!(o&&o.plain)&&window.__FOIL?__FOIL(r.P):null,fi=fo&&__FOILINFO[fo];
  var nm=String(r.btype||"").replace(/^The /,""),fz=Math.min(15.5,190/(nm.length+1)).toFixed(2);
- return '<div class="pc pc19 pcA e19-'+el+(fo?' foil foil-'+fo:'')+'" style="--c:'+COL[el]+'"><div class="meta"><i class="sq">'+SEAL+'</i>'+(fi?'<span class="ftag">✦ '+fi[0]+'</span>':'')+'<span class="serial">No. '+String(r.bnum).padStart(3,"0")+' / 060</span></div><div class="win"><div class="ch">'+(window.__CHARF?__CHARF(el,b,false):'')+'</div></div><div class="nm" style="--fz:'+fz+';font-size:'+fz+'cqw">'+nameHTML(r.btype)+'</div><div class="kr" lang="ko">'+KN[ds]+AK[b]+'</div><div class="ed"><span>INYEON SEOUL</span><span>'+(ds%2?"Yin":"Yang")+' '+el+'</span></div>'+(fo?'<i class="sheen"></i>':'')+'</div>'};
+ return '<div class="pc pc19 pcA e19-'+el+(fo?' foil foil-'+fo:'')+'" style="--c:'+COL[el]+'"><div class="meta"><i class="sq">'+SEAL+'</i>'+(fi?'<span class="ftag">✦ '+fi[0]+'</span>':'')+'<span class="serial">No. '+String(r.bnum).padStart(3,"0")+' / 060</span></div><div class="win"><div class="ch">'+(window.__CHARF?__CHARF(el,b,false):'')+'</div></div><div class="nm" style="--fz:'+fz+';font-size:'+fz+'cqw">'+nameHTML(r.btype)+'</div><div class="kr" lang="ko">'+KN[ds]+' '+AK[b]+'</div><div class="ed"><span>INYEON SEOUL</span><span>'+(ds%2?"Yin":"Yang")+' '+el+'</span></div>'+(fo?'<i class="sheen"></i>':'')+'</div>'};
 function setMe(el){document.documentElement.style.setProperty("--me",COL[el]||COL.Wood)}
 function ready(fn){document.readyState!="loading"?fn():document.addEventListener("DOMContentLoaded",fn)}
 ready(function(){
@@ -30,7 +30,7 @@ ready(function(){
  // nav tag
  var nav=document.querySelector("nav");if(nav&&!nav.querySelector(".v19tag")){var t=document.createElement("div");t.className="v19tag";t.innerHTML='<span class="cap19">Korean Saju</span><b lang="ko">인연</b>';var bk=nav.querySelector(".bok");nav.insertBefore(t,bk)}
  // hero copy
- var h=document.querySelector("#top h1");if(h){h.classList.add('bias19');h.innerHTML='<span>Your bias has a</span><span>Korean birth type.</span><span><em>So do you.</em></span>';}
+ var h=document.querySelector("#top h1");if(h){h.classList.add('bias19');h.innerHTML='<b class="ey19">Your Korean birth type</b> <span>60 characters.</span> <span>One is <em class="yo19">you.</em></span>';}
  var l=document.querySelector("#top .lede");if(l)l.innerHTML="60 types. One is yours.<br>Find out which one in 10 seconds. It's free.";
  var sb=document.querySelector("#f button[type=submit]");if(sb&&!document.querySelector(".priv19")){var pv=document.createElement("p");pv.className="priv19";pv.textContent="Your birthday never leaves your device. Close this tab and it's gone.";sb.insertAdjacentElement("afterend",pv)}
  // stage

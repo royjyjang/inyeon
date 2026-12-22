@@ -12,7 +12,7 @@ ready(function(){
  // the card held above the table: Rain Snake first, then all 60. Every character has one rarity here, the same as on the table picture (img/ui/table…, made by tiers.py),
  // and the shares are the real ones: 1 Ultra Rare, 5 Super Rare, 5 Rare, 15 Holo, 34 plain. M says how many attraction stars the example chart has beside its day
  var who=$(".v19stage .who");if(who&&window.__PC){
-  var ES="Wood Wood Fire Fire Earth Earth Metal Metal Water Water".split(" "),EN=["Great Tree","Climbing Vine","Sun","Candle","Mountain","Garden","Sword","Jewel","Ocean","Rain"],AN="Rat Ox Tiger Rabbit Dragon Snake Horse Goat Monkey Rooster Dog Pig".split(" "),
+  var ES="Wood Wood Fire Fire Earth Earth Metal Metal Water Water".split(" "),EN=["Pine","Ivy","Sun","Lantern","Mountain","Garden","Sword","Jewel","Ocean","Rain"],AN="Rat Ox Tiger Rabbit Dragon Snake Horse Goat Monkey Rooster Dog Pig".split(" "),
    M="000000010000001100000000111100010100020020110000101110000001";
   var chart=function(n){var b=n%12,no=[-1,-9],star=[0,[9,6,3,0][b%4]];return {year:M[n]>1?star:no,month:M[n]>0?star:no,day:[n%10,b],hour:no}};
   var face=function(n){return __PC({ds:n%10,P:chart(n),bnum:n+1,btype:EN[n%10]+" "+AN[n%12]},ES[n%10])};
@@ -72,4 +72,13 @@ Promise.all(L).then(function(){requestAnimationFrame(function(){requestAnimation
 // pictures the next screens need, fetched once the first screen is quiet
 function warm(){["back-i","btn-w","slip-c","slip-w","lac","torn-t","cream"].forEach(function(n){var i=new Image();i.src="img/ui/"+n+".webp"})}
 addEventListener("load",function(){setTimeout(warm,900)});
+})();
+/* first visit: one screen with nothing below it, so it stays where it is. It moves again as soon as something no longer fits:
+   the birth time is opened, the letters are set larger, the phone is turned, or the page is pinched larger */
+(function(){
+var H=document.documentElement,B=document.body,V=window.visualViewport,top=document.getElementById("top");
+function set(){H.classList.toggle("still1",!B.classList.contains("has")&&H.scrollHeight<=innerHeight+1&&!(V&&V.scale>1.02))}
+new MutationObserver(set).observe(B,{attributes:true,attributeFilter:["class"]});
+if(window.ResizeObserver&&top)new ResizeObserver(set).observe(top);
+addEventListener("resize",set);addEventListener("load",set);if(V)V.addEventListener("resize",set);set();
 })();

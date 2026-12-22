@@ -17,14 +17,16 @@ nav .logo{text-shadow:var(--p-onp)}
 .wis{all:unset;cursor:pointer;font:600 14.5px/1.3 AP,Rubik,sans-serif;letter-spacing:-.005em;color:var(--p-on);border-bottom:1px solid var(--p-line)!important;padding:8px 0 1px;text-shadow:var(--p-onp)}
 .wis:focus-visible{outline:2px solid var(--p-ink);outline-offset:4px;border-radius:2px}
 /* ---- first screen ---- */
-body:not(.has)::before{content:"";position:absolute;z-index:0;left:0;top:0;width:100%;aspect-ratio:1170/959;background:var(--p-table) 50% 0/100% auto no-repeat;pointer-events:none}
-body:not(.has) #top{position:relative;z-index:1;padding:0 24px 28px!important;overflow-x:clip}
+body:not(.has)::before{content:"";position:absolute;z-index:0;left:0;top:0;width:100%;aspect-ratio:1170/959;background:var(--p-table) 50% var(--td,0)/100% auto no-repeat;pointer-events:none}
+body:not(.has) #top{position:relative;z-index:1;padding:0 24px 8px!important;overflow-x:clip}
+/* first visit: one screen and nothing below it, so it does not move. paper.js puts still1 on only while everything fits */
+@media(max-width:899px){body:not(.has){padding-bottom:0!important}}
+html.still1{overflow:hidden;overscroll-behavior:none;touch-action:pinch-zoom}
 @supports not (overflow:clip){body:not(.has){overflow-x:hidden}}
 #top .wrap>div:first-child{display:flex;flex-direction:column}
 #top .lede{display:none}
 #top{--sc:scale(.6667)}/* --fs headline, --ch card height: src/first.html */
 .v19stage .pc19{max-width:none!important}
-@media(max-height:610px) and (max-width:899px){body:not(.has) #top{padding-bottom:10px!important}}
 @media(max-width:350px){body:not(.has) #top{padding-left:18px!important;padding-right:18px!important}#f .bd19 select{font-size:16px!important;padding-left:17px!important}nav{padding:0 18px!important}}
 .v19stage{order:-1;height:calc(var(--ch) + 6px)!important;margin:0 0 14px!important;position:relative;perspective:1000px;display:block!important}
 .v19stage .fig,.v19stage .vert{display:none!important}
@@ -37,8 +39,10 @@ body:not(.has) #top{position:relative;z-index:1;padding:0 24px 28px!important;ov
 .v19stage .who::after{content:"";position:absolute;inset:0;border-radius:4.6%/3.2%;background:linear-gradient(142deg,rgba(255,255,255,.17) 0%,rgba(255,255,255,.03) 34%,rgba(40,4,14,0) 55%,rgba(40,4,14,.2) 100%);pointer-events:none}
 /* its shadow, far below on the table */
 .v19stage::before{content:"";position:absolute;left:50%;top:20%;width:calc(var(--ch)*.66);height:calc(var(--ch)*.92);margin-left:calc(var(--ch)*-.12);background:var(--p-shade);border-radius:18px;transform:rotate(5deg);filter:blur(calc(var(--ch)*.085))}
-#top h1.bias19{position:relative;z-index:1;margin:0 0 12px!important}
-#top h1.bias19,#top h1.bias19 *{font-family:"WM",serif!important;font-style:normal!important;font-weight:400!important;font-size:var(--fs)!important;line-height:1.06!important;letter-spacing:-.017em!important;color:var(--p-on)!important;text-shadow:var(--p-onp)}
+#top h1.bias19{position:relative;z-index:1;margin:0 0 15px!important}
+#top h1.bias19,#top h1.bias19 span{font-family:"WM",serif!important;font-style:normal!important;font-weight:400!important;font-size:var(--fs)!important;line-height:1.06!important;letter-spacing:-.017em!important;color:var(--p-on)!important;text-shadow:var(--p-onp)}
+#top h1.bias19 .ey19{font:700 min(12.6px,3.24vw)/1.2 WMe,AP,sans-serif!important;letter-spacing:.115em!important;color:var(--p-ons)!important;text-shadow:var(--p-onp)}
+#top h1.bias19 .yo19{font:italic 400 1em/1 WMi,AF,serif!important;letter-spacing:-.012em!important;color:inherit!important}
 .bd19w{display:block}
 .bd19l{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 7px;font:500 13.5px/1.3 AP,Rubik,sans-serif}
 #f .bd19l small{margin:0!important;white-space:nowrap;font:600 min(13.5px,3.56vw)/1.3 AP,Rubik,sans-serif!important;color:var(--p-ons)!important;opacity:1;text-shadow:var(--p-onp)}
@@ -525,3 +529,6 @@ body.v20 #fullD .band>.wrap{margin:0!important;padding:0!important;max-width:non
 #ask .sheet h1{color:var(--p-ink)!important;text-shadow:var(--p-press)}#ask .care p,#ask .care a{color:var(--p-on)!important}#ask .care .lab{color:var(--p-onl)!important}
 #ask .lede,#ask .plus,#ask .rest>.fine,#ask .price .fine,#ask .w>.fine{color:var(--p-ons)!important}#ask .rest .fine a,#ask .price .fine a,#ask .w>.fine a{color:var(--p-on)!important}
 #ask .price h3,#ask .rec h3{color:var(--p-on)!important}#ask #askHave{color:var(--p-on)!important;text-decoration-color:var(--p-line)!important}#ask .top .x,#chat .x,#duo .x{color:var(--p-on)!important}#chat .hd,#duo .hd{color:var(--p-on)}
+/* the Korean name under the English one: two real words with a space between them, in the book letters of the charts */
+@font-face{font-family:KNm;src:url(fonts/song-name.woff2) format("woff2");font-display:swap}
+.pcA .kr{font:400 4.7cqw/1 KNm,"Song Myung",serif!important;letter-spacing:.16em;text-indent:.16em;word-spacing:.2em;opacity:.9}

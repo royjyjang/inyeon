@@ -1,6 +1,6 @@
 (function(){
 var COL={Wood:"#8fd8a7",Fire:"#f7a8c6",Earth:"#ffe45f",Metal:"#c8b6fa",Water:"#91c9f9"};
-var KN=["큰나무","덩굴","태양","촛불","산","정원","칼","보석","바다","비"],AK=["쥐","소","호랑이","토끼","용","뱀","말","양","원숭이","닭","개","돼지"];
+var KN=["소나무","담쟁이","햇살","초롱","산속","텃밭","명검","보석","바다","봄비"],AK=["쥐","소","호랑이","토끼","용","뱀","말","양","원숭이","닭","개","돼지"];
 var INK="#3e2723",PAPER="#fffdf9",WINE="#791c25";
 // same colours as the on-site card (.pcA and its .foil-* rules in v19.css)
 var DEEP={Wood:["#1f7a55","#0f4a33"],Fire:["#c2457a","#7a1f49"],Earth:["#b9851a","#6e4a08"],Metal:["#6a4fc0","#3a2477"],Water:["#2b62b8","#14336e"]};
@@ -28,7 +28,7 @@ function seal(x,px,py,k){var d=document.querySelector("#seal path");x.save();x.t
 async function draw(r){var H=window.__H,el=H.sEl(r.ds),b=r.P.day[1],C=COL[el];
  var fo=window.__FOIL?__FOIL(r.P):null,fi=fo&&__FOILINFO[fo];
  var c=document.createElement("canvas");c.width=1080;c.height=1920;var x=c.getContext("2d");
- try{await Promise.all(["400 48px WM","italic 400 112px AF","600 31px AP","700 39px AP","38px 'Song Myung'","700 19px Rubik","400 140px Instr","italic 400 140px Instr","800 40px Rubik","600 30px Rubik","800 60px PKR"].map(function(f){return document.fonts.load(f)}))}catch(e){}
+ try{await Promise.all(["400 48px WM","italic 400 112px AF","600 31px AP","700 39px AP","38px 'Song Myung'","27px KNm","700 19px Rubik","400 140px Instr","italic 400 140px Instr","800 40px Rubik","600 30px Rubik","800 60px PKR"].map(function(f){return document.fonts.load(f)}))}catch(e){}
  // the whole story in the character's own colour, very pale and quite plain: the card is the only thing with a pattern
  var DP=DEEP[el][1],ink=mix(DP,"#1a0810",.82),PC={Wood:["#e3f7e9","#a9e2bb"],Fire:["#ffe6f0","#f9b6cf"],Earth:["#fff7cf","#ffe27a"],Metal:["#f1ebff","#cfc0fb"],Water:["#e4f3ff","#a5d3fb"]}[el];
  var g0=x.createLinearGradient(0,0,0,1920);g0.addColorStop(0,PC[0]);g0.addColorStop(1,mix(PC[0],PC[1],.62));x.fillStyle=g0;x.fillRect(0,0,1080,1920);
@@ -61,7 +61,7 @@ async function draw(r){var H=window.__H,el=H.sEl(r.ds),b=r.P.day[1],C=COL[el];
  var nm=String(r.btype||"").replace(/^The /,"").split(" "),last=nm.pop(),first=nm.join(" "),fz=Math.min(100.4,1230/((first?first.length+1:0)+last.length+1)),F1="400 "+fz+"px Instr, serif",F2="italic "+F1,gap=first?fz*.22:0,ny=T+730+fz*.36;
  x.textAlign="left";x.letterSpacing=(-fz*.05)+"px";x.font=F1;var fw=first?x.measureText(first).width:0;x.font=F2;var lw=x.measureText(last).width,sx=-(fw+gap+lw)/2;
  x.fillStyle=S.name?lin(x,180,0,T+730,CW,fz*1.1,S.name):INK;x.font=F1;if(first)x.fillText(first,sx,ny);x.font=F2;x.fillText(last,sx+fw+gap,ny);x.letterSpacing="0px";
- x.fillStyle=S.text;x.globalAlpha=.75;x.font="400 23.3px PKR, Rubik, sans-serif";label(x,KN[r.ds]+AK[b],0,T+827,11.7,"center");x.globalAlpha=1;
+ x.fillStyle=S.text;x.globalAlpha=.75;x.globalAlpha=.86;x.font="400 27px KNm, serif";label(x,KN[r.ds]+"  "+AK[b],0,T+828,6,"center");x.globalAlpha=1;
  // footer
  x.fillStyle=S.rule;x.fillRect(L+50,T+930,CW-100,2.6);x.fillStyle=S.text;x.font="600 17.5px Rubik, sans-serif";label(x,"INYEON SEOUL",L+50,T+967,3.5);label(x,((r.ds%2)?"YIN ":"YANG ")+el.toUpperCase(),L+650,T+967,3.5,"right");
  // hairline frame and foil light

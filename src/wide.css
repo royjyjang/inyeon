@@ -4,7 +4,7 @@ body{box-shadow:none!important;clip-path:none!important}
 /* tablets held upright: one column, the cards end above the headline */
 @media(min-width:520px) and (max-width:899px){
 body{max-width:600px!important}
-body:not(.has)::before{aspect-ratio:auto;height:480px;background-position:50% 100%!important;background-size:cover!important;-webkit-mask:linear-gradient(rgba(0,0,0,.1) 44px,#000 150px);mask:linear-gradient(rgba(0,0,0,.1) 44px,#000 150px)}
+body:not(.has)::before{aspect-ratio:auto;height:min(480px,calc(1.131*(98px + var(--ch))));background-position:50% 100%!important;background-size:cover!important;-webkit-mask:linear-gradient(rgba(0,0,0,.1) 44px,#000 150px);mask:linear-gradient(rgba(0,0,0,.1) 44px,#000 150px)}
 .tabs{max-width:600px!important}
 }
 @media(min-width:900px){
@@ -24,7 +24,8 @@ body.has nav{background:var(--p-pk) var(--p-tile) 50% 0/400px 480px!important}
 #tabs.tabs button svg.li{stroke:currentColor!important}
 /* ---- first screen ---- */
 /* the cards in the picture begin at 44% of its width: move it so that they begin right after the words */
-:root{--wfs:clamp(42px,min(4.2vw,8.6vh),74px);--wtl:calc(max(44px,50vw - 600px) + max(480px,8.6*var(--wfs)) + 24px - .44*max(100vw,177.8vh))}
+/* one line of the headline is 6.75 times as wide as its letters are high */
+:root{--wfs:clamp(52px,min(5.3vw,10.8vh),92px);--wtl:calc(max(44px,50vw - 600px) + max(480px,6.85*var(--wfs)) + 24px - .44*max(100vw,177.8vh))}
 body:not(.has)::before{height:100vh;min-height:640px;aspect-ratio:auto;background:var(--p-tablew) var(--wtl) 0/cover no-repeat;-webkit-mask:linear-gradient(90deg,transparent var(--wtl),#000 calc(var(--wtl) + 15vw));mask:linear-gradient(90deg,transparent var(--wtl),#000 calc(var(--wtl) + 15vw))}
 body:not(.has) nav{position:relative!important;padding:0 max(44px,calc(50% - 600px))!important}
 body:not(.has) #top{box-sizing:border-box;min-height:max(556px,calc(100vh - 84px));margin:0!important;padding:0 max(44px,calc(50% - 600px)) 24px!important;display:grid;align-items:center;overflow:clip}
@@ -33,7 +34,7 @@ body:not(.has) #top{box-sizing:border-box;min-height:max(556px,calc(100vh - 84px
 .v19stage .pc19.pcA{border-radius:calc(var(--ch)*.05)}#tcard .pc19{border-radius:15px!important}#matchS .pc19{border-radius:10px!important}
 body:not(.has) #top .wrap{max-width:none!important;width:100%;padding:0!important;margin:0!important}
 #top .wrap>div:first-child{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,10fr);column-gap:40px;grid-template-rows:1fr auto auto 1fr}
-#top h1.bias19{grid-column:1;grid-row:2;margin:0 0 26px!important}
+#top h1.bias19{grid-column:1;grid-row:2;margin:0 0 26px!important}#top h1.bias19 .ey19{font-size:15px!important;margin-bottom:12px}
 #top #f{grid-column:1;grid-row:3;max-width:480px;width:100%}
 .v19stage{grid-column:2;grid-row:1/-1;align-self:center;margin:0!important}
 .bd19l{font-size:15px;margin-bottom:9px}#f .bd19l small,.bd19t{font-size:15px!important}
