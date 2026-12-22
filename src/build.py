@@ -6,7 +6,7 @@ html=open(os.path.join(ROOT,'index.html'),encoding='utf-8').read()
 i=html.find('\n<style id="v19css">')
 base=html[:i]+html[html.index('</body>',i):] if i>=0 else html
 rd=lambda f:open(os.path.join(R,f),encoding='utf-8').read()
-css='\n'.join(rd(f) for f in ['v19.css','shop.css','ask.css','match.css','privacy.css','paper.css'])
+css='\n'.join(rd(f) for f in ['v19.css','shop.css','ask.css','match.css','privacy.css','paper.css','wide.css'])
 # iPhones before iOS 16 do not know cqw (sizes taken from the card's own width): the same card rules again, sized from --cq, which v19.js sets on each card
 def old_phones(c):
     c=re.sub(r'/\*[\s\S]*?\*/','',c);o=[]

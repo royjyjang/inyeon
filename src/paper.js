@@ -52,6 +52,6 @@ function open(){
  document.body.appendChild(o);document.body.style.overflow="hidden";document.addEventListener("keydown",esc);window.__BACK&&__BACK.open(shut);o.querySelector(".in").focus({preventScroll:true});window.__HIT&&__HIT("what-is-saju")}
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".wis"))open()});window.__WIS=open;
 // pictures the next screens need, fetched once the first screen is quiet
-function warm(){["back","btn","slip-c","slip-w","lac","torn-t","cream"].forEach(function(n){var i=new Image();i.src="img/ui/"+n+".webp"})}
+function warm(){["back-p","btn-p","slip-c","slip-w","lac","torn-t","cream"].forEach(function(n){var i=new Image();i.src="img/ui/"+n+".webp"})}
 addEventListener("load",function(){setTimeout(warm,900)});
 })();

@@ -136,7 +136,7 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
  const qn=T.filter(x=>x.l==="Your question").length,rows=T.slice(qn,-1),list=OPEN?T.map(lock).join(""):T.slice(0,qn).map(lock).join("")+`<div class="toc"><div class="lab">Also in this reading</div><h3>${T.some(x=>x.k==="d-road")?"Your whole chart, part by part":"More from your chart"}</h3>${rows.map((x,i)=>`<div class="lk"><em>${String(qn+i+3).padStart(2,"0")}</em><span>${x.t}</span></div>`).join("")}</div>`+lock(T[T.length-1],T.length-1);
  const parts=T.length+2,free2=`<div class="sec"><div class="lab">01 · Who you are <span class="free">FREE</span></div><h2>${esc(r.btype)}, explained</h2>${p1.map(t=>`<p>${t}</p>`).join("")}</div>
  <div class="sec"><div class="lab">02 · The big picture <span class="free">FREE</span></div><h2>${esc(GX.jong||GX.geok||"Your pattern")}</h2>${p2.map(t=>`<p>${t}</p>`).join("")}</div>`;
- shell(`<div class="sheet pp-tn"><div class="ahero"><div class="lab">${PRODUCTS.ask.lab}</div><h1>${S.name?esc(S.name)+", the ":"The "}<i>${esc(r.btype.replace(/^the /i,""))}</i></h1>
+ shell(`<div class="read2${OPEN?" one":""}"><div class="sheet pp-tn"><div class="ahero"><div class="lab">${PRODUCTS.ask.lab}</div><h1>${S.name?esc(S.name)+", the ":"The "}<i>${esc(r.btype.replace(/^the /i,""))}</i></h1>
  <div class="meta"><span>${LOVE.find(x=>x[0]===S.love)[1]}</span><span>${WORK.find(x=>x[0]===S.work)[1]}</span><span>No. ${r.bnum} of 60</span></div></div>
  ${S.q?`<div class="asked"><div class="lab" style="font-style:normal;margin-bottom:4px">You asked</div>“${esc(S.q)}”</div>`:""}
  <div class="ev"><div class="lab" style="color:#6b5f57">What we read first <span class="free">FREE</span></div>
@@ -150,17 +150,17 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
  ${prev.length?`<details class="same"><summary>01 and 02 · Who you are and the big picture <small>Same as last time. Tap to read again.</small></summary>${free2}</details>`:free2}
  <div class="cnt">${OPEN?`All ${parts} parts are open. Yours to keep.<small>Saved on this device only. You can delete it in Me.</small>`:`${T.length} more parts are ready for ${S.name?esc(S.name):"you"}`}</div>
  ${list}</div>
- <aside class="side">${OPEN?"":`<div class="price" id="askPrice"><div class="lab">${SELL?`Unlock all ${parts} parts`:"Opening soon"}</div><h3>${SELL?"Read the rest of your answer":"The full answer opens in a few days"}</h3>
+ ${OPEN?"":`<aside class="side"><div class="price" id="askPrice"><div class="lab">${SELL?`Unlock all ${parts} parts`:"Opening soon"}</div><h3>${SELL?"Read the rest of your answer":"The full answer opens in a few days"}</h3>
   ${SELL||cred()>0?`<div class="opt on" data-p="1"><i></i><div><b>This reading</b>All ${parts} parts of this answer</div><span class="p">$1.99</span></div>
   <div class="opt" data-p="6"><i></i><div><b>6 readings<span class="best">SAVE 58%</span></b>$0.83 each · for new questions, or for friends</div><span class="p">$4.99</span></div>
   <p class="plus">Any reading also opens every hidden sign in your chart and all 12 months of 2027.</p>
   <button class="go" id="askBuy" type="button">Unlock now</button>`:`<p class="plus">The first two parts above are yours already. Follow <b>@inyeon.seoul</b> on TikTok and you'll hear it first.</p>`}
   <div id="askThx"></div>
   <div class="code"><button type="button" id="askHave">I have a code</button><div id="askCodeBox" hidden><input type="text" id="askCode" placeholder="Paste your code" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go"><button type="button" id="askUse">Unlock</button></div></div>
-  ${SELL?`<p class="fine" style="margin-top:10px">Paid safely through Gumroad. Unused readings: full refund within 7 days.<br>Your birthday and question wait on this device while you pay. Gumroad never sees them.</p>`:""}</div>`}
- <button class="go" id="askShare" type="button" style="margin-top:22px">Share my type and question</button>
+  ${SELL?`<p class="fine" style="margin-top:10px">Paid safely through Gumroad. Unused readings: full refund within 7 days.<br>Your birthday and question wait on this device while you pay. Gumroad never sees them.</p>`:""}</div></aside>`}</div>
+ <div class="rest"><button class="go" id="askShare" type="button" style="margin-top:22px">Share my type and question</button>
  <div class="rec"><div class="lab">You might also like</div><h3>Picked for your chart</h3><div id="askRec"></div></div>
- <p class="fine" style="margin-top:30px">INYEON Seoul<br>Korean saju reading for reflection and fun. Not financial, medical or legal advice.<br>Questions? <a href="mailto:inyeon.seoul@gmail.com">inyeon.seoul@gmail.com</a></p></aside>
+ <p class="fine" style="margin-top:30px">INYEON Seoul<br>Korean saju reading for reflection and fun. Not financial, medical or legal advice.<br>Questions? <a href="mailto:inyeon.seoul@gmail.com">inyeon.seoul@gmail.com</a></p></div>
  ${OPEN?"":`${SELL?`<div class="sticky"><button type="button" id="askStick">Unlock all ${parts} parts · $1.99</button></div>`:""}`}`);
  if(OPEN){$("askShare").onclick=shareFn;const m=document.createElement("div");m.className="more2";const n=cred();
   m.innerHTML=`<b>Still wondering about something?</b><p>Ask your chart the next question. ${n?`You have ${n} reading${n>1?"s":""} left.`:"Your first 2 parts are always free."}</p><button type="button" class="go">Ask another question</button>`;
