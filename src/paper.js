@@ -9,14 +9,20 @@ ready(function(){
  // birthday: which day, and the birth time beside it
  var l=$(".bd19l"),t=$("#bdT");if(l){l.innerHTML="<small>The day you were actually born</small>";if(t)l.appendChild(t)}
  var pv=$(".priv19");if(pv)pv.textContent="Free in 10 seconds. Your birthday stays on this device.";
- // the card held above the table: Rain Snake first, then any of the 60. each one shows the foil its day really carries
+ // the card held above the table: Rain Snake first, then all 60. Every character has one rarity here, the same as on the table picture (img/ui/table…, made by tiers.py),
+ // and the shares are the real ones: 1 Ultra Rare, 5 Super Rare, 5 Rare, 15 Holo, 34 plain. M says how many attraction stars the example chart has beside its day
  var who=$(".v19stage .who");if(who&&window.__PC){
-  var ES="Wood Wood Fire Fire Earth Earth Metal Metal Water Water".split(" "),EN=["Great Tree","Climbing Vine","Sun","Candle","Mountain","Garden","Sword","Jewel","Ocean","Rain"],AN="Rat Ox Tiger Rabbit Dragon Snake Horse Goat Monkey Rooster Dog Pig".split(" ");
-  var face=function(n){var ds=n%10,b=n%12,no=[-1,-9];return __PC({ds:ds,P:{year:no,month:no,day:[ds,b],hour:no},bnum:n+1,btype:EN[ds]+" "+AN[b]},ES[ds])};
-  var rest=[];for(var i=0;i<60;i++)if(i!==29)rest.push(i);rest.sort(function(){return Math.random()-.5});
-  // never the same colour twice in a row
-  var q=[29];while(rest.length){var e=ES[q[q.length-1]%10],j=0;while(j<rest.length-1&&ES[rest[j]%10]===e)j++;q.push(rest.splice(j,1)[0])}
-  var k=0,show=function(){who.innerHTML=face(q[k++%60])};window.__STAGE&&__STAGE.stop&&__STAGE.stop();show();
+  var ES="Wood Wood Fire Fire Earth Earth Metal Metal Water Water".split(" "),EN=["Great Tree","Climbing Vine","Sun","Candle","Mountain","Garden","Sword","Jewel","Ocean","Rain"],AN="Rat Ox Tiger Rabbit Dragon Snake Horse Goat Monkey Rooster Dog Pig".split(" "),
+   M="000000010000001100000000111100010100020020110000101110000001";
+  var chart=function(n){var b=n%12,no=[-1,-9],star=[0,[9,6,3,0][b%4]];return {year:M[n]>1?star:no,month:M[n]>0?star:no,day:[n%10,b],hour:no}};
+  var face=function(n){return __PC({ds:n%10,P:chart(n),bnum:n+1,btype:EN[n%10]+" "+AN[n%12]},ES[n%10])};
+  // five rounds of twelve, each with its share of every rarity, never the same colour twice in a row
+  var by={},q=[29],r,i;for(i=0;i<60;i++)if(i!==29){var t=(window.__FOIL&&__FOIL(chart(i)))||"";t=t==="double"||t==="gold"?"super":t;(by[t]=by[t]||[]).push(i)}
+  for(i in by)by[i].sort(function(){return Math.random()-.5});var U=Math.random()*5|0,take=function(a,n){return (a||[]).splice(0,n)};
+  for(r=0;r<5;r++){var box=take(by.peach,3).concat(take(by.steel,1),r?take(by["super"],1):[],r===U?take(by.ultra,1):[]);box=box.concat(take(by[""],12-box.length-(r?0:1)));box.sort(function(){return Math.random()-.5});
+   while(box.length){var e=ES[q[q.length-1]%10],j=0;while(j<box.length-1&&ES[box[j]%10]===e)j++;q.push(box.splice(j,1)[0])}}
+  for(i in by)q=q.concat(by[i]);
+  var k=0,show=function(){who.innerHTML=face(q[k++%q.length])};window.__STAGE&&__STAGE.stop&&__STAGE.stop();show();
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(function(){if(document.body.classList.contains("has")||document.hidden)return;who.classList.add("out");
    setTimeout(function(){show();who.classList.add("in");who.classList.remove("out");who.offsetWidth;who.classList.remove("in")},340)},3400)}
 });
