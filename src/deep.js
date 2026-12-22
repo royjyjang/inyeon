@@ -156,6 +156,10 @@ const CARRY=[
 /* ---------- the best decade ahead, by what it brings ---------- */
 const BEST=["You stop doing it alone. Good people, shared work, and more courage than you have today.","What you make finds its people. It's the decade to be known for something.","The work of earlier years turns into something you can hold: a home, savings, a thing that runs without you.","You're trusted with something big, and this time you're ready for it.","Life gets kinder. You learn, you teach, and people take care of you for a change."];
 
+/* the key of PAIR for this chart: its strongest force and the next one after it */
+const pairOf=(x,K)=>{const g=[0,0,0,0,0],P=x.P;[P.year,P.month,P.hour].filter(Boolean).forEach(z=>g[K.grpOf(x.me,K.sEl(z[0]))]++);[P.year,P.month,P.day,P.hour].filter(Boolean).forEach(z=>g[K.grpOf(x.me,K.bEl(z[1]))]++);
+ const mg=K.grpOf(x.me,K.bEl(P.month[1]));let s=[0,1,2,3,4].filter(i=>i!==x.dom).sort((a,b)=>g[b]-g[a]||(b===mg)-(a===mg)||a-b)[0];if(!g[s])s=x.us!==x.dom?x.us:(x.dom+1)%5;return [x.dom,s].sort().join("")};
+
 const parts=Object.keys(ROOTS).map(k=>{const R=ROOTS[k];return {k,e:R.e,l:"Your question",t:R.t,f:x=>{const e=x.el(R.g),c=x.cnt[e]-(R.g?0:1);
    return [`${R.a(e)} ${c>2?R.n[3](N[c]||c):R.n[c]}`,x.fav(e)?R.y:R.z]}}}).concat([
  {k:"d-past",e:"⏪",l:"Check us",t:"2023, 2024, 2025: did we get it right?",f:(x,K)=>{
@@ -187,10 +191,8 @@ const parts=Object.keys(ROOTS).map(k=>{const R=ROOTS[k];return {k,e:R.e,l:"Your 
      year:`Your love star, ${st}, sits in your birth year, the seat of family and early life. You learned early what love should look like. You're drawn to people who feel familiar: the same town, the same jokes, a friend of your cousin. Old names tend to come back in your story.`})[w],
     x.strong?"Your chart runs strong, so you need someone who can say no to you and smile while saying it. The ones who always agree lose you in a month.":"Your chart runs light, so the right person makes you feel rested, not only excited. If you come home more tired each time, believe it.",
     w==="none"&&!P.hour?"One honest note: we don't have your birth hour, and it could still be hiding there. Add it if you find it.":""].filter(Boolean)}},
- {k:"d-engine",e:"⚙️",l:"Work",t:"The engine under your work",f:(x,K)=>{
-   const g=[0,0,0,0,0],P=x.P;[P.year,P.month,P.hour].filter(Boolean).forEach(z=>g[K.grpOf(x.me,K.sEl(z[0]))]++);[P.year,P.month,P.day,P.hour].filter(Boolean).forEach(z=>g[K.grpOf(x.me,K.bEl(z[1]))]++);
-   const mg=K.grpOf(x.me,K.bEl(P.month[1]));let s=[0,1,2,3,4].filter(i=>i!==x.dom).sort((a,b)=>g[b]-g[a]||(b===mg)-(a===mg)||a-b)[0];if(!g[s])s=x.us!==x.dom?x.us:(x.dom+1)%5;
-   return [`The two forces doing most of the work in your chart are ${K.GR[x.dom]} and ${K.GR[s]}.`,PAIR[[x.dom,s].sort().join("")],
+ {k:"d-engine",e:"⚙️",l:"Work",t:"The engine under your work",f:(x,K)=>{const k=pairOf(x,K),o=+k[0]===x.dom?+k[1]:+k[0];
+   return [`The two forces doing most of the work in your chart are ${K.GR[x.dom]} and ${K.GR[o]}.`,PAIR[k],
      x.strong?"Your chart runs strong, so you can push this engine hard. What stops it is boredom, more than tiredness.":"Your chart runs light, so this engine needs fuel before it needs speed. One good partner or one good night of sleep does more for you than another hour of work."]}},
  {k:"d-carry",e:"🫂",l:"For you",t:"What you've been carrying",f:x=>CARRY[x.dom*2+(x.strong?0:1)]},
  {k:"d-road",e:"🛤️",l:"Your road",t:"Your whole life, ten years at a time",f:(x,K)=>{
@@ -246,5 +248,5 @@ function steps(kind,m,x,K){const L=plan[kind]||plan.open,t=["This week",x.LV[0].
 /* bars for the next twelve months; the month in the answer is always the tallest and the hard month the lowest */
 function strip(x,K,m,score){const L=x.LV,s=L.map(score),o=L.map((z,i)=>i).filter(i=>L[i]!==m&&L[i]!==x.hard),mx=Math.max(...o.map(i=>s[i])),mn=Math.min(...o.map(i=>s[i]));
  return `<div class="mon12" role="img" aria-label="The next 12 months for this question. Strongest: ${K.mFull(m)}. Slowest: ${K.mFull(x.hard)}."><p class="cap">Your next 12 months for this question</p><div class="b">${L.map((z,i)=>`<span class="${z===m?"hi":z===x.hard?"lo":""}"><i style="--h:${z===m?100:z===x.hard?14:Math.round(32+38*(s[i]-mn)/((mx-mn)||1))}px"></i><small>${K.MONL[z.mi].slice(0,1)}</small></span>`).join("")}</div><p class="key"><i class="hi"></i>${K.mFull(m)}<i class="lo"></i>${K.mFull(x.hard)}, go slow</p></div>`}
-window.__DEEP={picture,parts,steps,strip,plan,ROOT};
+window.__DEEP={picture,parts,steps,strip,plan,ROOT,pair:pairOf};
 })();

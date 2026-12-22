@@ -188,3 +188,20 @@
 #ask .toc .lk:last-child{border:0}
 #ask .toc .lk em{font-style:normal;flex:0 0 24px}
 #ask .toc .lk:after{top:14px;right:0;width:15px;height:15px}
+
+/* v50 · inside a part: the one thing to do, and lists of years */
+#ask .sec p.do{margin-top:14px;padding:12px 14px 13px;border-radius:14px;background:#f6ecdf;color:#3e2723}
+#ask .sec p.do>b:first-child{display:block;margin-bottom:3px;font-size:13px;line-height:18px;font-weight:700;color:#791c25}
+#ask .rows{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+#ask .rows li{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45}
+#ask .rows b{flex:0 0 66px;font-weight:600;color:#3e2723;font-variant-numeric:tabular-nums}
+#ask .rows span{flex:1;min-width:0;color:#5b463d}
+#ask .rows em{font-style:normal;font-weight:600;color:#3e2723}
+#ask .rows em:after{content:" · ";font-weight:400;color:var(--sub)}
+#ask .rows em.v{display:inline-block;color:#791c25}#ask .rows em.v:after{content:""}
+#ask .rows .hi b,#ask .rows .hi em{color:#791c25}
+#ask .rows .now{background:#f6ecdf;box-shadow:-10px 0 0 #f6ecdf,10px 0 0 #f6ecdf}
+#ask .rows+p{margin-top:14px}
+#ask .sec.sec2 .rows,#ask .sec.sec2 .rows li{border-color:rgba(255,255,255,.18)}
+#ask .sec.sec2 .rows b{flex-basis:104px;color:#ffd27a;font-weight:600}
+#ask .sec.sec2 .rows span{color:#fff}

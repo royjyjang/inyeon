@@ -87,13 +87,13 @@ function chart(r,S,ctx){
  let T=null;if(/^\d{4}-\d{2}-\d{2}$/.test(S.tb||"")){const [y,m,d]=S.tb.split("-").map(Number),Q=window.__pillars(y,m,d,null,Date.UTC(y,m-1,d,3)),b=Q.day[1],e=sEl(Q.day[0]);let u=0;[Q.year,Q.month,Q.day].forEach(z=>{u+=(sEl(z[0])===ue)+(bEl(z[1])===ue)});
   T={P:Q,el:e,ani:ANI[b],rel:grpOf(me,e),br:b===har?"lock":TRINE(db).includes(b)?"team":b===opp?"clash":b===db?"same":"open",u,yr:(window.__H&&__H.MATCH?__H.MATCH[P.year[1]]:[]).includes(Q.year[1])?1:(Q.year[1]-P.year[1]+12)%12===6?-1:0,sc:matchScore(r,Q)}}
  /* the first eight ten-year steps of this life, and how much each one carries the chart (same rule as "this decade") */
- const decades=()=>{const D=window.__DY||{},m=id60(...P.month);return Array.from({length:Math.max(8,Math.floor((D.age-D.startAge)/10)+2)},(_,k)=>{const i=((m+(D.fwd===false?-1:1)*(k+1))%60+60)%60,s=i%10,b=i%12;return {a0:D.startAge+k*10,e:sEl(s),v:(fav(sEl(s))?2:-2)+(fav(bEl(b))?1:-1)-(b===opp?1:0)+(b===har?.5:0)}})};
+ const decades=()=>{const D=window.__DY||{},m=id60(...P.month);return Array.from({length:Math.max(8,Math.floor((D.age-D.startAge)/10)+2)},(_,k)=>{const i=((m+(D.fwd===false?-1:1)*(k+1))%60+60)%60,s=i%10,b=i%12;return {a0:D.startAge+k*10,s,b,e:sEl(s),v:(fav(sEl(s))?2:-2)+(fav(bEl(b))?1:-1)-(b===opp?1:0)+(b===har?.5:0)}})};
  const vg=turn(),vd=turn(),va=turn(),vc=turn(),vw=turn();
  return {r,S,P,ds,db,me,ue,gd,strong,dom,cnt,har,pk,opp,ls:lsEl,key,next,hard,love,LV,top,fav,days,y27,f27,C,T,n,
   Y:window.__DB&&__DB.Y27?__DB.Y27[f27?"fav":"hard"][y27]:"",q:(S.q||"").toLowerCase(),
   nm:S.name?esc(S.name):"you",Nm:S.name?esc(S.name):"You",ani:ANI[db],age:(window.__DY||{}).age,by:r.y,a1:(window.__DY||{}).startAge,
   kM:mName(key),hM:mName(hard),lM:mName(love),KM:mFull(key),HM:mFull(hard),LM:mFull(love),
-  ten,decades,yes:lean>0,bond,stay:T?T.sc>=78:bond>0,name:mName,full:mFull,
+  ten,decades,rate:y=>{const s=(y-4)%10,b=(y-4)%12;return (fav(sEl(s))?2:-2)+(fav(bEl(b))?1:-1)-(b===opp?3:0)+(b===har?1:0)},yes:lean>0,bond,stay:T?T.sc>=78:bond>0,name:mName,full:mFull,
   U:a=>a[EI(ue)],M:a=>a[EI(me)],D:a=>a[dom],us:grpOf(me,ue),el:g=>gEl(me,g),
   gives:()=>vg(GIVES[EI(ue)]),does:()=>vd(DOES[EI(ue)]),attr:()=>va(ATTR[dom]),career:()=>vc(CAREER[grpOf(me,ue)]),
   why:()=>{const w=vw(love.b===har?WHY.har:love.b===pk?WHY.pk:WHY.star);return love.b===har?w(ANI[love.b],ANI[db]):w(lsEl.includes(sEl(love.s))?sEl(love.s):bEl(love.b))},
@@ -290,7 +290,9 @@ const monthOf=(x,kind)=>{const g=forces(x,kind);return kind==="marry"?x.mOf(x.ha
 function how(x,kind){const lv=LOVEISH.includes(kind),z=STANDS[kind],g=forces(x,kind),m=monthOf(x,kind);
  return `<p class="how">How we read it: ${lv?`you were born on ${an(x.ani)} day, which pairs with the ${ANI[x.har]}, and your love star is ${or(x.ls)}`:g?`${and(g.map(x.el))} ${g.length>1?"stand":"stands"} for ${z[1]} in your chart`:kind==="fan"?`the ${ANI[x.pk]} is your peach-blossom sign`:kind==="clash"?`the ${ANI[x.opp]} sits opposite your ${x.ani} day`:`your chart runs ${x.strong?"strong":"light"} and balances with ${x.ue}`}. ${x.full(m)} is ${an(ANI[m.b])} month and carries ${carry(m)}.</p>`}
 /* under the answer: the next twelve months for this question, then three steps. No month chart for having children. */
-const KIT={EL,GR,ANI,MONL,TRINE,sEl,bEl,grpOf,and,or,an,mName,mFull,get BM(){return __H.BMAIN}};
+const KIT={EL,GR,ANI,MONL,TRINE,sEl,bEl,grpOf,and,or,an,mName,mFull,get BM(){return __H.BMAIN},pair:x=>__DEEP.pair(x,KIT)};
+/* the reason, the scene and the next step of a part live in more.js */
+const more=(k,x,b)=>{const f=(window.__MORE||{})[k];return f?f(x,b,KIT):b};
 function extra(x,kind){const m=kind==="clash"?x.key:monthOf(x,kind),g=forces(x,kind),els=g?g.map(x.el):[x.ue],feed=EL[(EI(x.ue)+4)%5],d=x.db,hit=(L,z)=>(L.includes(sEl(z.s))?2:0)+(L.includes(bEl(z.b))?1:0);
  const score=z=>LOVEISH.includes(kind)?hit(x.ls,z)+(z.b===HE[d]?3:0)+(z.b===peach(d)?2:0):hit(els,z)+(g?0:hit([feed],z)/4);
  return (kind==="baby"?"":__DEEP.strip(x,KIT,m,score))+__DEEP.steps(kind,m,x,KIT)}
@@ -369,12 +371,12 @@ const SELF=[
   ["🧯","…and how to come back from it",x=>[x.U(["Walk. Ten minutes, no phone. Come back with one sentence.","Tell someone safe the long version. Then give them the short one.","Eat something. Half of it was hunger.","Write the angry message. Delete it. Send the second one.","Cold water on your hands, then on your face. Old advice, still works."]),`You don't need to be calm for good. You need one minute.`]]]];
 const LIFE=[
  ["⏳","decade",x=>x.C?`Age ${x.C.a0} to ${x.C.a0+9}: what this decade is for`:"What this decade of your life is for",x=>{
-  const rate=y=>{const s=(y-4)%10,b=(y-4)%12;return (x.fav(sEl(s))?2:-2)+(x.fav(bEl(b))?1:-1)-(b===x.opp?3:0)+(b===x.har?1:0)};
-  const pick=(a,b)=>{const L=[];for(let y=a;y<=b;y++)L.push(y);const o=L.slice().sort((p,q)=>rate(q)-rate(p)||p-q);return [o.slice(0,L.length>4?2:1).sort(),o[o.length-1]]};
-  if(!x.C){const [g,h]=pick(2027,2033);return [`Your first ten-year season starts at age ${x.a1||"four"}, so we look at the years right ahead instead.`,`The years that push you forward: <b>${and(g)}</b>. The one to take slowly: <b>${h}</b>.`]}
-  const e=sEl(x.C.s),end=x.by+x.C.a0+9,i=id60(x.C.s,x.C.b),k=Math.round((x.C.a0-x.a1)/10)+1,fwd=(id60(...x.P.month)+k)%60===i,nx=((i+(fwd?1:-1))%60+60)%60,e2=sEl(nx%10),[g,h]=pick(2027,Math.max(end,2031));
+  const rate=x.rate,pick=(a,b)=>{const L=[];for(let y=a;y<=b;y++)L.push(y);const o=L.slice().sort((p,q)=>rate(q)-rate(p)||p-q),g=o.filter(y=>rate(y)>0).slice(0,L.length>4?2:1).sort();
+   return [(g.length?`The ${g.length>1?"years":"year"} ahead that ${g.length>1?"push":"pushes"} you forward: <b>${and(g)}</b>.`:`No year just ahead does the work for you. The steadiest one is <b>${o[0]}</b>.`)+` The one to take slowly: <b>${o[o.length-1]}</b>.`]};
+  if(!x.C){const [g]=pick(2027,2033);return [`Your first ten-year season starts at age ${x.a1||"four"}, so we look at the years right ahead instead.`,g]}
+  const e=sEl(x.C.s),end=x.by+x.C.a0+9,i=id60(x.C.s,x.C.b),k=Math.round((x.C.a0-x.a1)/10)+1,fwd=(id60(...x.P.month)+k)%60===i,nx=((i+(fwd?1:-1))%60+60)%60,e2=sEl(nx%10),[g]=pick(2027,Math.max(end,2031));
   return [`From ${x.C.a0} to ${x.C.a0+9} you're in ${/^[AEIOU]/.test(e)?"an":"a"} ${e} decade. It's for ${["finding your people, and splitting the right things with them","making things, and being known for them","money that comes from your own two hands","becoming someone others rely on","learning the thing you'll be known for"][grpOf(x.me,e)]}.`,
-   `The years ahead that push you forward: <b>${and(g)}</b>. The one to take slowly: <b>${h}</b>.`,`The next decade starts around ${end+1}, and it runs on ${e2}. ${x.fav(e2)?"It's lighter for you, so plant things now that you want to pick then.":"It asks more of you, so save strength and money in the good years."}`]}],
+   g,`The next decade starts around ${end+1}, and it runs on ${e2}. ${x.fav(e2)?"It's lighter for you, so plant things now that you want to pick then.":"It asks more of you, so save strength and money in the good years."}`]}],
  "helper","signs","roots","home",
  ["🧑‍🏫","teach",()=>"The person you'll learn the most from",x=>[`In saju your teachers carry ${x.el(4)}, the element that feeds you. Look for ${["someone who keeps starting over","someone loud who says what others only think","someone who has done one thing for thirty years","someone strict who's usually right","someone quiet who asks you one good question"][EI(x.el(4))]}.`,`You may already be a little annoyed by them. That's often the sign.`]],
  ["🍚","miss",()=>"What to do when you miss home",x=>[x.U(["Cook one dish from your family, badly. Then call them about it.","Put on the song everyone at home knows, too loud.","Make rice. The smell does half the work.","Clean your room the way your family would want it.","Take a long bath and let it be sad for an hour."]),`Koreans call that pull <b>hyangsu</b>. It's a compliment to the place you came from.`]],
@@ -422,8 +424,8 @@ window.__READ=function(r,S,ctx){
  const seen=new Set();let n=0;(ctx.prev||[]).forEach(z=>{assemble(z,seen,n).given.forEach(k=>seen.add(k));n++});
  const x=chart(r,S,ctx),body=a=>a.filter(Boolean).map(z=>z.h||p(z)).join("");
  return assemble(S,seen,n).out.map(c=>c.kind?{e:"❓",l:c.lab,k:c.k,t:S.q?`“${esc(S.q)}”`:"The question you didn't ask, answered anyway",b:c.again?body(again(x,c.kind))+how(x,c.kind):body(Q[c.kind].a(x))+extra(x,c.kind)+how(x,c.kind)}
-  :c.k==="secret"?{e:c.e,l:c.lab,k:c.k,t:"One secret line, just for "+x.nm,b:`<p class="secret">“${SECRET[EI(x.me)][(r.bnum+n)%5]}”</p>`}
-  :{e:c.e,l:c.lab,k:c.k,t:typeof c.t==="function"?c.t(x):c.t,b:body(c.f(x,KIT))})};
+  :c.k==="secret"?{e:c.e,l:c.lab,k:c.k,t:"One secret line, just for "+x.nm,b:`<p class="secret">“${SECRET[EI(x.me)][(r.bnum+n)%5]}”</p>`+body(more("secret",x,[]))}
+  :{e:c.e,l:c.lab,k:c.k,t:typeof c.t==="function"?c.t(x):c.t,b:body(more(c.k,x,c.f(x,KIT)))})};
 /* the judgements the free chat may use, so it never disagrees with the reading */
 const facts=r=>{const X=window.__GEOK||{},x=chart(r,{},{C:(window.__DY||{}).cur,strong:(X.ratio||0)>=0.5});return {yes:x.yes,km:x.kM,hm:x.hM,lm:x.lM,mm:mName(x.top([2])),bond:x.bond>0,f27:x.f27}};
 Object.assign(window.__READ,{facts,dayFor,kind:kindOf,guard,months,loveMonth,full:mFull,score:matchScore});
