@@ -206,3 +206,6 @@
 #ask .sec.sec2 .rows b{flex-basis:104px;color:#ffd27a;font-weight:600}
 #ask .sec.sec2 .rows span{color:#fff}
 #ask .sticky{transition:opacity .2s}#ask .sticky.off{opacity:0;pointer-events:none}
+/* v50 · woman or man */
+#ask .wm{margin:-4px 0 10px;font-size:14px;line-height:1.5;color:var(--sub)}
+.gdb{background:none!important;color:#791c25!important;border:0!important;border-radius:0!important;border-bottom:1px solid #791c25!important;min-height:0!important;padding:0 1px!important;margin:0 4px!important;font:600 14px Rubik,sans-serif!important}

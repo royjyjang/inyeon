@@ -20,6 +20,8 @@ const EXQ=["Will we get back together?","Should I quit my job this year?","When 
 const LIB="inyeon-readings";
 const lib=()=>{try{return JSON.parse(localStorage.getItem(LIB)||"[]")}catch(e){return[]}};
 const saveLib=x=>{try{const L=lib().filter(r=>r.id!==x.id);L.unshift(x);localStorage.setItem(LIB,JSON.stringify(L.slice(0,10)))}catch(e){}};
+/* who asks: saju reads love and the 10-year cycles differently for women and men, so nobody gets a reading on a guess. null = not told yet */
+const GD=[["f","Woman"],["m","Man"],["x","Rather not say"]],gdNow=()=>{const g=$("gd")?$("gd").value:"x";if(g!=="x")return g;try{return localStorage.getItem("inyeon-gd")}catch(e){return null}};
 let S={love:null,work:null,q:"",name:"",tb:""},root;
 /* v46 · paid unlock. v50: every sale has its own code, the license key on the Gumroad receipt, and Gumroad itself tells us if it is good.
    codes: gift codes we hand out by email, {sha256(CODE): readings}. keys: [Gumroad product id, readings]. devices: how many phones or browsers one key may open. */
@@ -84,15 +86,16 @@ function open(src,pre){track("ask-open-"+(src||"x"));const r=window.__R;
  S={love:S.love,work:S.work,q:"",name:S.name,tb:"",...(pre||{})};form()}
 const BD=v=>{const [y,m,d]=(v||"").split("-").map(Number),o=(a,z,f,c)=>{let t="";for(let i=a;a<z?i<=z:i>=z;a<z?i++:i--)t+=`<option value="${i}"${i===c?" selected":""}>${f(i)}</option>`;return t};
  return `<div class="bd3"><select data-k="m" aria-label="Their birth month"><option value="">Month</option>${o(1,12,i=>new Date(2000,i-1,1).toLocaleDateString("en-US",{month:"long"}),m)}</select><select data-k="d" aria-label="Their birth day"><option value="">Day</option>${o(1,31,i=>i,d)}</select><select data-k="y" aria-label="Their birth year"><option value="">Year</option>${o(new Date().getFullYear(),1930,i=>i,y)}</select></div>`};
-function form(){const r=window.__R,L=lib().filter(x=>String(x.id).split("|")[0]===String(r.bnum));
+function form(){S.gd=S.gd||gdNow();const r=window.__R,L=lib().filter(x=>String(x.id).split("|")[0]===String(r.bnum));
  shell(`<div class="lab">Ask your chart · first 2 parts free</div>
  <h1>What's on your mind, <i>${esc(r.btype)}</i>?</h1>
- <p class="lede">Three quick taps. We read your four pillars against it. Your first reading has 24 parts, and 2 are free.</p>
+ <p class="lede">Four quick taps. We read your four pillars against it. Your first reading has 24 parts, and 2 are free.</p>
  ${L.length?`<div class="lib"><div class="lab" style="color:#6b5f57">Your readings</div>${L.slice(0,3).map(x=>`<button type="button" data-id="${x.id}">${esc(x.q||"My reading")}<br><small>${new Date(x.t).toLocaleDateString("en-US",{month:"short",day:"numeric"})} · ${esc(x.bt)}</small></button>`).join("")}</div>`:""}
- <div class="q"><div class="lab">1 of 3 · Love</div><h3>Where's your heart right now?</h3><div class="chips" data-k="love">${LOVE.map(([k,t])=>`<button type="button" data-v="${k}">${t}</button>`).join("")}</div>
+ <div class="q"><div class="lab">1 of 4 · Love</div><h3>Where's your heart right now?</h3><div class="chips" data-k="love">${LOVE.map(([k,t])=>`<button type="button" data-v="${k}">${t}</button>`).join("")}</div>
  <div class="tb" id="askTb"${S.love&&S.love!=="single"||S.tb?"":" hidden"}><b>Their birthday</b> <small>optional · we read both charts together</small>${BD(S.tb)}</div></div>
- <div class="q"><div class="lab">2 of 3 · Work</div><h3>And your days?</h3><div class="chips" data-k="work">${WORK.map(([k,t])=>`<button type="button" data-v="${k}">${t}</button>`).join("")}</div></div>
- <div class="q"><div class="lab">3 of 3 · Your question</div><h3>Ask one thing, in your words</h3><textarea id="askQ" maxlength="140" placeholder="e.g. ${EXQ[0]}"></textarea><div class="ex">${EXQ.map(e=>`<button type="button">${e}</button>`).join("")}</div>
+ <div class="q"><div class="lab">2 of 4 · Work</div><h3>And your days?</h3><div class="chips" data-k="work">${WORK.map(([k,t])=>`<button type="button" data-v="${k}">${t}</button>`).join("")}</div></div>
+ <div class="q"><div class="lab">3 of 4 · You</div><h3>Are you a woman or a man?</h3><p class="wm">Saju reads love and your 10-year cycles differently for each.</p><div class="chips" data-k="gd">${GD.map(([k,t])=>`<button type="button" data-v="${k}">${t}</button>`).join("")}</div></div>
+ <div class="q"><div class="lab">4 of 4 · Your question</div><h3>Ask one thing, in your words</h3><textarea id="askQ" maxlength="140" placeholder="e.g. ${EXQ[0]}"></textarea><div class="ex">${EXQ.map(e=>`<button type="button">${e}</button>`).join("")}</div>
  <div style="margin-top:12px"><input type="text" id="askN" maxlength="20" placeholder="Your first name (optional)" autocomplete="given-name" enterkeyhint="go"></div></div>
  <button class="go" id="askGo" type="button" disabled>Read my chart</button>
  <p class="fine">Your birthday stays in this browser. Korean saju for reflection and fun.</p>`);
@@ -100,12 +103,12 @@ function form(){const r=window.__R,L=lib().filter(x=>String(x.id).split("|")[0]=
  root.querySelectorAll(".chips button").forEach(b=>b.classList.toggle("on",S[b.parentNode.dataset.k]===b.dataset.v));$("askQ").value=S.q||"";$("askN").value=S.name||"";
  const q=$("askQ");root.querySelectorAll(".ex button").forEach(b=>b.onclick=()=>{q.value=b.textContent;ok()});q.oninput=ok;
  root.querySelectorAll(".lib button").forEach(b=>b.onclick=()=>{const x=lib().find(y=>y.id===b.dataset.id);if(x){S={love:x.love,work:x.work,q:x.q,name:x.name,tb:x.tb||""};report(true)}});
- function ok(){$("askGo").disabled=!(S.love&&S.work)}
+ function ok(){$("askGo").disabled=!(S.love&&S.work&&S.gd)}
  ok();
  $("askN").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)$("askGo").click()};
  $("askGo").onclick=()=>{S.q=q.value.trim();S.name=$("askN").value.trim();const g=__READ.guard(S.q);if(g)return stop(g);
   const [m,d,y]=[...root.querySelectorAll(".bd3 select")].map(e=>+e.value);S.tb=!$("askTb").hidden&&m&&d&&y?`${y}-${String(m).padStart(2,"0")}-${String(Math.min(d,new Date(y,m,0).getDate())).padStart(2,"0")}`:"";
-  track("ask-read");
+  track("ask-read");window.__GD(S.gd);
   shell(`<div class="load"><div class="orb"></div><b>Reading your four pillars…</b></div>`);setTimeout(()=>report(false),1300)}}
 /* questions a chart must not answer */
 function stop(g){track("ask-stop-"+g);

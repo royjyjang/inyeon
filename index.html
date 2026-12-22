@@ -347,7 +347,7 @@ return{open:function(f){if(!lay())try{history.pushState({layer:1},"")}catch(e){}
 <details class="more"><summary>More options (birth city, gender)</summary>
 <label>Birthplace time zone<select id="tz"></select></label>
 <label class="chk"><input type="checkbox" id="tst" checked> Use true solar time (how Korean saju masters read the hour)</label>
-<label>Gender (sets the direction of your 10-year luck cycles)<select id="gd"><option value="f">Female</option><option value="m">Male</option><option value="x">Prefer not to say</option></select></label></details>
+<label>Woman or man (saju reads love and the 10-year cycles differently)<select id="gd"><option value="x">Not set</option><option value="f">Woman</option><option value="m">Man</option></select></label></details>
 <button type="submit">Meet my type ✨</button><p class="note" id="err" role="alert"></p>
 </form></div>
 <div class="stack" aria-hidden="true"><div class="pc b"><img src="img/daebak_s.webp" alt=""><i>No.07 · Sun Horse</i></div><div class="pc c"><img src="img/hapgyeok_s.webp" alt=""><i>No.52 · Rain Ox</i></div><div class="pc a" id="heroArt"></div></div>
@@ -555,7 +555,10 @@ $("heroArt").innerHTML=TIMG("inyeon")+"<i>No.14 · Candle Ox</i>";
 const tzs=(Intl.supportedValuesOf?Intl.supportedValuesOf("timeZone"):["Asia/Seoul","America/New_York","America/Los_Angeles","Europe/London","Asia/Tokyo","Asia/Manila","Asia/Jakarta","Australia/Sydney"]);
 const here=Intl.DateTimeFormat().resolvedOptions().timeZone||"Asia/Seoul";
 $("tz").innerHTML=tzs.map(z=>`<option${z===here?" selected":""}>${esc(z)}</option>`).join("");
-try{const s=JSON.parse(localStorage.getItem("saju-in")||"null");if(s){$("bd").value=s.bd||"";$("bt").value=s.bt||"12:00";$("nt").checked=!!s.nt;if(s.tz)$("tz").value=s.tz;if(s.gd)$("gd").value=s.gd}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("saju-in")||"null");if(s){$("bd").value=s.bd||"";$("bt").value=s.bt||"12:00";$("nt").checked=!!s.nt;if(s.tz)$("tz").value=s.tz}$("gd").value=localStorage.getItem("inyeon-gd")||"x"}catch(e){}
+$("gd").addEventListener("change",()=>{try{localStorage.setItem("inyeon-gd",$("gd").value)}catch(e){}});
+/* set it from anywhere on the page and read the chart again, without the card reveal */
+window.__GD=v=>{try{localStorage.setItem("inyeon-gd",v)}catch(e){}if($("gd").value===v)return;$("gd").value=v;if(!window.__R)return;window.__REV_SKIP=1;const f=$("f");f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event("submit",{cancelable:true}))};
 $("nt").addEventListener("change",()=>{$("bt").disabled=$("nt").checked});$("bt").disabled=$("nt").checked;
 let lastText="";
 $("f").addEventListener("submit",e=>{e.preventDefault();$("err").textContent="";
@@ -611,7 +614,7 @@ const mi60=(()=>{for(let i=0;i<60;i++)if(i%10===P.month[0]&&i%12===P.month[1])re
 const nowD=new Date(),nowM=nowD.getMonth()+1,age=nowD.getFullYear()-y-(nowM<m||(nowM===m&&nowD.getDate()<d)?1:0);
 let cur=null;
 $("dy").innerHTML=Array.from({length:Math.max(8,Math.floor((age-startAge)/10)+2)},(_,k)=>{const idx=((mi60+(fwd?1:-1)*(k+1))%60+60)%60,s=idx%10,b=idx%12,a0=startAge+k*10,isNow=age>=a0&&age<a0+10;if(isNow)cur={s,b,a0};return `<div class="${isNow?"now":""}"><small>Age ${a0}</small><div class="hj"><span class="${sEl(s)}">${STEMS[s]}</span><span class="${bEl(b)}">${BR[b]}</span></div><small>${GROUPS[grp(ds,s)]}</small></div>`}).join("");
-window.__DY={cur,startAge,age,fwd};$("dyNote").textContent=(gd==="x"?"Gender not set, so cycles run forward by default. ":"")+`Each cycle lasts 10 years, starting at age ${startAge}. Scroll sideways; the outlined one is now.`;
+window.__DY={cur,startAge,age,fwd};$("dyNote").textContent=`Each cycle lasts 10 years, starting at age ${startAge}. Scroll sideways; the outlined one is now.`;if(gd==="x"){$("dyNote").insertAdjacentHTML("beforeend",` They run one way for women and the other way for men, so tell us which you are: <button type="button" class="gdb" data-v="f">Woman</button> <button type="button" class="gdb" data-v="m">Man</button>`);$("dyNote").querySelectorAll(".gdb").forEach(b=>b.onclick=()=>window.__GD(b.dataset.v))}
 $("dyNow").textContent=cur?`Right now (age ${cur.a0} to ${cur.a0+9}) you're in a ${GROUPS[grp(ds,cur.s)]} cycle: a decade about ${DYT[GROUPS[grp(ds,cur.s)]]}.`:"";
 const L=LUCK[useEl],mt=MATCH[P.year[1]];
 $("lucky").innerHTML=`<div><b>Lucky color</b><span><i class="sw" style="background:${L[3]}"></i>${L[0]}</span></div><div><b>Lucky numbers</b><span>${L[1]}</span></div><div><b>Lucky direction</b><span>${L[2]}</span></div><div><b>Best-match signs <small>by birth year</small></b><span>${mt.slice(0,2).map(i=>ANI[i]).join(", ")}, ${ANI[mt[2]]}</span></div>`;
@@ -1772,6 +1775,9 @@ button.buy.hot *{color:#fbf8f2!important}
 #ask .sec.sec2 .rows b{flex-basis:104px;color:#ffd27a;font-weight:600}
 #ask .sec.sec2 .rows span{color:#fff}
 #ask .sticky{transition:opacity .2s}#ask .sticky.off{opacity:0;pointer-events:none}
+/* v50 · woman or man */
+#ask .wm{margin:-4px 0 10px;font-size:14px;line-height:1.5;color:var(--sub)}
+.gdb{background:none!important;color:#791c25!important;border:0!important;border-radius:0!important;border-bottom:1px solid #791c25!important;min-height:0!important;padding:0 1px!important;margin:0 4px!important;font:600 14px Rubik,sans-serif!important}
 
 /* ===== v48 · Match tab ===== */
 .mt{padding:28px 0 8px}
@@ -3649,6 +3655,8 @@ const EXQ=["Will we get back together?","Should I quit my job this year?","When 
 const LIB="inyeon-readings";
 const lib=()=>{try{return JSON.parse(localStorage.getItem(LIB)||"[]")}catch(e){return[]}};
 const saveLib=x=>{try{const L=lib().filter(r=>r.id!==x.id);L.unshift(x);localStorage.setItem(LIB,JSON.stringify(L.slice(0,10)))}catch(e){}};
+/* who asks: saju reads love and the 10-year cycles differently for women and men, so nobody gets a reading on a guess. null = not told yet */
+const GD=[["f","Woman"],["m","Man"],["x","Rather not say"]],gdNow=()=>{const g=$("gd")?$("gd").value:"x";if(g!=="x")return g;try{return localStorage.getItem("inyeon-gd")}catch(e){return null}};
 let S={love:null,work:null,q:"",name:"",tb:""},root;
 /* v46 · paid unlock. v50: every sale has its own code, the license key on the Gumroad receipt, and Gumroad itself tells us if it is good.
    codes: gift codes we hand out by email, {sha256(CODE): readings}. keys: [Gumroad product id, readings]. devices: how many phones or browsers one key may open. */
@@ -3713,15 +3721,16 @@ function open(src,pre){track("ask-open-"+(src||"x"));const r=window.__R;
  S={love:S.love,work:S.work,q:"",name:S.name,tb:"",...(pre||{})};form()}
 const BD=v=>{const [y,m,d]=(v||"").split("-").map(Number),o=(a,z,f,c)=>{let t="";for(let i=a;a<z?i<=z:i>=z;a<z?i++:i--)t+=`<option value="${i}"${i===c?" selected":""}>${f(i)}</option>`;return t};
  return `<div class="bd3"><select data-k="m" aria-label="Their birth month"><option value="">Month</option>${o(1,12,i=>new Date(2000,i-1,1).toLocaleDateString("en-US",{month:"long"}),m)}</select><select data-k="d" aria-label="Their birth day"><option value="">Day</option>${o(1,31,i=>i,d)}</select><select data-k="y" aria-label="Their birth year"><option value="">Year</option>${o(new Date().getFullYear(),1930,i=>i,y)}</select></div>`};
-function form(){const r=window.__R,L=lib().filter(x=>String(x.id).split("|")[0]===String(r.bnum));
+function form(){S.gd=S.gd||gdNow();const r=window.__R,L=lib().filter(x=>String(x.id).split("|")[0]===String(r.bnum));
  shell(`<div class="lab">Ask your chart · first 2 parts free</div>
  <h1>What's on your mind, <i>${esc(r.btype)}</i>?</h1>
- <p class="lede">Three quick taps. We read your four pillars against it. Your first reading has 24 parts, and 2 are free.</p>
+ <p class="lede">Four quick taps. We read your four pillars against it. Your first reading has 24 parts, and 2 are free.</p>
  ${L.length?`<div class="lib"><div class="lab" style="color:#6b5f57">Your readings</div>${L.slice(0,3).map(x=>`<button type="button" data-id="${x.id}">${esc(x.q||"My reading")}<br><small>${new Date(x.t).toLocaleDateString("en-US",{month:"short",day:"numeric"})} · ${esc(x.bt)}</small></button>`).join("")}</div>`:""}
- <div class="q"><div class="lab">1 of 3 · Love</div><h3>Where's your heart right now?</h3><div class="chips" data-k="love">${LOVE.map(([k,t])=>`<button type="button" data-v="${k}">${t}</button>`).join("")}</div>
+ <div class="q"><div class="lab">1 of 4 · Love</div><h3>Where's your heart right now?</h3><div class="chips" data-k="love">${LOVE.map(([k,t])=>`<button type="button" data-v="${k}">${t}</button>`).join("")}</div>
  <div class="tb" id="askTb"${S.love&&S.love!=="single"||S.tb?"":" hidden"}><b>Their birthday</b> <small>optional · we read both charts together</small>${BD(S.tb)}</div></div>
- <div class="q"><div class="lab">2 of 3 · Work</div><h3>And your days?</h3><div class="chips" data-k="work">${WORK.map(([k,t])=>`<button type="button" data-v="${k}">${t}</button>`).join("")}</div></div>
- <div class="q"><div class="lab">3 of 3 · Your question</div><h3>Ask one thing, in your words</h3><textarea id="askQ" maxlength="140" placeholder="e.g. ${EXQ[0]}"></textarea><div class="ex">${EXQ.map(e=>`<button type="button">${e}</button>`).join("")}</div>
+ <div class="q"><div class="lab">2 of 4 · Work</div><h3>And your days?</h3><div class="chips" data-k="work">${WORK.map(([k,t])=>`<button type="button" data-v="${k}">${t}</button>`).join("")}</div></div>
+ <div class="q"><div class="lab">3 of 4 · You</div><h3>Are you a woman or a man?</h3><p class="wm">Saju reads love and your 10-year cycles differently for each.</p><div class="chips" data-k="gd">${GD.map(([k,t])=>`<button type="button" data-v="${k}">${t}</button>`).join("")}</div></div>
+ <div class="q"><div class="lab">4 of 4 · Your question</div><h3>Ask one thing, in your words</h3><textarea id="askQ" maxlength="140" placeholder="e.g. ${EXQ[0]}"></textarea><div class="ex">${EXQ.map(e=>`<button type="button">${e}</button>`).join("")}</div>
  <div style="margin-top:12px"><input type="text" id="askN" maxlength="20" placeholder="Your first name (optional)" autocomplete="given-name" enterkeyhint="go"></div></div>
  <button class="go" id="askGo" type="button" disabled>Read my chart</button>
  <p class="fine">Your birthday stays in this browser. Korean saju for reflection and fun.</p>`);
@@ -3729,12 +3738,12 @@ function form(){const r=window.__R,L=lib().filter(x=>String(x.id).split("|")[0]=
  root.querySelectorAll(".chips button").forEach(b=>b.classList.toggle("on",S[b.parentNode.dataset.k]===b.dataset.v));$("askQ").value=S.q||"";$("askN").value=S.name||"";
  const q=$("askQ");root.querySelectorAll(".ex button").forEach(b=>b.onclick=()=>{q.value=b.textContent;ok()});q.oninput=ok;
  root.querySelectorAll(".lib button").forEach(b=>b.onclick=()=>{const x=lib().find(y=>y.id===b.dataset.id);if(x){S={love:x.love,work:x.work,q:x.q,name:x.name,tb:x.tb||""};report(true)}});
- function ok(){$("askGo").disabled=!(S.love&&S.work)}
+ function ok(){$("askGo").disabled=!(S.love&&S.work&&S.gd)}
  ok();
  $("askN").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)$("askGo").click()};
  $("askGo").onclick=()=>{S.q=q.value.trim();S.name=$("askN").value.trim();const g=__READ.guard(S.q);if(g)return stop(g);
   const [m,d,y]=[...root.querySelectorAll(".bd3 select")].map(e=>+e.value);S.tb=!$("askTb").hidden&&m&&d&&y?`${y}-${String(m).padStart(2,"0")}-${String(Math.min(d,new Date(y,m,0).getDate())).padStart(2,"0")}`:"";
-  track("ask-read");
+  track("ask-read");window.__GD(S.gd);
   shell(`<div class="load"><div class="orb"></div><b>Reading your four pillars…</b></div>`);setTimeout(()=>report(false),1300)}}
 /* questions a chart must not answer */
 function stop(g){track("ask-stop-"+g);
