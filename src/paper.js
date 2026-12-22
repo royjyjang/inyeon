@@ -16,12 +16,15 @@ ready(function(){
    M="000000010000001100000000111100010100020020110000101110000001";
   var chart=function(n){var b=n%12,no=[-1,-9],star=[0,[9,6,3,0][b%4]];return {year:M[n]>1?star:no,month:M[n]>0?star:no,day:[n%10,b],hour:no}};
   var face=function(n){return __PC({ds:n%10,P:chart(n),bnum:n+1,btype:EN[n%10]+" "+AN[n%12]},ES[n%10])};
-  // five rounds of twelve, each with its share of every rarity, never the same colour twice in a row
+  // five rounds of twelve, each with its share of every rarity; two of one colour hardly ever meet
   var by={},q=[29],r,i;for(i=0;i<60;i++)if(i!==29){var t=(window.__FOIL&&__FOIL(chart(i)))||"";t=t==="double"||t==="gold"?"super":t;(by[t]=by[t]||[]).push(i)}
   for(i in by)by[i].sort(function(){return Math.random()-.5});var U=Math.random()*5|0,take=function(a,n){return (a||[]).splice(0,n)};
   for(r=0;r<5;r++){var box=take(by.peach,3).concat(take(by.steel,1),r?take(by["super"],1):[],r===U?take(by.ultra,1):[]);box=box.concat(take(by[""],12-box.length-(r?0:1)));box.sort(function(){return Math.random()-.5});
    while(box.length){var e=ES[q[q.length-1]%10],j=0;while(j<box.length-1&&ES[box[j]%10]===e)j++;q.push(box.splice(j,1)[0])}}
   for(i in by)q=q.concat(by[i]);
+  // where two of one colour still meet, trade places with a card of the same rarity further on
+  var hue=function(k){return q[k]==null?"":ES[q[k]%10]},rank=function(k){return (window.__FOIL&&__FOIL(chart(q[k])))||""};
+  for(r=1;r<60;r++)if(hue(r)===hue(r-1))for(i=1;i<60;i++)if(Math.abs(i-r)>1&&rank(i)===rank(r)&&hue(i)!==hue(r-1)&&hue(i)!==hue(r+1)&&hue(r)!==hue(i-1)&&hue(r)!==hue(i+1)){e=q[i];q[i]=q[r];q[r]=e;break}
   var k=0,show=function(){who.innerHTML=face(q[k++%q.length])};window.__STAGE&&__STAGE.stop&&__STAGE.stop();show();
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(function(){if(document.body.classList.contains("has")||document.hidden)return;who.classList.add("out");
    setTimeout(function(){show();who.classList.add("in");who.classList.remove("out");who.offsetWidth;who.classList.remove("in")},340)},3400)}
