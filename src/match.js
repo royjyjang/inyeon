@@ -21,7 +21,7 @@ function go(){const r=window.__R,[m,d,y]=[...document.querySelectorAll("#matchS 
   fo=window.__FOIL(t.P),fi=fo&&window.__FOILINFO[fo],isNew=window.__COLLECT&&window.__COLLECT(t.bnum);
  $("mtYou").innerHTML=__PC(t,t.el,{})+`<small>Them</small>`;$("mtYou").classList.remove("in");void $("mtYou").offsetWidth;$("mtYou").classList.add("in");
  $("mtRes").innerHTML=`<div class="res2"><div class="n"><b id="mtN" style="font-weight:400">0</b><span>%</span></div><h3>${TAG[rel][0]}</h3><p>${TAG[rel][1]}</p>
- <p class="pull">${fi?`Their card is a ${fi[0]}: ${fi[1]}, 1 in ${fi[2]}.`:`They're the ${esc(t.btype)}, No. ${t.bnum} of 60.`}${isNew?" New in your collection.":""}</p>
+ <p class="pull">${fi?`Their card is a ${fi[0]}: ${fi[1]}, 1 in ${__ODDS(fo,t.P)}.`:`They're the ${esc(t.btype)}, No. ${t.bnum} of 60.`}${isNew?" New in your collection.":""}</p>
  <button type="button" class="buy hot" id="whyBtn">Why ${sc}%? Ask your chart</button><div class="lns"><button type="button" id="mtDuo">Watch your characters chat</button><button type="button" id="mtSh">Share our match</button></div></div>`;
  let c=0;const still=matchMedia("(prefers-reduced-motion: reduce)").matches,iv=setInterval(()=>{c=still?sc:Math.min(sc,c+2);const n=$("mtN");if(!n)return clearInterval(iv);n.textContent=c;if(c>=sc){clearInterval(iv);navigator.vibrate&&navigator.vibrate(40)}},18);
  $("mtYou").scrollIntoView({behavior:still?"auto":"smooth",block:"start"});

@@ -100,7 +100,7 @@
       const scene=root.querySelector('.scene');if(!scene)return;
       if(skip){scene.classList.add('still','loose');scene.classList.remove('enter');if(S){S.ang=S.target=0;S.vel=0;S.opened=S.settled=true}}
       scene.classList.add('open');host.classList.add('open');
-      const m=root.querySelector('.message');m.classList.remove('hint');m.style.opacity='';m.innerHTML=(info?'<small>✦ '+info[0]+' · 1 in '+info[2]+'</small>':'')+'There you are.';
+      const m=root.querySelector('.message');m.classList.remove('hint');m.style.opacity='';m.innerHTML=(info?'<small>✦ '+info[0]+' · 1 in '+window.__ODDS(foil,result.P)+'</small>':'')+'There you are.';
       requestAnimationFrame(()=>m.classList.add('on'));
       root.querySelector('.primary').textContent='Keep my card';
       root.querySelector('.primary').onclick=()=>{destroy();options.onKeep?.(result)};

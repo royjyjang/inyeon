@@ -5,7 +5,9 @@ window.__FOIL=function(P){var TRI=function(b){return b%4},PEACH={0:9,2:3,1:6,3:0
  var nd=NOBLE[ds].indexOf(db)>=0,goe=(ds===6||ds===8)&&(db===4||db===10)||(ds===4&&db===10);
  if(nd&&pc)return "ultra";if(pc>=2)return "double";if(nd)return "gold";if(goe)return "steel";if(pc)return "peach";return null};
 
-window.__FOILINFO={ultra:["Ultra Rare","Golden Blossom",51,"Noble Guardian and Peach Blossom, both in your chart. A rare pairing of charm and quiet luck."],double:["Super Rare","Double Blossom",27,"The attraction star shows up twice in your chart. People notice you before you speak."],gold:["Super Rare","Noble Guardian",22,"The helper star sits right in your own seat. Classic saju says help tends to find you when it matters."],steel:["Rare","Steel Star",12,"A commanding star in your day pillar. Big presence, strong will, made to lead."],peach:["Holo","Peach Blossom",4,"You carry the attraction star. Classic saju calls it the mark of natural charm."]};
+window.__FOILINFO={ultra:["Ultra Rare","Golden Blossom",45,"Noble Guardian and Peach Blossom, both in your chart. A rare pairing of charm and quiet luck."],double:["Super Rare","Double Blossom",24,"The attraction star shows up twice in your chart. People notice you before you speak."],gold:["Super Rare","Noble Guardian",22,"The helper star sits right in your own seat. Classic saju says help tends to find you when it matters."],steel:["Rare","Steel Star",13,"A commanding star in your day pillar. Big presence, strong will, made to lead."],peach:["Holo","Peach Blossom",4,"You carry the attraction star. Classic saju calls it the mark of natural charm."]};
+// how many people share a foil: every birthday from 1970 to 2012 put through the same chart, with every hour of the day (left) and with no birth time (right). a missing hour hides stars, so the odds differ
+window.__ODDS=function(t,P){return {ultra:[45,68],double:[24,80],gold:[22,19],steel:[13,12],peach:[4,6]}[t][P&&P.hour?0:1]};
 (function(){
 var COL={Wood:"#8fd8a7",Fire:"#f7a8c6",Earth:"#ffe45f",Metal:"#c8b6fa",Water:"#91c9f9"};
 var KR={Wood:"목",Fire:"화",Earth:"토",Metal:"금",Water:"수"};
@@ -76,11 +78,11 @@ ready(function(){
  var nh=$("nextHint");if(nh)nh.textContent="Next: add your crush’s birthday and watch your two characters talk.";
  var rk=$("rvKeep");if(rk)rk.textContent="This one’s mine →";
  // element accent
- document.addEventListener("saju",function(){var r=window.__R;if(!r)return;setTimeout(function(){var t=$("tcard");if(!t||t.querySelector(".foilnote"))return;var fo=__FOIL(r.P),fi=fo&&__FOILINFO[fo];var d=document.createElement("p");d.className="foilnote";d.innerHTML=fi?"<b>✦ "+fi[0]+" · "+fi[1]+"</b>"+fi[3]+" About 1 in "+fi[2]+" people.":"<b>Standard edition</b>Your card is clean, no foil. About 6 in 10 people get this one.";t.appendChild(d)},80);var el=window.__H&&__H.sEl?__H.sEl(r.ds):ELS[r.ds];setMe(el);
+ document.addEventListener("saju",function(){var r=window.__R;if(!r)return;setTimeout(function(){var t=$("tcard");if(!t||t.querySelector(".foilnote"))return;var fo=__FOIL(r.P),fi=fo&&__FOILINFO[fo];var d=document.createElement("p");d.className="foilnote";d.innerHTML=fi?"<b>✦ "+fi[0]+" · "+fi[1]+"</b>"+fi[3]+" About 1 in "+__ODDS(fo,r.P)+" people.":"<b>Standard edition</b>Your card is clean, no foil. About "+(r.P.hour?"6":"7")+" in 10 people get this one.";t.appendChild(d)},80);var el=window.__H&&__H.sEl?__H.sEl(r.ds):ELS[r.ds];setMe(el);
   setTimeout(function(){var t=$("rvTop");if(t&&/yours/i.test(t.textContent))t.textContent="There you are.";},0)});
  // keep reveal title editorial
  var rt=$("rvTop");if(rt)new MutationObserver(function(){if(/It's yours!|Your birth portrait/.test(rt.textContent))rt.textContent="There you are."}).observe(rt,{childList:true,characterData:true,subtree:true});
- var rr=$("rvRare");if(rr)new MutationObserver(function(){if(/GOLD CARD/.test(rr.textContent)){rr.textContent=rr.textContent.replace(/✦ GOLD CARD ✦\s*/,"");return}if(/^Only 1 in 60 people are/.test(rr.textContent)){var r=window.__R,fo=r&&__FOIL(r.P),fi=fo&&__FOILINFO[fo];rr.innerHTML=fi?'<span class="rvf">✦ '+fi[0]+' · '+fi[1]+'</span>Only about 1 in '+fi[2]+' people pull this foil.':"Only 1 in 60 people get this card."}}).observe(rr,{childList:true,characterData:true,subtree:true});
+ var rr=$("rvRare");if(rr)new MutationObserver(function(){if(/GOLD CARD/.test(rr.textContent)){rr.textContent=rr.textContent.replace(/✦ GOLD CARD ✦\s*/,"");return}if(/^Only 1 in 60 people are/.test(rr.textContent)){var r=window.__R,fo=r&&__FOIL(r.P),fi=fo&&__FOILINFO[fo];rr.innerHTML=fi?'<span class="rvf">✦ '+fi[0]+' · '+fi[1]+'</span>'+(__ODDS(fo,r.P)<10?"About":"Only about")+' 1 in '+__ODDS(fo,r.P)+' people pull this foil.':"Only 1 in 60 people get this card."}}).observe(rr,{childList:true,characterData:true,subtree:true});
  if(window.__R){var r=window.__R;setMe(window.__H&&__H.sEl?__H.sEl(r.ds):ELS[r.ds])}
 });
 })();
@@ -102,10 +104,10 @@ var MEAN={ultra:'Noble Guardian and Peach Blossom, both in one chart.',double:'T
 function open(){var r=window.__R;if(!r||!window.__PC)return;var mine=window.__FOIL?__FOIL(r.P):null;var orig=window.__FOIL;
  var el=(document.querySelector('#tcard .pc19')||{}).className||'';var m=el.match(/e19-(\w+)/);el=m?m[1]:(r.el||'Fire');
  var rows=ORDER.map(function(t){window.__FOIL=function(){return t};var c=__PC(r,el,{});var fi=t&&__FOILINFO[t];
-  var name=fi?fi[0]+' · '+fi[1]:'Standard',odds=fi?'About 1 in '+fi[2]+' people':'About 6 in 10 people',mean=fi?MEAN[t]:'A clean card, no foil. Most people start here.';
+  var name=fi?fi[0]+' · '+fi[1]:'Standard',odds=fi?'About 1 in '+__ODDS(t,r.P)+' people':'About '+(r.P.hour?6:7)+' in 10 people',mean=fi?MEAN[t]:'A clean card, no foil. Most people start here.';
   return '<div class="row'+(t===mine?' me':'')+'">'+c+'<div class="tx"><b>'+name+(t===mine?'<span class="yt">YOURS</span>':'')+'</b><div class="od">'+odds+'</div><p>'+mean+'</p></div></div>'}).join('');
  window.__FOIL=orig;
- var o=document.createElement('div');o.id='rar19';o.innerHTML='<div class="sh"><button class="x" aria-label="Close">×</button><h3>Card rarities</h3><p class="sub">Your birth chart decides your card, so every rarity is earned, not bought. Rarer cards come from rarer star patterns in a chart.</p>'+rows+'</div>';
+ var o=document.createElement('div');o.id='rar19';o.innerHTML='<div class="sh"><button class="x" aria-label="Close">×</button><h3>Card rarities</h3><p class="sub">Your birth chart decides your card, so every rarity is earned, not bought. Rarer cards come from rarer star patterns in a chart. We counted every birthday from 1970 to 2012'+(r.P.hour?', hour by hour':'')+'.</p>'+rows+'</div>';
  o.addEventListener('click',function(e){if(e.target===o||e.target.closest('.x'))o.remove()});document.body.appendChild(o);window.__HIT&&__HIT('rarity')}
 window.__RAR=open;
 document.addEventListener('saju',function(){setTimeout(function(){var n=document.querySelector('#tcard .foilnote');if(n&&!n.querySelector('.rarbtn')){var b=document.createElement('button');b.className='rarbtn';b.textContent='See all 6 rarities';b.onclick=open;n.appendChild(b)}},400)});

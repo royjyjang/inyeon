@@ -33,12 +33,17 @@ async function draw(r){var H=window.__H,el=H.sEl(r.ds),b=r.P.day[1],C=COL[el];
  var DP=DEEP[el][1],ink=mix(DP,"#1a0810",.82),PC={Wood:["#e3f7e9","#a9e2bb"],Fire:["#ffe6f0","#f9b6cf"],Earth:["#fff7cf","#ffe27a"],Metal:["#f1ebff","#cfc0fb"],Water:["#e4f3ff","#a5d3fb"]}[el];
  var g0=x.createLinearGradient(0,0,0,1920);g0.addColorStop(0,PC[0]);g0.addColorStop(1,mix(PC[0],PC[1],.62));x.fillStyle=g0;x.fillRect(0,0,1080,1920);
  var gl=x.createRadialGradient(540,880,200,540,880,900);gl.addColorStop(0,"rgba(255,255,255,.6)");gl.addColorStop(.6,"rgba(255,255,255,.16)");gl.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=gl;x.fillRect(0,0,1080,1920);
- // headline
- x.textBaseline="alphabetic";x.fillStyle=ink;x.textAlign="left";x.letterSpacing="-3px";x.font="400 112px WM, serif";var h1="My day has a ",wa=x.measureText(h1).width;x.font="italic 400 112px AF, serif";var wb=x.measureText("face.").width,hx=540-(wa+wb)/2;x.fillText("face.",hx+wa,322);x.strokeStyle=ink;x.lineWidth=2.1;x.lineJoin="round";x.strokeText("face.",hx+wa,322);x.font="400 112px WM, serif";x.fillText(h1,hx,322);x.letterSpacing="0px";
+ // mulberry fibres in the paper, as in the site's hanji: about 2 % lighter or darker than the colour around them, always in the same places
+ var sd=7,rn=function(){sd=(sd*16807)%2147483647;return sd/2147483647};x.save();x.lineCap="round";for(var fb=0;fb<400;fb++){var fx=rn()*1080,fy=rn()*1920,fa=rn()*6.283,fl=30+rn()*rn()*190,fbn=(rn()-.5)*fl*.7,ex=fx+Math.cos(fa)*fl,ey=fy+Math.sin(fa)*fl,li=rn()<.62;x.strokeStyle=li?"#ffffff":ink;x.globalAlpha=(li?.34:.03)*(.5+rn()*.5);x.lineWidth=.8+rn()*1.1;x.beginPath();x.moveTo(fx,fy);x.quadraticCurveTo((fx+ex)/2-Math.sin(fa)*fbn,(fy+ey)/2+Math.cos(fa)*fbn,ex,ey);x.stroke()}x.restore();
+ // what this is, then the headline on one line
+ x.textBaseline="alphabetic";x.fillStyle=ink;x.font="700 26px AP, sans-serif";label(x,"MY KOREAN BIRTH TYPE",540,264,5.4,"center");
+ var h1="My birthday has a ",h2="face.",hs=93,hy=352;x.textAlign="left";x.letterSpacing="-2.4px";x.font="400 "+hs+"px WM, serif";var wa=x.measureText(h1).width;x.font="italic 400 "+hs+"px AF, serif";var wb=x.measureText(h2).width,hx0=540-(wa+wb)/2;x.fillText(h2,hx0+wa,hy);x.strokeStyle=ink;x.lineWidth=1.8;x.lineJoin="round";x.strokeText(h2,hx0+wa,hy);x.font="400 "+hs+"px WM, serif";x.fillText(h1,hx0,hy);x.letterSpacing="0px";
  // card: the on-site card redrawn at 700 px wide (origin = card centre)
- var CW=700,CH=1014,L=-CW/2,T=-CH/2,R=47,S=SKIN[fo]||SKIN.none,D=fo==="double"&&el==="Earth"?["#9c6b10","#573a05"]:DEEP[el];x.save();x.translate(540,889);x.rotate(-0.05);x.scale(.97,.97);
+ var CW=700,CH=1014,L=-CW/2,T=-CH/2,R=47,S=SKIN[fo]||SKIN.none,D=fo==="double"&&el==="Earth"?["#9c6b10","#573a05"]:DEEP[el];x.save();x.translate(540,915);x.rotate(-0.035);
  var bg=S.deep?(fo==="ultra"?[[0,mix(D[0],"#ffffff",.74)],[.38,D[0]],[1,D[1]]]:[[0,mix(D[0],"#ffffff",.72)],[.42,D[0]],[1,D[1]]]):fo==="steel"?[[0,mix(C,"#ffffff",.34)],[.4,mix(C,"#dfe4e9",.58)],[1,mix(C,"#98a2ad",.52)]]:fo==="peach"?[[0,mix(C,"#ffffff",.55)],[.5,mix(C,"#ffffff",.88)],[1,C]]:[[0,mix(C,"#ffffff",.7)],[.45,C],[1,mix(C,INK,.82)]];
- x.save();x.shadowColor=mix(DEEP[el][1],"#ffffff",.72).replace("rgb","rgba").replace(")",",.55)");x.shadowBlur=80;x.shadowOffsetY=40;x.fillStyle=lin(x,170,0,0,CW,CH,bg);x.beginPath();x.roundRect(L,T,CW,CH,R);x.fill();x.restore();
+ // light from the top left: a wide soft shadow, a tight dark one where the card almost touches the paper, and the paper edge of the card
+ var sc=mix(DEEP[el][1],"#ffffff",.84).replace("rgb(","rgba(").replace(")",",");[[.3,120,16,64],[.2,46,8,24],[.38,12,3,7]].forEach(function(k){x.save();x.shadowColor=sc+k[0]+")";x.shadowBlur=k[1];x.shadowOffsetX=k[2];x.shadowOffsetY=k[3];x.fillStyle="#e9ddc9";x.beginPath();x.roundRect(L+2,T+5,CW,CH,R);x.fill();x.restore()});
+ x.fillStyle=lin(x,170,0,0,CW,CH,bg);x.beginPath();x.roundRect(L,T,CW,CH,R);x.fill();
  x.save();x.beginPath();x.roundRect(L,T,CW,CH,R);x.clip();
  if(S.wash){x.fillStyle=lin(x,115,0,0,CW,CH,el==="Metal"?S.washMetal:S.wash);x.fillRect(L,T,CW,CH)}
  x.save();if(S.iri){x.globalAlpha=S.ray;x.drawImage(rainbow(el,CW,CH,CW/2,314,1.68,[CW/2,304,1120,1217],S.fade&&[280,596]),L,T)}
@@ -71,13 +76,12 @@ async function draw(r){var H=window.__H,el=H.sEl(r.ds),b=r.P.day[1],C=COL[el];
  x.fillStyle=S.text;label(x,"NO. "+String(r.bnum).padStart(3,"0")+" / 060",L+650,T+76.8,3.5,"right");
  x.restore();x.restore();
  // what it is, and where to find yours. everything that has to be read stands between 240 and 1680: above it a story shows the name of whoever posts, below it the reply bar on short phones
- x.fillStyle=ink;x.font="700 27px AP, sans-serif";label(x,(fi?"✦ "+fi[0]+" · "+fi[1]:"SAY IT: "+(window.__ROMA?__ROMA(r):"")).toUpperCase(),540,1458,4.6,"center");
- x.textAlign="center";x.font="400 58px WM, serif";x.fillText(fi?(fi[2]<10?"About":"Only about")+" 1 in "+fi[2]+" people pull this.":"Only 1 in 60 people get this card.",540,1528);
+ x.fillStyle=ink;x.textAlign="center";x.font="400 56px WM, serif";x.fillText(fi?(__ODDS(fo,r.P)<10?"About":"Only about")+" 1 in "+__ODDS(fo,r.P)+" people pull this.":"There are 60. This one’s mine.",540,1520);
  // a paper ticket: notches at both ends, a dotted line, burgundy letters
- var tx=170,ty=1574,tw2=740,th=106,nr=13,tk=new Path2D();tk.moveTo(tx+9,ty);tk.lineTo(tx+tw2-9,ty);tk.quadraticCurveTo(tx+tw2,ty,tx+tw2,ty+9);tk.lineTo(tx+tw2,ty+th/2-nr);tk.arc(tx+tw2,ty+th/2,nr,-Math.PI/2,Math.PI/2,true);tk.lineTo(tx+tw2,ty+th-9);tk.quadraticCurveTo(tx+tw2,ty+th,tx+tw2-9,ty+th);tk.lineTo(tx+9,ty+th);tk.quadraticCurveTo(tx,ty+th,tx,ty+th-9);tk.lineTo(tx,ty+th/2+nr);tk.arc(tx,ty+th/2,nr,Math.PI/2,-Math.PI/2,true);tk.lineTo(tx,ty+9);tk.quadraticCurveTo(tx,ty,tx+9,ty);tk.closePath();
+ var tx=205,ty=1572,tw2=670,th=96,nr=12,tk=new Path2D();tk.moveTo(tx+9,ty);tk.lineTo(tx+tw2-9,ty);tk.quadraticCurveTo(tx+tw2,ty,tx+tw2,ty+9);tk.lineTo(tx+tw2,ty+th/2-nr);tk.arc(tx+tw2,ty+th/2,nr,-Math.PI/2,Math.PI/2,true);tk.lineTo(tx+tw2,ty+th-9);tk.quadraticCurveTo(tx+tw2,ty+th,tx+tw2-9,ty+th);tk.lineTo(tx+9,ty+th);tk.quadraticCurveTo(tx,ty+th,tx,ty+th-9);tk.lineTo(tx,ty+th/2+nr);tk.arc(tx,ty+th/2,nr,Math.PI/2,-Math.PI/2,true);tk.lineTo(tx,ty+9);tk.quadraticCurveTo(tx,ty,tx+9,ty);tk.closePath();
  x.save();x.shadowColor="rgba(53,35,33,.28)";x.shadowBlur=18;x.shadowOffsetY=7;x.fillStyle="#fffcf4";x.fill(tk);x.restore();
- seal(x,tx+34,ty+25,.56);x.fillStyle="#721826";x.font="600 31px AP, sans-serif";x.textAlign="left";x.fillText("Find yours free",tx+108,ty+64);for(var q=0;q<8;q++){x.fillStyle="#a8604f";x.beginPath();x.arc(tx+355,ty+12+q*11.7,2.6,0,7);x.fill()}
- x.fillStyle="#721826";x.font="700 39px AP, sans-serif";x.textAlign="right";x.fillText("inyeonseoul.com",tx+tw2-36,ty+67);x.textAlign="center";
+ seal(x,tx+28,ty+22,.52);x.fillStyle="#721826";x.font="600 27px AP, sans-serif";x.textAlign="left";x.fillText("Find yours free",tx+92,ty+57.5);for(var q=0;q<7;q++){x.fillStyle="#a8604f";x.beginPath();x.arc(tx+307,ty+13+q*11.7,2.5,0,7);x.fill()}
+ x.fillStyle="#721826";x.font="700 39px AP, sans-serif";x.textAlign="right";x.fillText("inyeonseoul.com",tx+tw2-30,ty+61.5);x.textAlign="center";
  return c}
 window.__SHARE19=draw;
 document.addEventListener("click",async function(ev){var b=ev.target.closest&&ev.target.closest("#card");if(!b)return;ev.stopImmediatePropagation();ev.preventDefault();var r=window.__R;if(!r)return;
