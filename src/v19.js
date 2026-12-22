@@ -50,7 +50,7 @@ ready(function(){
  // clean birthday field (v20)
  (function(){var bd=$("bd"),bt=$("bt"),nt=$("nt"),row=document.querySelector("#f .row");if(!bd||!row||document.querySelector(".bd19"))return;
   var MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
-  var w=document.createElement("div");w.className="bd19w";var o='<div class="bd19l">Your birthday</div><div class="bd19"><select id="bdM" aria-label="Month"><option value="">Month</option>'+MN.map(function(m,i){return '<option value="'+(i+1)+'">'+m+'</option>'}).join("")+'</select><select id="bdD" aria-label="Day"><option value="">Day</option>';
+  var w=document.createElement("div");w.className="bd19w";var o='<div class="bd19l">Your birthday <small>the day you were actually born</small></div><div class="bd19"><select id="bdM" aria-label="Month"><option value="">Month</option>'+MN.map(function(m,i){return '<option value="'+(i+1)+'">'+m+'</option>'}).join("")+'</select><select id="bdD" aria-label="Day"><option value="">Day</option>';
   for(var d=1;d<=31;d++)o+='<option>'+d+'</option>';o+='</select><select id="bdY" aria-label="Year"><option value="">Year</option>';
   var Y=new Date().getFullYear();for(var y=Y;y>=1930;y--)o+='<option>'+y+'</option>';o+='</select></div><button type="button" class="bd19t" id="bdT">+ Add birth time <span>optional</span></button>';
   w.innerHTML=o;row.parentNode.insertBefore(w,row);document.body.classList.add("v20");

@@ -136,3 +136,27 @@
 .bcbox li{padding:10px 12px;border-radius:8px;cursor:pointer;display:flex;flex-direction:column;gap:2px;font-size:15px}
 .bcbox li span{font-size:12px;color:#8a7f76}.bcbox li.on,.bcbox li:hover{background:#f6efe7}
 .bcok{margin:6px 0 0;font-size:12px;color:#3d7a4f;min-height:0}
+/* v48 · their birthday, first line of the answer, parts already read, safety page */
+#ask .tb{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+#ask .tb[hidden]{display:none}
+#ask .tb b{font:600 15px AP,sans-serif}
+#ask .tb small{color:var(--sub);font-size:13px}
+#ask .bd3{display:grid;grid-template-columns:1.5fr .9fr 1.1fr;gap:7px;margin-top:8px}
+#ask .bd3 select{width:100%;min-width:0;margin:0;font:16px AP,sans-serif;color:#3e2723;background:#f6f3ee;border:1.5px solid var(--line);border-radius:14px;padding:11px 8px}
+#ask .tz{margin:0 0 4px;color:#3e2723}
+#ask .bl{color:#b9ab9b;letter-spacing:-.08em;filter:blur(3px);user-select:none}
+#ask .plus{font-size:14px;line-height:1.5;color:var(--sub);margin:12px 0 0;text-align:center}
+#ask .same{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 16px;margin:0 0 8px}
+#ask .same summary{cursor:pointer;padding:14px 0;font:600 15px/1.4 AP,sans-serif;list-style:none}
+#ask .same summary::-webkit-details-marker{display:none}
+#ask .same summary small{display:block;font-weight:400;color:var(--sub)}
+#ask .care p{margin:0 0 14px}
+#ask .care a,#ask .fine a{color:#791c25}
+#ask .how{font-size:13.5px;line-height:1.55;color:var(--sub);border-left:2px solid var(--line);padding-left:10px}
+
+/* v48 · back from checkout */
+#askBack{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));width:min(calc(100vw - 32px),420px);z-index:70;display:flex;align-items:center;background:#791c25;color:#fff8ee;border-radius:18px;box-shadow:0 10px 30px #3e272340}
+#askBack .go2{flex:1;background:none;border:0;color:inherit;text-align:left;padding:14px 4px 14px 18px;font:400 14px/1.4 Rubik,sans-serif;cursor:pointer}
+#askBack .go2 b{display:block;font-weight:600}
+#askBack .x2{background:none;border:0;color:inherit;font-size:22px;line-height:1;width:44px;height:44px;cursor:pointer;opacity:.8}
+#ask .thanks a{color:#791c25;font-weight:600}

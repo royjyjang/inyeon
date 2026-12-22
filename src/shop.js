@@ -109,9 +109,9 @@ function build(){const s=$("talS");if(!s||$("shop19"))return;const wrap=s.queryS
  <button class="hero" id="shHero"><div class="art"><img src="img/n/pass.webp" alt=""><span class="smp">Sample</span></div>
   <div class="tx"><small class="eb">Made for you · Opening soon</small><h3>Your wish. Your name.<br><i>Written in Hangul.</i></h3><p>A Korean bujeok with your name in Hangul brush, marks from your four pillars and a certificate that explains it all.</p><span class="cta">See how it works →</span></div></button>
  <h3 class="sub">Read your chart</h3>
- <button class="row" data-a="chat"><span class="ic">💬</span><span><b>Ask your chart</b><small>Chat with your type. One free answer a day.</small></span><span class="pr">1 Bok</span></button>
- <button class="row" data-a="y27"><span class="ic">📅</span><span><b>2027, month by month</b><small>Love, money and focus for each month.</small></span><span class="pr">5 Bok / mo</span></button>
- <button class="row" data-a="match"><span class="ic">💞</span><span><b>Bias Match</b><small>Your chart and theirs, side by side.</small></span><span class="pr">From free</span></button>
+ <button class="row" data-a="chat"><span class="ic">💬</span><span><b>Talk to your type</b><small>A quick chat. One free answer a day.</small></span><span class="pr">Free</span></button>
+ <button class="row" data-a="y27"><span class="ic">📅</span><span><b>2027, month by month</b><small>Love, money and focus for each month.</small></span><span class="pr">With a reading</span></button>
+ <button class="row" data-a="match"><span class="ic">💞</span><span><b>Bias Match</b><small>Your chart and theirs, side by side.</small></span><span class="pr">Free</span></button>
  <button class="row" data-a="duo"><span class="ic">🫶</span><span><b>Duo chat</b><small>Your character meets theirs.</small></span><span class="pr">Free</span></button>
  <h3 class="sub">Six talismans <small>made for one person</small></h3>`;
  wrap.prepend(h);const oh=[...wrap.children].find(e=>e.tagName=="H2"&&e!==h.querySelector("h2"));if(oh){oh.style.display="none";const p=oh.nextElementSibling;if(p&&p.tagName=="P")p.style.display="none"}
@@ -123,21 +123,6 @@ if(document.readyState=="loading")document.addEventListener("DOMContentLoaded",b
 window.__DRAWN={sheet,toHangul};
 /* ---------- v23 intent test: analytics + paid buttons = opening soon ---------- */
 (function(){if(!document.querySelector('script[data-goatcounter]')){const g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter="https://inyeon.goatcounter.com/count";document.head.appendChild(g)}
- let sent=false;document.addEventListener("saju",()=>{if(!sent){sent=true;track("result-shown")}});
- document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href^="GUMROAD"]');if(!a)return;e.preventDefault();e.stopImmediatePropagation();
-  const lab=(a.textContent||"").replace(/[^0-9A-Za-z]+/g,"-").replace(/^-|-$/g,"").toLowerCase();track("buy-"+lab);
-  window.__W&&__W.toast("Bok opens very soon ✨ Thanks, your tap tells us to hurry.")},true)})();
+ let sent=false;document.addEventListener("saju",()=>{if(!sent){sent=true;track("result-shown")}});})();
 
 })();
-
-/* v32: chat paywall → opening soon (no paid chat until real readings exist) */
-(function(){const tr=(n)=>{try{window.goatcounter&&goatcounter.count({path:"click-"+n,title:n,event:true})}catch(e){}};
- function fix(root){(root.querySelectorAll?root:document).querySelectorAll(".pay:not([data-v32])").forEach(p=>{p.dataset.v32=1;
-   p.querySelectorAll("a.buy").forEach(a=>a.remove());
-   const h=p.querySelector("h3");if(h)h.textContent="Deeper readings are coming";
-   const ps=p.querySelectorAll("p");if(ps[0])ps[0].innerHTML="Today\'s free answer is used.<br>Full readings from your whole chart open soon.";
-   const b=document.createElement("button");b.className="buy";b.type="button";b.textContent="Notify me when it opens";
-   b.onclick=ev=>{ev.stopPropagation();tr("chat-notify");try{const a=JSON.parse(localStorage.getItem("inyeon-wait")||"[]");a.push({id:"chat",t:Date.now()});localStorage.setItem("inyeon-wait",JSON.stringify(a))}catch(e){}b.textContent="You\'re on the list ✓";b.disabled=true};
-   if(ps[0])ps[0].after(b);tr("chat-wall")});
-  document.querySelectorAll("#chat .hd small, .hd small").forEach(s=>{if(/answers from your chart/.test(s.textContent))s.textContent="character chat · for fun"})}
- new MutationObserver(()=>fix(document)).observe(document.documentElement,{childList:true,subtree:true});})();

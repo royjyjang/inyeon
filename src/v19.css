@@ -389,6 +389,40 @@ button.buy.hot *{color:#fbf8f2!important}
 .pcA.foil-double .nm,.pcA.foil-double .nm *{background:linear-gradient(180deg,#ffe6dc 0%,#f0b9a8 48%,#c9846f 52%,#f7d0c2 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
 .pcA.foil-double .ftag{background:#f0b9a8!important}
 
+/* v47 rarity ladder you can see at thumbnail size: holo = rainbow rays, rare = silver card */
+.pcA{--iri:linear-gradient(115deg,#ff9fd0 0%,#c9a6ff 14%,#8fc8ff 28%,#8ff2d8 42%,#fff08f 56%,#ffb99a 70%,#ff9fd0 84%,#c9a6ff 100%)}
+.pc19.pcA.foil-peach{background:linear-gradient(115deg,#ffc4e24d,#dcc6ff59 22%,#bfe0ff59 42%,#c4fbea59 60%,#fff6bf59 78%,#ffd2e84d),linear-gradient(170deg,color-mix(in srgb,var(--c) 55%,#fff) 0%,color-mix(in srgb,var(--c) 88%,#fff) 50%,var(--c) 100%)!important}
+.pcA.foil-peach:before{background:var(--iri) 0 0/100% 100%!important;-webkit-mask:var(--ray) 50% 42%/120% auto no-repeat;mask:var(--ray) 50% 42%/120% auto no-repeat;opacity:.9!important}
+.pcA.foil-peach .win:before{background:var(--iri)!important;-webkit-mask:var(--ray) center/100% 100% no-repeat;mask:var(--ray) center/100% 100% no-repeat;opacity:.42}
+.pcA.foil-peach:after{border:1.5px solid #fff!important;outline:0;mix-blend-mode:normal!important;opacity:1!important;background:none!important}
+.pc19.pcA.foil-steel{background:linear-gradient(170deg,color-mix(in srgb,var(--c) 34%,#fff) 0%,color-mix(in srgb,var(--c) 58%,#dfe4e9) 40%,color-mix(in srgb,var(--c) 52%,#98a2ad) 100%)!important}
+.pcA.foil-steel:before{opacity:.5!important}
+.pcA.foil-steel:after{inset:0!important;border:3cqw solid transparent!important;border-radius:18px;outline:0;mix-blend-mode:normal!important;opacity:1!important;background:linear-gradient(135deg,#fbfcfd 0%,#9aa4af 16%,#f6f8fa 30%,#7f8a96 48%,#eef1f4 62%,#8d97a3 80%,#fbfcfd 100%) border-box!important;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0)}
+.pcA.foil-steel .win{box-shadow:inset 0 0 0 2px #f7f9fb,0 0 0 1px #6d788466}
+.pcA.foil-steel .nm,.pcA.foil-steel .nm *{background:linear-gradient(180deg,#56626e 0%,#262d35 48%,#434d57 52%,#20262c 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+
+.pc19.pcA.e19-Metal.foil-peach{background:linear-gradient(115deg,#ffb0da8c,#cfb2ff80 18%,#a4d6ff99 36%,#a6f7e08c 52%,#fff2a88c 68%,#ffc3b08c 84%,#ffb0da8c),linear-gradient(170deg,color-mix(in srgb,var(--c) 55%,#fff) 0%,color-mix(in srgb,var(--c) 88%,#fff) 50%,var(--c) 100%)!important}
+.pc19.pcA.foil-ultra{background:linear-gradient(170deg,color-mix(in srgb,var(--dp) 74%,#fff) 0%,var(--dp) 38%,var(--dp2) 100%)!important}
+.pcA.foil-ultra:before{background:var(--iri) 0 0/100% 100%!important;-webkit-mask:linear-gradient(#000 48%,transparent 74%),var(--ray) 50% 42%/120% auto no-repeat;-webkit-mask-composite:source-in;mask:linear-gradient(#000 48%,transparent 74%) intersect,var(--ray) 50% 42%/120% auto no-repeat;opacity:.62!important;mix-blend-mode:normal!important}
+.pcA.foil-ultra .win:before{background:var(--iri)!important;-webkit-mask:var(--ray) center/100% 100% no-repeat;mask:var(--ray) center/100% 100% no-repeat;opacity:.5}
+.pcA.foil-ultra .sheen{mix-blend-mode:soft-light!important;opacity:.6!important}
+.pcA.e19-Earth.foil-double{--dp:#9c6b10;--dp2:#573a05}
+.pcA.foil-ultra .nm,.pcA.foil-ultra .nm *,.pcA.foil-gold .nm,.pcA.foil-gold .nm *{background:linear-gradient(180deg,#fffbe6 0%,#ffe9a6 40%,#eebf57 54%,#fff0bd 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.pcA.foil-ultra .serial{background:color-mix(in srgb,var(--dp2) 62%,transparent);padding:1.7cqw 2.4cqw;border-radius:40px;margin-right:-1.4cqw}
+
+/* the card inside the flip scene (reveal.js) */
+#rev24 .pc19{max-width:none;margin:0;box-shadow:none}
+#rev24 .pc19 .sheen{display:none}
+#rev24 .ch{animation:revRise 5s ease-in-out infinite}
+#rev24.open .ch{animation:revHello .9s .15s cubic-bezier(.3,1.6,.5,1),revRise 5s 1.2s ease-in-out infinite}
+#rev24 .eyes{transform-origin:0 var(--eyeline)}
+#rev24.open .eyes{animation:revBlink .22s .45s ease-in-out,revBlink .22s 3.4s ease-in-out}
+#rev24.open .win:before{animation:revSpin 40s linear infinite}
+@keyframes revRise{50%{translate:0 -1.5%}}
+@keyframes revHello{0%{transform:translateY(0)}35%{transform:translateY(-5%) rotate(-3deg)}65%{transform:translateY(0) rotate(2deg)}100%{transform:none}}
+@keyframes revBlink{48%,56%{transform:scaleY(.09)}}
+@keyframes revSpin{to{transform:rotate(360deg)}}
+
 /* v44 rarity guide */
 .rarbtn{display:table;margin:10px auto 0;background:none;border:0;border-bottom:1px solid #3e2723;padding:0 0 1px;font:600 14px Pretendard;color:#3e2723;cursor:pointer}
 #rar19{position:fixed;inset:0;z-index:9999;background:rgba(30,20,18,.45);display:flex;align-items:flex-end;justify-content:center;animation:rarIn .25s ease}
@@ -418,3 +452,7 @@ button.buy.hot *{color:#fbf8f2!important}
  #out2 .wrap{padding:16px!important}
  .band .box{margin-left:-20px!important;margin-right:-20px!important;padding-left:20px!important;padding-right:20px!important;border-radius:0!important}
 }
+/* v48 · birthday hint, month tags */
+.bd19l small{font:400 .82em Rubik,sans-serif;letter-spacing:0;text-transform:none;opacity:.7;margin-left:4px}
+.mtag{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:99px;background:#791c25;color:#fff8ee;font:600 11px/1.6 Rubik,sans-serif}
+#monBtn{width:100%;margin-top:4px}
