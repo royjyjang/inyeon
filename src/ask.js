@@ -145,8 +145,8 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
  <div class="cnt">${OPEN?`All ${parts} parts are open. Yours to keep 🤍`:`${T.length} more parts are ready for ${S.name?esc(S.name):"you"} 👇`}</div>
  ${list}
  ${OPEN?"":`<div class="price" id="askPrice"><div class="lab">${SELL?`Unlock all ${parts} parts`:"Opening soon"}</div><h3>${SELL?"Read the rest of your answer":"The full answer opens in a few days"}</h3>
-  ${SELL||cred()>0?`<div class="opt on" data-p="1"><i></i><div><b>This reading</b>All ${parts} parts of this answer</div><span class="p">$0.99</span></div>
-  <div class="opt" data-p="6"><i></i><div><b>6 readings<span class="best">SAVE 16%</span></b>$0.83 each · for new questions, or for friends</div><span class="p">$4.99</span></div>
+  ${SELL||cred()>0?`<div class="opt on" data-p="1"><i></i><div><b>This reading</b>All ${parts} parts of this answer</div><span class="p">$1.99</span></div>
+  <div class="opt" data-p="6"><i></i><div><b>6 readings<span class="best">SAVE 58%</span></b>$0.83 each · for new questions, or for friends</div><span class="p">$4.99</span></div>
   <p class="plus">Any reading also opens every hidden sign in your chart and all 12 months of 2027.</p>
   <button class="go" id="askBuy" type="button" style="background:#3e2723;color:#fff">Unlock now</button>`:`<p class="plus">The first two parts above are yours already. Follow <b>@inyeon.seoul</b> on TikTok and you'll hear it first.</p>`}
   <div id="askThx"></div>
@@ -155,7 +155,7 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
  <button class="go" id="askShare" type="button" style="background:#fff;margin-top:22px">Share my type and question</button>
  <div class="rec"><div class="lab">You might also like</div><h3>Picked for your chart</h3><div id="askRec"></div></div>
  <p class="fine" style="margin-top:30px">INYEON Seoul<br>Korean saju reading for reflection and fun. Not financial, medical or legal advice.<br>Questions? <a href="mailto:inyeon.seoul@gmail.com">inyeon.seoul@gmail.com</a></p>
- ${OPEN?"":`${SELL?`<div class="sticky"><button type="button" id="askStick">Unlock all ${parts} parts · $0.99</button></div>`:""}`}`);
+ ${OPEN?"":`${SELL?`<div class="sticky"><button type="button" id="askStick">Unlock all ${parts} parts · $1.99</button></div>`:""}`}`);
  if(OPEN){$("askShare").onclick=shareFn;const m=document.createElement("div");m.className="more2";const n=cred();
   m.innerHTML=`<b>Still wondering about something?</b><p>Ask your chart the next question. ${n?`You have ${n} reading${n>1?"s":""} left.`:"Your first 2 parts are always free."}</p><button type="button" class="go">Ask another question</button>`;
   $("askShare").before(m);m.querySelector("button").onclick=()=>{track("ask-again");S={love:S.love,work:S.work,q:"",name:S.name,tb:S.tb};form()};rec(r,true);return}
@@ -224,7 +224,7 @@ document.addEventListener("saju",()=>setTimeout(entry,60));document.addEventList
 if(document.readyState==="complete")setTimeout(fromLink,500);else addEventListener("load",()=>setTimeout(fromLink,500));setTimeout(backBar,900);
 function shopRow(){const h=$("shop19");if(!h||$("askRow"))return;const first=h.querySelector(".row");if(!first)return;
  const b=document.createElement("button");b.className="row";b.id="askRow";b.type="button";
- b.innerHTML=`<span class="ic">🔮</span><span><b>Ask your chart · 24-part reading</b><small>Your question, read from your four pillars. Partly free.</small></span><span class="pr sell">$0.99</span>`;
+ b.innerHTML=`<span class="ic">🔮</span><span><b>Ask your chart · 24-part reading</b><small>Your question, read from your four pillars. Partly free.</small></span><span class="pr sell">$1.99</span>`;
  b.onclick=()=>{track("shop-ask");open("shop")};first.before(b)}
 if(document.readyState=="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(shopRow,50));else setTimeout(shopRow,50);
 window.__ASK=open;window.__BD=BD;
