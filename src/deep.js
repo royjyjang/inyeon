@@ -101,7 +101,7 @@ const LOOK=[
 const PAIR={
  "01":"You have energy, and you have a way to let it out. This is the chart of someone who gets good by doing it in public, again and again. You don't need a better idea. You need more hours of showing the one you have. Money comes after people know your name.",
  "02":"Strong hands, and something valuable on the table. You're good at getting things, and people around you are good at getting them from you. You earn best with clear shares: who owns what, who gets how much, on paper. With that, you go far with friends. Without it, you can lose the money and the friend.",
- "03":"A strong will, and strong rules against it. You've spent a lot of time between “I'll do it my way” and “they expect me to.” Strangely, that's what makes you steady under pressure. You do best with a hard goal and a boss who leaves you alone.",
+ "03":"A strong will, and strong rules against it. You've spent a lot of time between “I'll do it my way” and “they expect me to.” Strangely, that's what makes you steady under pressure. You do best with a hard goal and nobody standing behind you.",
  "04":"A lot comes in: knowledge, support, your own strength. Not enough goes out. You prepare more than you show, and you've watched less careful people get there first. Your engine starts when you make something and hand it over, finished or not.",
  "12":"In Korea this is a famous pair: skill that turns into money. What you make or say has a price, and people pay it. Output matters more for you than luck. One good thing, offered often, beats ten ideas. Rest is part of the machine, so plan it.",
  "13":"A free mouth and a strict frame, in one person. You see what's wrong with the system and you're good enough to fix it. So rules annoy you, and bosses need you. Pick places where results count more than manners. Say it once, say it well, then show it.",
@@ -191,7 +191,7 @@ const parts=Object.keys(ROOTS).map(k=>{const R=ROOTS[k];return {k,e:R.e,l:"Your 
      year:`Your love star, ${st}, sits in your birth year, the seat of family and early life. You learned early what love should look like. You're drawn to people who feel familiar: the same town, the same jokes, a friend of your cousin. Old names tend to come back in your story.`})[w],
     x.strong?"Your chart runs strong, so you need someone who can say no to you and smile while saying it. The ones who always agree lose you in a month.":"Your chart runs light, so the right person makes you feel rested, not only excited. If you come home more tired each time, believe it.",
     w==="none"&&!P.hour?"One honest note: we don't have your birth hour, and it could still be hiding there. Add it if you find it.":""].filter(Boolean)}},
- {k:"d-engine",e:"⚙️",l:"Work",t:"The engine under your work",f:(x,K)=>{const k=pairOf(x,K),o=+k[0]===x.dom?+k[1]:+k[0];
+ {k:"d-engine",e:"⚙️",l:"Work",t:x=>x.S.work==="student"?"The engine under everything you do":"The engine under your work",f:(x,K)=>{const k=pairOf(x,K),o=+k[0]===x.dom?+k[1]:+k[0];
    return [`The two forces doing most of the work in your chart are ${K.GR[x.dom]} and ${K.GR[o]}.`,PAIR[k],
      x.strong?"Your chart runs strong, so you can push this engine hard. What stops it is boredom, more than tiredness.":"Your chart runs light, so this engine needs fuel before it needs speed. One good partner or one good night of sleep does more for you than another hour of work."]}},
  {k:"d-carry",e:"🫂",l:"For you",t:"What you've been carrying",f:x=>CARRY[x.dom*2+(x.strong?0:1)]},
@@ -225,12 +225,12 @@ const plan={
  hold:["List what you finished in the last three months. You'll need it.","Ask your boss one question: “What matters most this quarter?” Do that first.","Have the honest talk about your place there, with your list in your hand."],
  hired:["Rewrite the top five lines of your CV. That's all most people read.","Send ten good applications, not fifty fast ones. Ask one person for an introduction.","Answer every message the same day, and keep two clear mornings a week for interviews."],
  raise:["Start a file called “proof” and put one number in it every Friday.","Find out what the job pays elsewhere. Say that number aloud until it sounds normal.","Ask for a meeting, say the number, then stay quiet."],
- biz:["Sell it once, to one person, before you build any more of it.","Raise the price a little for the next three customers and see who stays.","Open with the smallest version you're not ashamed of."],
+ biz:["Sell it once, to one person, before you build any more of it.","Try a slightly higher price on the next three customers and see who stays.","Open with the smallest version you're not ashamed of."],
  stage:["Post the thing you've been saving. It won't get better in your drafts.","Pick one kind of post and repeat it twenty times. People follow what they recognize.","Put your best work out, and spend an hour answering every comment."],
  path:["Write down three days when you lost track of time. Look for what they share.","Try it small: one project, one course, one weekend.","Choose the one you'd still do when nobody claps."],
  study:["Ask a student who's already there what they'd do differently.","Finish the papers first. Good students lose places over missing papers.","Send it a week early, and stop rereading it."],
  exam:["Do one full practice test now, badly. It shows you what to study.","Start each day with your weakest topic, while you're fresh.","Sleep at the same hour for ten days before it. That's worth more than the last chapter."],
- money:["Write down every fixed cost. Cancel one today.","Move a small amount on payday, before you see it.","Ask for more once: a raise, a price, an old debt."],
+ money:["Write down every fixed cost. Cancel one today.","Move a small amount the day your money comes in, before you see it.","Ask for more once: a raise, a price, an old debt."],
  house:["Add up the real monthly cost, with repairs and travel, not only the rent or the loan.","See ten places before you love one.","Read every page before you sign, with someone who has done it before."],
  move:["List what you'd miss. If it's people, plan how you'd see them.","Go for two weeks first, and live there like it's a normal Tuesday.","Book the date. Moves without a date stay dreams."],
  rest:["Keep one evening this week completely empty.","Go to bed thirty minutes earlier for two weeks. Change nothing else.","Drop one duty for good. If things stay heavy for weeks, please talk to a doctor."],

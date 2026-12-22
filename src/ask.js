@@ -22,7 +22,7 @@ const lib=()=>{try{return JSON.parse(localStorage.getItem(LIB)||"[]")}catch(e){r
 const saveLib=x=>{try{const L=lib().filter(r=>r.id!==x.id);L.unshift(x);localStorage.setItem(LIB,JSON.stringify(L.slice(0,10)))}catch(e){}};
 let S={love:null,work:null,q:"",name:"",tb:""},root;
 /* v46 · paid unlock. Fill the two Gumroad links when the products exist; codes live on the Gumroad receipt. */
-const PAY={g5:"https://inyeon.gumroad.com/l/readings5?wanted=true",g1:"https://inyeon.gumroad.com/l/reading1?wanted=true",codes:{"0ec3cfc01d3c30c0d5bb90d3a23e3c5ff63c41fa908973541444623cc8e6b859":5,"201dd5c64c80141511ab53be135e5da42c65ed53521cbfd74a1e146af3a49064":1}}; /* codes: {sha256(CODE): credits} */
+const PAY={g6:"https://inyeon.gumroad.com/l/readings5?wanted=true",g1:"https://inyeon.gumroad.com/l/reading1?wanted=true",codes:{"0ec3cfc01d3c30c0d5bb90d3a23e3c5ff63c41fa908973541444623cc8e6b859":6,"201dd5c64c80141511ab53be135e5da42c65ed53521cbfd74a1e146af3a49064":1}}; /* codes: {sha256(CODE): credits} */
 const CR="inyeon-credits",UL="inyeon-unlocked";
 /* memory fallback: if storage is blocked (some private modes), a paid unlock still works for this visit */
 const MEM={cr:null,ul:null,codes:null};
@@ -131,8 +131,8 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
  <div class="cnt">${OPEN?`All ${parts} parts are open. Yours to keep 🤍`:`${T.length} more parts are ready for ${S.name?esc(S.name):"you"} 👇`}</div>
  ${list}
  ${OPEN?"":`<div class="price" id="askPrice"><div class="lab">Unlock all ${parts} parts</div><h3>Read the rest of your answer</h3>
-  <div class="opt on" data-p="5"><i></i><div><b>5 readings<span class="best">BEST</span></b>$0.99 each · 4 more questions, or one for a friend</div><span class="p">$4.99</span></div>
-  <div class="opt" data-p="1"><i></i><div><b>This reading only</b>All ${parts} parts of this answer</div><span class="p">$1.99</span></div>
+  <div class="opt on" data-p="1"><i></i><div><b>This reading</b>All ${parts} parts of this answer</div><span class="p">$0.99</span></div>
+  <div class="opt" data-p="6"><i></i><div><b>6 readings<span class="best">SAVE 16%</span></b>$0.83 each · 5 more questions, or some for friends</div><span class="p">$4.99</span></div>
   <p class="plus">Any reading also opens every hidden sign in your chart and all 12 months of 2027.</p>
   <button class="go" id="askBuy" type="button" style="background:#3e2723;color:#fff">Unlock now</button>
   <div id="askThx"></div>
@@ -141,7 +141,7 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
  <button class="go" id="askShare" type="button" style="background:#fff;margin-top:22px">Share my type and question</button>
  <div class="rec"><div class="lab">You might also like</div><h3>Picked for your chart</h3><div id="askRec"></div></div>
  <p class="fine" style="margin-top:30px">INYEON Seoul<br>Korean saju reading for reflection and fun. Not financial, medical or legal advice.<br>Questions? <a href="mailto:inyeon.seoul@gmail.com">inyeon.seoul@gmail.com</a></p>
- ${OPEN?"":`<div class="sticky"><button type="button" id="askStick">Unlock all ${parts} parts · from $0.99</button></div>`}`);
+ ${OPEN?"":`<div class="sticky"><button type="button" id="askStick">Unlock all ${parts} parts · $0.99</button></div>`}`);
  if(OPEN){$("askShare").onclick=shareFn;const m=document.createElement("div");m.className="more2";const n=cred();
   m.innerHTML=`<b>Still wondering about something?</b><p>Ask your chart the next question. ${n?`You have ${n} reading${n>1?"s":""} left.`:"Your first 2 parts are always free."}</p><button type="button" class="go">Ask another question</button>`;
   $("askShare").before(m);m.querySelector("button").onclick=()=>{track("ask-again");S={love:S.love,work:S.work,q:"",name:S.name,tb:S.tb};form()};rec(r,true);return}
@@ -153,7 +153,7 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
  $("askBuy").onclick=()=>{const p=root.querySelector(".opt.on").dataset.p;
   if(cred()>0){track("ask-unlock-credit");return unlock(id)}
   track("ask-buy-"+p);try{localStorage.setItem(PEND,JSON.stringify({id,t:Date.now()}))}catch(e){}
-  const u=p==="5"?PAY.g5:PAY.g1;
+  const u=p==="6"?PAY.g6:PAY.g1;
   $("askThx").innerHTML=`<div class="thanks"><b>${INAPP?"Opening checkout…":"Checkout opened in a new tab."}</b><br>Your unlock code is on the Gumroad receipt (and in your email). Come back here and tap “I have a code”.<br><a href="${u}">Nothing opened? Pay here.</a></div>`;$("askCodeBox").hidden=false;
   if(INAPP)location.href=u;else window.open(u,"_blank","noopener")};
  $("askHave").onclick=()=>{$("askCodeBox").hidden=false;$("askCode").focus()};
@@ -209,7 +209,7 @@ document.addEventListener("saju",()=>setTimeout(entry,60));document.addEventList
 if(document.readyState==="complete")setTimeout(fromLink,500);else addEventListener("load",()=>setTimeout(fromLink,500));setTimeout(backBar,900);
 function shopRow(){const h=$("shop19");if(!h||$("askRow"))return;const first=h.querySelector(".row");if(!first)return;
  const b=document.createElement("button");b.className="row";b.id="askRow";b.type="button";
- b.innerHTML=`<span class="ic">🔮</span><span><b>Ask your chart · 24-part reading</b><small>Your question, read from your four pillars. Partly free.</small></span><span class="pr">From $0.99</span>`;
+ b.innerHTML=`<span class="ic">🔮</span><span><b>Ask your chart · 24-part reading</b><small>Your question, read from your four pillars. Partly free.</small></span><span class="pr">$0.99</span>`;
  b.onclick=()=>{track("shop-ask");open("shop")};first.before(b)}
 if(document.readyState=="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(shopRow,50));else setTimeout(shopRow,50);
 window.__ASK=open;window.__BD=BD;
