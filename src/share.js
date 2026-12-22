@@ -29,16 +29,14 @@ async function draw(r){var H=window.__H,el=H.sEl(r.ds),b=r.P.day[1],C=COL[el];
  var fo=window.__FOIL?__FOIL(r.P):null,fi=fo&&__FOILINFO[fo];
  var c=document.createElement("canvas");c.width=1080;c.height=1920;var x=c.getContext("2d");
  try{await Promise.all(["400 48px WM","italic 400 112px AF","600 31px AP","700 39px AP","38px 'Song Myung'","700 19px Rubik","400 140px Instr","italic 400 140px Instr","800 40px Rubik","600 30px Rubik","800 60px PKR"].map(function(f){return document.fonts.load(f)}))}catch(e){}
- // the whole story in the character's own pastel, with its own pattern behind the card
+ // the whole story in the character's own colour, very pale and quite plain: the card is the only thing with a pattern
  var DP=DEEP[el][1],ink=mix(DP,"#1a0810",.82),PC={Wood:["#e3f7e9","#a9e2bb"],Fire:["#ffe6f0","#f9b6cf"],Earth:["#fff7cf","#ffe27a"],Metal:["#f1ebff","#cfc0fb"],Water:["#e4f3ff","#a5d3fb"]}[el];
- var g0=x.createLinearGradient(0,0,0,1920);g0.addColorStop(0,PC[0]);g0.addColorStop(1,PC[1]);x.fillStyle=g0;x.fillRect(0,0,1080,1920);
- if(fo==="ultra"||fo==="peach"){x.globalAlpha=fo==="ultra"?.62:.5;x.drawImage(rainbow(el,1080,1920,540,875,3.3,[540,875,1700,2100]),0,0);x.globalAlpha=1}
- else{x.save();x.translate(540,875);x.scale(3.3,3.3);x.fillStyle="#fff";x.globalAlpha=.5;x.fill(new Path2D(RAY[el]),"evenodd");x.restore()}
- var gl=x.createRadialGradient(540,860,120,540,860,980);gl.addColorStop(0,"rgba(255,255,255,.72)");gl.addColorStop(.55,"rgba(255,255,255,.18)");gl.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=gl;x.fillRect(0,0,1080,1920);
+ var g0=x.createLinearGradient(0,0,0,1920);g0.addColorStop(0,PC[0]);g0.addColorStop(1,mix(PC[0],PC[1],.62));x.fillStyle=g0;x.fillRect(0,0,1080,1920);
+ var gl=x.createRadialGradient(540,880,200,540,880,900);gl.addColorStop(0,"rgba(255,255,255,.6)");gl.addColorStop(.6,"rgba(255,255,255,.16)");gl.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=gl;x.fillRect(0,0,1080,1920);
  // headline
  x.textBaseline="alphabetic";x.fillStyle=ink;x.textAlign="left";x.letterSpacing="-3px";x.font="400 112px WM, serif";var h1="My day has a ",wa=x.measureText(h1).width;x.font="italic 400 112px AF, serif";var wb=x.measureText("face.").width,hx=540-(wa+wb)/2;x.fillText("face.",hx+wa,322);x.strokeStyle=ink;x.lineWidth=2.1;x.lineJoin="round";x.strokeText("face.",hx+wa,322);x.font="400 112px WM, serif";x.fillText(h1,hx,322);x.letterSpacing="0px";
  // card: the on-site card redrawn at 700 px wide (origin = card centre)
- var CW=700,CH=1014,L=-CW/2,T=-CH/2,R=47,S=SKIN[fo]||SKIN.none,D=fo==="double"&&el==="Earth"?["#9c6b10","#573a05"]:DEEP[el];x.save();x.translate(540,883);x.rotate(-0.05);
+ var CW=700,CH=1014,L=-CW/2,T=-CH/2,R=47,S=SKIN[fo]||SKIN.none,D=fo==="double"&&el==="Earth"?["#9c6b10","#573a05"]:DEEP[el];x.save();x.translate(540,889);x.rotate(-0.05);x.scale(.97,.97);
  var bg=S.deep?(fo==="ultra"?[[0,mix(D[0],"#ffffff",.74)],[.38,D[0]],[1,D[1]]]:[[0,mix(D[0],"#ffffff",.72)],[.42,D[0]],[1,D[1]]]):fo==="steel"?[[0,mix(C,"#ffffff",.34)],[.4,mix(C,"#dfe4e9",.58)],[1,mix(C,"#98a2ad",.52)]]:fo==="peach"?[[0,mix(C,"#ffffff",.55)],[.5,mix(C,"#ffffff",.88)],[1,C]]:[[0,mix(C,"#ffffff",.7)],[.45,C],[1,mix(C,INK,.82)]];
  x.save();x.shadowColor=mix(DEEP[el][1],"#ffffff",.72).replace("rgb","rgba").replace(")",",.55)");x.shadowBlur=80;x.shadowOffsetY=40;x.fillStyle=lin(x,170,0,0,CW,CH,bg);x.beginPath();x.roundRect(L,T,CW,CH,R);x.fill();x.restore();
  x.save();x.beginPath();x.roundRect(L,T,CW,CH,R);x.clip();
@@ -73,8 +71,8 @@ async function draw(r){var H=window.__H,el=H.sEl(r.ds),b=r.P.day[1],C=COL[el];
  x.fillStyle=S.text;label(x,"NO. "+String(r.bnum).padStart(3,"0")+" / 060",L+650,T+76.8,3.5,"right");
  x.restore();x.restore();
  // what it is, and where to find yours. everything that has to be read stands between 240 and 1680: above it a story shows the name of whoever posts, below it the reply bar on short phones
- x.fillStyle=ink;x.font="700 27px AP, sans-serif";label(x,(fi?"✦ "+fi[0]+" · "+fi[1]:"SAY IT: "+(window.__ROMA?__ROMA(r):"")).toUpperCase(),540,1470,4.6,"center");
- x.textAlign="center";x.font="400 58px WM, serif";x.fillText(fi?(fi[2]<10?"About":"Only about")+" 1 in "+fi[2]+" people pull this.":"Only 1 in 60 people get this card.",540,1540);
+ x.fillStyle=ink;x.font="700 27px AP, sans-serif";label(x,(fi?"✦ "+fi[0]+" · "+fi[1]:"SAY IT: "+(window.__ROMA?__ROMA(r):"")).toUpperCase(),540,1458,4.6,"center");
+ x.textAlign="center";x.font="400 58px WM, serif";x.fillText(fi?(fi[2]<10?"About":"Only about")+" 1 in "+fi[2]+" people pull this.":"Only 1 in 60 people get this card.",540,1528);
  // a paper ticket: notches at both ends, a dotted line, burgundy letters
  var tx=170,ty=1574,tw2=740,th=106,nr=13,tk=new Path2D();tk.moveTo(tx+9,ty);tk.lineTo(tx+tw2-9,ty);tk.quadraticCurveTo(tx+tw2,ty,tx+tw2,ty+9);tk.lineTo(tx+tw2,ty+th/2-nr);tk.arc(tx+tw2,ty+th/2,nr,-Math.PI/2,Math.PI/2,true);tk.lineTo(tx+tw2,ty+th-9);tk.quadraticCurveTo(tx+tw2,ty+th,tx+tw2-9,ty+th);tk.lineTo(tx+9,ty+th);tk.quadraticCurveTo(tx,ty+th,tx,ty+th-9);tk.lineTo(tx,ty+th/2+nr);tk.arc(tx,ty+th/2,nr,Math.PI/2,-Math.PI/2,true);tk.lineTo(tx,ty+9);tk.quadraticCurveTo(tx,ty,tx+9,ty);tk.closePath();
  x.save();x.shadowColor="rgba(53,35,33,.28)";x.shadowBlur=18;x.shadowOffsetY=7;x.fillStyle="#fffcf4";x.fill(tk);x.restore();
