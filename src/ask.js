@@ -73,10 +73,12 @@ async function fromLink(){const m=/[?&]code=([A-Za-z0-9-]{6,40})/.exec(location.
  if(n>0)say(window.__R?`${n>1?n+" readings are":"Your reading is"} ready. Ask your chart anything.`:`${n>1?n+" readings are":"Your reading is"} ready. Enter your birthday first.`);
  else say(WHY(n).replace(/<[^>]+>/g,""))}
 const top=()=>`<div class="top"><span class="mk">INYEON <span>SEOUL</span></span><button class="x" aria-label="Close" type="button">×</button></div>`;
-function shell(html){if(!root){root=document.createElement("div");root.id="ask";document.body.appendChild(root)}
+function shell(html){if(!root||root.hidden)window.__BACK&&__BACK.open(shut);
+ if(!root){root=document.createElement("div");root.id="ask";document.body.appendChild(root)}
  root.hidden=false;document.documentElement.style.overflow="hidden";root.innerHTML=`<div class="w">${top()}${html}</div>`;root.scrollTop=0;
  root.querySelector(".x").onclick=close}
-function close(){if(root)root.hidden=true;document.documentElement.style.overflow="";backBar()}
+function shut(){if(root)root.hidden=true;document.documentElement.style.overflow="";backBar()}
+function close(){shut();window.__BACK&&__BACK.close()}
 function open(src,pre){track("ask-open-"+(src||"x"));const r=window.__R;
  if(!r){tab("today");setTimeout(()=>{const b=$("bd");b&&b.scrollIntoView({behavior:"smooth",block:"center"});b&&b.focus()},80);window.__W&&__W.toast&&__W.toast("Enter your birthday first. Then ask your chart anything.");return}
  S={love:S.love,work:S.work,q:"",name:S.name,tb:"",...(pre||{})};form()}
@@ -86,12 +88,12 @@ function form(){const r=window.__R,L=lib().filter(x=>String(x.id).split("|")[0]=
  shell(`<div class="lab">Ask your chart · first 2 parts free</div>
  <h1>What's on your mind, <i>${esc(r.btype)}</i>?</h1>
  <p class="lede">Three quick taps. We read your four pillars against it. Your first reading has 24 parts, and 2 are free.</p>
- ${L.length?`<div class="lib"><div class="lab" style="color:#6b5f57">Your readings</div>${L.slice(0,3).map(x=>`<button type="button" data-id="${x.id}">${esc(x.q||"My reading")}<br><small>${new Date(x.t).toLocaleDateString(undefined,{month:"short",day:"numeric"})} · ${esc(x.bt)}</small></button>`).join("")}</div>`:""}
+ ${L.length?`<div class="lib"><div class="lab" style="color:#6b5f57">Your readings</div>${L.slice(0,3).map(x=>`<button type="button" data-id="${x.id}">${esc(x.q||"My reading")}<br><small>${new Date(x.t).toLocaleDateString("en-US",{month:"short",day:"numeric"})} · ${esc(x.bt)}</small></button>`).join("")}</div>`:""}
  <div class="q"><div class="lab">1 of 3 · Love</div><h3>Where's your heart right now?</h3><div class="chips" data-k="love">${LOVE.map(([k,t])=>`<button type="button" data-v="${k}">${t}</button>`).join("")}</div>
  <div class="tb" id="askTb"${S.love&&S.love!=="single"||S.tb?"":" hidden"}><b>Their birthday</b> <small>optional · we read both charts together</small>${BD(S.tb)}</div></div>
  <div class="q"><div class="lab">2 of 3 · Work</div><h3>And your days?</h3><div class="chips" data-k="work">${WORK.map(([k,t])=>`<button type="button" data-v="${k}">${t}</button>`).join("")}</div></div>
  <div class="q"><div class="lab">3 of 3 · Your question</div><h3>Ask one thing, in your words</h3><textarea id="askQ" maxlength="140" placeholder="e.g. ${EXQ[0]}"></textarea><div class="ex">${EXQ.map(e=>`<button type="button">${e}</button>`).join("")}</div>
- <div style="margin-top:12px"><input type="text" id="askN" maxlength="20" placeholder="Your first name (optional)" autocomplete="given-name"></div></div>
+ <div style="margin-top:12px"><input type="text" id="askN" maxlength="20" placeholder="Your first name (optional)" autocomplete="given-name" enterkeyhint="go"></div></div>
  <button class="go" id="askGo" type="button" disabled>Read my chart</button>
  <p class="fine">Your birthday stays in this browser. Korean saju for reflection and fun.</p>`);
  root.querySelectorAll(".chips").forEach(c=>c.onclick=e=>{const b=e.target.closest("button");if(!b)return;c.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));S[c.dataset.k]=b.dataset.v;if(c.dataset.k==="love")$("askTb").hidden=S.love==="single"&&!S.tb;navigator.vibrate&&navigator.vibrate(6);ok()});
@@ -100,6 +102,7 @@ function form(){const r=window.__R,L=lib().filter(x=>String(x.id).split("|")[0]=
  root.querySelectorAll(".lib button").forEach(b=>b.onclick=()=>{const x=lib().find(y=>y.id===b.dataset.id);if(x){S={love:x.love,work:x.work,q:x.q,name:x.name,tb:x.tb||""};report(true)}});
  function ok(){$("askGo").disabled=!(S.love&&S.work)}
  ok();
+ $("askN").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)$("askGo").click()};
  $("askGo").onclick=()=>{S.q=q.value.trim();S.name=$("askN").value.trim();const g=__READ.guard(S.q);if(g)return stop(g);
   const [m,d,y]=[...root.querySelectorAll(".bd3 select")].map(e=>+e.value);S.tb=!$("askTb").hidden&&m&&d&&y?`${y}-${String(m).padStart(2,"0")}-${String(Math.min(d,new Date(y,m,0).getDate())).padStart(2,"0")}`:"";
   track("ask-read");
@@ -150,7 +153,7 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
   <p class="plus">Any reading also opens every hidden sign in your chart and all 12 months of 2027.</p>
   <button class="go" id="askBuy" type="button" style="background:#3e2723;color:#fff">Unlock now</button>`:`<p class="plus">The first two parts above are yours already. Follow <b>@inyeon.seoul</b> on TikTok and you'll hear it first.</p>`}
   <div id="askThx"></div>
-  <div class="code"><button type="button" id="askHave">I have a code</button><div id="askCodeBox" hidden><input type="text" id="askCode" placeholder="Paste your code" autocomplete="off" autocapitalize="characters"><button type="button" id="askUse">Unlock</button></div></div>
+  <div class="code"><button type="button" id="askHave">I have a code</button><div id="askCodeBox" hidden><input type="text" id="askCode" placeholder="Paste your code" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go"><button type="button" id="askUse">Unlock</button></div></div>
   ${SELL?`<p class="fine" style="margin-top:10px">Paid safely through Gumroad. Unused readings: full refund within 7 days.</p>`:""}</div>`}
  <button class="go" id="askShare" type="button" style="background:#fff;margin-top:22px">Share my type and question</button>
  <div class="rec"><div class="lab">You might also like</div><h3>Picked for your chart</h3><div id="askRec"></div></div>
@@ -171,7 +174,7 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
   const u=p==="6"?PAY.g6:PAY.g1;
   $("askThx").innerHTML=`<div class="thanks"><b>${INAPP?"Opening checkout…":"Checkout opened in a new tab."}</b><br>Your code is on the Gumroad receipt and in your email, under “License key”. Copy it, come back here and paste it below.<br><a href="${u}">Nothing opened? Pay here.</a></div>`;$("askCodeBox").hidden=false;
   if(INAPP)location.href=u;else window.open(u,"_blank","noopener")};
- $("askHave").onclick=()=>{$("askCodeBox").hidden=false;$("askCode").focus()};
+ $("askHave").onclick=()=>{$("askCodeBox").hidden=false;$("askCode").focus()};$("askCode").onkeydown=e=>{if(e.key==="Enter")$("askUse").click()};
  $("askUse").onclick=async()=>{const c=$("askCode").value.trim(),u=$("askUse");if(!c||u.disabled)return;u.disabled=true;u.textContent="Checking…";const n=await redeem(c);u.disabled=false;u.textContent="Unlock";
   if(n<1){$("askThx").innerHTML=`<div class="thanks">${WHY(n)}</div>`;return}
   unlock(id)};
@@ -213,7 +216,7 @@ function extras(){const r=window.__R,s=$("luckS");if(!r||!s)return;const box=s.q
  if(bd){const [y,m,d]=bd.split("-").map(Number);const yb=((r.P.year[1])%12+12)%12;z.textContent=`${sun(m,d)} sun · Korean year of the ${ANI[yb]}`}else z.remove();
  let g=$("goodDays");if(!g){g=document.createElement("div");g.id="goodDays";box.appendChild(g)}
  const D=goodDays(r),all=window.__OPENED(r),br=d=>(jd(d.getFullYear(),d.getMonth()+1,d.getDate())+49)%12;
- g.innerHTML=`<div class="gdh"><span class="k">Your good days · next 45 days</span>${all?"":'<span class="pf">Partly free</span>'}</div><div class="gdl">${D.map((d,i)=>`<div><b>${d.toLocaleDateString(undefined,{month:"short",day:"numeric"})}</b><small>${d.toLocaleDateString(undefined,{weekday:"short"})}</small>${all||i<2?`<em>good for ${__READ.dayFor(r,br(d))}</em>`:`<em class="lock">🔒</em>`}</div>`).join("")}</div><p class="gdn">Days when your balancing element, ${r.useEl}, rules the day.${all?"":" Any reading opens what each day is best for."}</p>`;
+ g.innerHTML=`<div class="gdh"><span class="k">Your good days · next 45 days</span>${all?"":'<span class="pf">Partly free</span>'}</div><div class="gdl">${D.map((d,i)=>`<div><b>${d.toLocaleDateString("en-US",{month:"short",day:"numeric"})}</b><small>${d.toLocaleDateString("en-US",{weekday:"short"})}</small>${all||i<2?`<em>good for ${__READ.dayFor(r,br(d))}</em>`:`<em class="lock">🔒</em>`}</div>`).join("")}</div><p class="gdn">Days when your balancing element, ${r.useEl}, rules the day.${all?"":" Any reading opens what each day is best for."}</p>`;
  g.onclick=()=>{track("gooddays");open("gooddays")}}
 function entry(){const r=window.__R;if(!r)return;
  const mk=(id,after,src)=>{if(!after||$(id))return;const c=document.createElement("div");c.id=id;c.className="askCta";c.innerHTML=`<span class="ai">🔮</span><div>Ask your chart one question<small>Your first reading has 24 parts, 2 of them free.</small></div><span class="ar">→</span>`;c.onclick=()=>open(src);after.after(c)};

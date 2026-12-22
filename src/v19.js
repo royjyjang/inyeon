@@ -119,7 +119,7 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
   document.querySelectorAll('.tview').forEach(function(v){v.remove()});
   var g=document.body.classList.contains('has')?'type':'today';
   var t=document.querySelector('#tabs [data-g="'+g+'"]');
-  if(t)t.click();else{try{history.replaceState(null,"","#"+g)}catch(e){}}
+  if(t)t.click();else{try{history.replaceState(history.state,"","#"+g)}catch(e){}}
   window.scrollTo(0,0);
  }
  window.__INY_HOME=home;
