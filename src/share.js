@@ -65,7 +65,7 @@ async function draw(r){var H=window.__H,el=H.sEl(r.ds),b=r.P.day[1],C=COL[el];
  x.fillStyle=INK;
  x.font=(fi?"700":"600")+" 26px Rubik, sans-serif";label(x,(fi?"✦ "+fi[0]+" · "+fi[1]:"SAY IT: "+(window.__ROMA?__ROMA(r):"")).toUpperCase(),540,1660,5,"center");
  x.textAlign="center";x.font="400 54px Instr, serif";x.fillText(fi?"Only about 1 in "+fi[2]+" people pull this.":"Only 1 in 60 people get this card.",540,1728);
- x.fillStyle=INK;x.beginPath();x.roundRect(250,1772,580,88,44);x.fill();x.fillStyle=PAPER;x.font="600 34px Rubik, sans-serif";x.fillText("Which of the 60 are you?  →",540,1828);
+ x.fillStyle=INK;x.beginPath();x.roundRect(160,1766,760,100,50);x.fill();x.textAlign="left";x.fillStyle="#e6dccd";x.font="400 34px Rubik, sans-serif";x.fillText("Find yours free",212,1828);x.textAlign="right";x.fillStyle=PAPER;x.font="700 42px Rubik, sans-serif";x.fillText("inyeonseoul.com",868,1831);x.textAlign="center";
  return c}
 window.__SHARE19=draw;
 document.addEventListener("click",async function(ev){var b=ev.target.closest&&ev.target.closest("#card");if(!b)return;ev.stopImmediatePropagation();ev.preventDefault();var r=window.__R;if(!r)return;
