@@ -11,7 +11,7 @@
   button:focus-visible{outline:2px solid;outline-offset:2px}
   .scene{isolation:isolate;position:relative;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh;min-height:410px;background:var(--paper);padding:max(8px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom))}
   .row{display:flex;align-items:center;justify-content:space-between;width:min(100%,460px);margin:auto}
-  .logo{display:flex;gap:7px;align-items:center;font:400 21px WM,serif;letter-spacing:.015em;cursor:pointer}.logo svg{width:27px;height:27px;flex:none}
+  .logo{display:flex;gap:7px;align-items:center;font:400 21px WM,serif;letter-spacing:.015em;cursor:pointer}.logo svg{width:27px;height:27px;flex:none}.mk{display:inline-block;font:400 1em/.76 WM,serif;letter-spacing:.015em;white-space:nowrap;text-align:left}.mk span{display:block;font-size:.4em;letter-spacing:1.716em;margin:.66em -1.716em 0 .085em}
   .mini{font:700 10px Pre,Rubik,Arial;letter-spacing:.12em;text-transform:uppercase}
   .stage{position:relative;display:grid;place-items:center;perspective:900px;touch-action:none;-webkit-user-select:none;user-select:none}
   .wave{position:absolute;inset:0;background:radial-gradient(closest-side at 50% 46%,var(--tone),transparent);z-index:-1;opacity:0}
@@ -112,9 +112,9 @@
       host.classList.remove('open');
       root.innerHTML=`<style>${css}</style><section class="scene enter" style="--ray:${ray.replace(/"/g,'&quot;')};--tone:${colors[index]};--glow:${glow[foil]||'none'}">
       <div class="wave"></div>
-      <div class="row"><div class="logo">${window.__SEAL||""}INYEON</div><button class="mini sound"></button></div>
+      <div class="row"><div class="logo">${window.__SEAL||""}<span class="mk">INYEON <span>SEOUL</span></span></div><button class="mini sound"></button></div>
       <div class="stage"><i class="burst"></i><div class="lift"><div class="shadow"></div><div class="card">
-      <div class="face back"><i class="emb">${window.__SEAL||""}</i><span class="mini">INYEON</span><i class="grain"></i><i class="sheen"></i><i class="dim"></i></div>
+      <div class="face back"><i class="emb">${window.__SEAL||""}</i><span class="mini">INYEON SEOUL</span><i class="grain"></i><i class="sheen"></i><i class="dim"></i></div>
       <div class="face front">
       <slot name="card"></slot><i class="holo"></i><i class="sheen"></i><i class="dim"></i></div></div></div>
       <div class="message hint" aria-live="polite">Tap to turn</div></div>

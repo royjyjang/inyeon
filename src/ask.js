@@ -58,7 +58,7 @@ async function fromLink(){const m=/[?&]code=([A-Za-z0-9-]{6,40})/.exec(location.
  if(cred()>0&&id){recall(id);unlock(id);return}
  if(n>0)say(window.__R?`${n>1?n+" readings are":"Your reading is"} ready. Ask your chart anything.`:`${n>1?n+" readings are":"Your reading is"} ready. Enter your birthday first.`);
  else say(n<0?"This code is already used on this device.":"That code didn't work. Email inyeon.seoul@gmail.com and we'll fix it.")}
-const top=()=>`<div class="top"><span>INYEON</span><button class="x" aria-label="Close" type="button">×</button></div>`;
+const top=()=>`<div class="top"><span class="mk">INYEON <span>SEOUL</span></span><button class="x" aria-label="Close" type="button">×</button></div>`;
 function shell(html){if(!root){root=document.createElement("div");root.id="ask";document.body.appendChild(root)}
  root.hidden=false;document.documentElement.style.overflow="hidden";root.innerHTML=`<div class="w">${top()}${html}</div>`;root.scrollTop=0;
  root.querySelector(".x").onclick=close}
@@ -140,7 +140,7 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
   <p class="fine" style="margin-top:10px">Paid safely through Gumroad. Unused readings: full refund within 7 days.</p></div>`}
  <button class="go" id="askShare" type="button" style="background:#fff;margin-top:22px">Share my type and question</button>
  <div class="rec"><div class="lab">You might also like</div><h3>Picked for your chart</h3><div id="askRec"></div></div>
- <p class="fine" style="margin-top:30px">INYEON · Made in Seoul<br>Korean saju reading for reflection and fun. Not financial, medical or legal advice.<br>Questions? <a href="mailto:inyeon.seoul@gmail.com">inyeon.seoul@gmail.com</a></p>
+ <p class="fine" style="margin-top:30px">INYEON Seoul<br>Korean saju reading for reflection and fun. Not financial, medical or legal advice.<br>Questions? <a href="mailto:inyeon.seoul@gmail.com">inyeon.seoul@gmail.com</a></p>
  ${OPEN?"":`<div class="sticky"><button type="button" id="askStick">Unlock all ${parts} parts · from $0.99</button></div>`}`);
  if(OPEN){$("askShare").onclick=shareFn;const m=document.createElement("div");m.className="more2";const n=cred();
   m.innerHTML=`<b>Still wondering about something?</b><p>Ask your chart the next question. ${n?`You have ${n} reading${n>1?"s":""} left.`:"Your first 2 parts are always free."}</p><button type="button" class="go">Ask another question</button>`;

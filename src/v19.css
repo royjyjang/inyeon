@@ -344,7 +344,10 @@ p.note:not(.pc *),.box p:not(.pc *),.sub{color:#5a514a!important}
 
 /* v38 wordmark, one primary color, shorter result */
 @font-face{font-family:"WM";src:url(fonts/fraunces-600.woff2) format("woff2");font-display:block}
-nav .logo{font-family:"WM",serif!important;font-weight:400!important;letter-spacing:.015em!important;font-size:23px!important}
+nav .logo{font-family:"WM",serif!important;font-weight:400!important;letter-spacing:.015em!important;font-size:23px!important;color:#3e2723!important}
+/* INYEON SEOUL lockup: the city sits under the name, both edges aligned (the letter spacing is measured from the font) */
+.mk{display:inline-block;font:400 1em/.76 "WM",serif!important;letter-spacing:.015em!important;color:inherit!important;margin:0!important;white-space:nowrap;text-align:left}
+.mk span{display:block;font:inherit!important;font-size:.4em!important;letter-spacing:1.716em!important;color:inherit!important;margin:.66em -1.716em 0 .085em!important}
 .bias19,.bias19 *,h1:not(.pc *),h2:not(.pc *){color:#3e2723!important}
 #f button[type=submit],button.buy.hot,#fgo,#dpBtn{background:#3e2723!important;color:#fbf8f2!important;border-color:#3e2723!important}
 button.buy.hot *{color:#fbf8f2!important}

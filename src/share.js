@@ -31,7 +31,7 @@ async function draw(r){var H=window.__H,el=H.sEl(r.ds),b=r.P.day[1],C=COL[el];
  try{await Promise.all(["400 48px WM","38px 'Song Myung'","700 19px Rubik","400 140px Instr","italic 400 140px Instr","800 40px Rubik","600 30px Rubik","800 60px PKR"].map(function(f){return document.fonts.load(f)}))}catch(e){}
  x.fillStyle="#efe9df";x.fillRect(0,0,1080,1920);
  // header
- x.textBaseline="alphabetic";seal(x,69,73,.57);x.fillStyle=INK;x.textAlign="left";x.font="400 48px WM, serif";x.fillText("INYEON",140,118);
+ x.textBaseline="alphabetic";seal(x,69,73,.57);x.fillStyle=INK;x.textAlign="left";x.font="400 45px WM, serif";label(x,"INYEON",140,105,.7);x.font="400 18px WM, serif";label(x,"SEOUL",141.5,129,30.9);
  x.font="600 24px Rubik, sans-serif";label(x,"KOREAN SAJU",880,112,4,"right");x.textAlign="right";x.font="800 34px PKR, Rubik, sans-serif";x.fillText("인연",1008,114);
  x.fillRect(72,150,936,2);
  // headline
@@ -60,7 +60,7 @@ async function draw(r){var H=window.__H,el=H.sEl(r.ds),b=r.P.day[1],C=COL[el];
  x.fillStyle=S.name?lin(x,180,0,T+730,CW,fz*1.1,S.name):INK;x.font=F1;if(first)x.fillText(first,sx,ny);x.font=F2;x.fillText(last,sx+fw+gap,ny);x.letterSpacing="0px";
  x.fillStyle=S.text;x.globalAlpha=.75;x.font="400 23.3px PKR, Rubik, sans-serif";label(x,KN[r.ds]+AK[b],0,T+827,11.7,"center");x.globalAlpha=1;
  // footer
- x.fillStyle=S.rule;x.fillRect(L+50,T+930,CW-100,2.6);x.fillStyle=S.text;x.font="600 17.5px Rubik, sans-serif";label(x,"INYEON",L+50,T+967,3.5);label(x,((r.ds%2)?"YIN ":"YANG ")+el.toUpperCase(),L+650,T+967,3.5,"right");
+ x.fillStyle=S.rule;x.fillRect(L+50,T+930,CW-100,2.6);x.fillStyle=S.text;x.font="600 17.5px Rubik, sans-serif";label(x,"INYEON SEOUL",L+50,T+967,3.5);label(x,((r.ds%2)?"YIN ":"YANG ")+el.toUpperCase(),L+650,T+967,3.5,"right");
  // hairline frame and foil light
  if(S.frame){x.fillStyle=lin(x,135,0,0,CW,CH,S.frame);x.beginPath();x.roundRect(L,T,CW,CH,R);x.roundRect(L+21,T+21,CW-42,CH-42,26);x.fill("evenodd")}
  else{x.strokeStyle=S.line;x.lineWidth=S.lw||(S.line2?3.9:2.6);x.beginPath();x.roundRect(L+24,T+34,CW-48,CH-68,27);x.stroke()}

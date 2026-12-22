@@ -8,7 +8,7 @@
 #ask h1,#ask h2,#ask h3{letter-spacing:normal;text-transform:none;color:inherit;background:none}
 #ask *{box-sizing:border-box}
 #ask .w{max-width:480px;margin:0 auto;padding:0 22px 170px}
-#ask .top{display:flex;align-items:center;justify-content:space-between;padding:16px 0;font:600 15px/1 AF,serif;letter-spacing:.08em;position:sticky;top:0;background:#f6f3eef2;z-index:2}
+#ask .top{display:flex;align-items:center;justify-content:space-between;padding:16px 0;font:600 19px/1 AF,serif;position:sticky;top:0;background:#f6f3eef2;z-index:2}
 #ask .x{background:none;border:0;font:300 30px/1 AF,serif;color:#3e2723;cursor:pointer;padding:0 4px;box-shadow:none;width:auto;margin:0}
 #ask .lab{font:600 11.5px/1.2 AP,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
 #ask h1{font:500 32px/1.15 AF,serif;letter-spacing:-.01em;margin:10px 0 8px}
