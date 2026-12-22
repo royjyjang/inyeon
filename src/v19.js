@@ -58,7 +58,7 @@ ready(function(){
   [M,D,YY].forEach(function(e){e.addEventListener("change",function(){e.classList.toggle("set",!!e.value);sync()})});
   function setNT(v){if(nt.checked!==v){nt.checked=v;nt.dispatchEvent(new Event("change",{bubbles:true}))}}
   var savedNT=nt.checked,savedBD=bd.value;
-  setNT(true);var open=false;$("bdT").addEventListener("click",function(){open=!open;document.body.classList.toggle("v20t",open);setNT(!open);this.innerHTML=open?"− Remove birth time":"+ Add birth time <span>optional</span>"});
+  setNT(true);var open=false;$("bdT").addEventListener("click",function(){open=!open;document.body.classList.toggle("v20t",open);setNT(!open);this.innerHTML=open?"− Remove time":"+ Add birth time <span>optional</span>"});
   var lb=bt&&bt.parentNode;if(lb&&lb.firstChild.nodeType==3)lb.firstChild.textContent="Birth time";
   // v24: restore a returning visitor's birthday and show their result again (no reveal replay)
   if(/^\d{4}-\d{2}-\d{2}$/.test(savedBD)){var q=savedBD.split("-");YY.value=String(+q[0]);M.value=String(+q[1]);D.value=String(+q[2]);[M,D,YY].forEach(function(e){e.classList.toggle("set",!!e.value)});bd.value=savedBD;
@@ -71,7 +71,7 @@ ready(function(){
  })();
  // form copy
  var nt=$("nt");if(nt&&nt.parentNode){var lb=nt.parentNode;for(var c=lb.lastChild;c;c=c.previousSibling)if(c.nodeType==3&&c.textContent.trim())c.textContent=" I don’t know my birth time"}
- var sm=document.querySelector("#f details.more summary");if(sm)sm.textContent="More options +";
+ var sm=document.querySelector("#f details.more summary");if(sm)sm.textContent="More options";
  var sb=document.querySelector('#f button[type=submit]');if(sb)sb.innerHTML='<span>Meet my character</span><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 12h30m-10-10 10 10-10 10"/></svg>';
  var nh=$("nextHint");if(nh)nh.textContent="Next: add your crush’s birthday and watch your two characters talk.";
  var rk=$("rvKeep");if(rk)rk.textContent="This one’s mine →";

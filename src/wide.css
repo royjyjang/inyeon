@@ -36,6 +36,7 @@ body:not(.has) #top .wrap{max-width:none!important;width:100%;padding:0!importan
 #top #f{grid-column:1;grid-row:3;max-width:480px;width:100%}
 .v19stage{grid-column:2;grid-row:1/-1;align-self:center;margin:0!important}
 .bd19l{font-size:15px;margin-bottom:9px}#f .bd19l small,.bd19t{font-size:15px!important}
+body.v20t #f .row>label,body.v20t #f details.more label,body.v20t #f details.more summary{font-size:15px!important}#f .bt19{height:62px}#f .sl19,#f .bcbox{height:58px}#f .sl19::after{top:21px}#f #err{text-align:left}
 #f .bd19{height:62px}#f .bd19 select{font-size:18.5px!important}
 #f button[type=submit]{height:64px!important;min-height:64px!important;margin-top:15px!important;font-size:20px!important;padding:0 32px!important}
 #f .priv19{font-size:14px!important;margin-top:14px;text-align:left!important}

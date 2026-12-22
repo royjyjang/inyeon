@@ -26,7 +26,7 @@ function go(){const r=window.__R,[m,d,y]=[...document.querySelectorAll("#matchS 
  let c=0;const still=matchMedia("(prefers-reduced-motion: reduce)").matches,iv=setInterval(()=>{c=still?sc:Math.min(sc,c+2);const n=$("mtN");if(!n)return clearInterval(iv);n.textContent=c;if(c>=sc){clearInterval(iv);navigator.vibrate&&navigator.vibrate(40)}},18);
  $("mtYou").scrollIntoView({behavior:still?"auto":"smooth",block:"start"});
  $("whyBtn").onclick=()=>window.__ASK("match",{q:"Are we a good match?",tb});
- $("mtDuo").onclick=()=>{track("match-duo");window.__DUO();const i=$("dd");if(i)i.value=tb};
+ $("mtDuo").onclick=()=>{track("match-duo");window.__DUO();const i=$("dd");if(i){i.value=tb;i.oninput()}};
  $("mtSh").onclick=async()=>{track("match-share");const text=`We're a ${sc}% ${TAG[rel][0].toLowerCase()}: ${r.btype} × ${t.btype}. What's your Korean birth type?`,url=location.origin+location.pathname+"?ref=match";
   try{if(navigator.share){await navigator.share({title:"Our Korean birth match",text,url});return}}catch(e){return}
   try{await navigator.clipboard.writeText(text+" "+url);$("mtSh").textContent="Copied. Paste it to them."}catch(e){}}}
