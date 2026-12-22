@@ -67,9 +67,9 @@ function pic(n){return new Promise(function(r){var i=new Image();i.onload=i.oner
 var f=document.fonts,L=["400 37px WM","600 17px AP","700 19px AP"].map(function(x){return f&&f.load?f.load(x):0});
 var again=document.documentElement.classList.contains("h0"),B=document.body.classList;
 if(again)L.push(new Promise(function(r){var n=0,t=setInterval(function(){if(B.contains("has")||++n>40){clearInterval(t);r()}},40)}));/* their own page has to be in place first */
-else if(innerWidth<520)L.push(pic("ticket"),pic("btn-p"));
+else if(innerWidth<520)L.push(pic("ticket"),pic("btn-w"));
 Promise.all(L).then(function(){requestAnimationFrame(function(){requestAnimationFrame(off)})},off);setTimeout(off,again?2200:900)})();
 // pictures the next screens need, fetched once the first screen is quiet
-function warm(){["back-p","btn-p","slip-c","slip-w","lac","torn-t","cream"].forEach(function(n){var i=new Image();i.src="img/ui/"+n+".webp"})}
+function warm(){["back-i","btn-w","slip-c","slip-w","lac","torn-t","cream"].forEach(function(n){var i=new Image();i.src="img/ui/"+n+".webp"})}
 addEventListener("load",function(){setTimeout(warm,900)});
 })();

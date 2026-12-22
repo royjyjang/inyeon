@@ -1,9 +1,9 @@
-/* ===== paper: the site as things on a table. pink hanji, cut and torn paper, wine lacquer, ink. pictures in img/ui, words and fields stay real ===== */
-:root{--p-pk:#721826;--p-ink:#5b1020;--p-sub:#6d2233;--p-wine:#7c1424;--p-gold:#f0cd86;--p-press:0 .7px 0 rgba(255,255,255,.32);
+/* ===== paper: the site as things on a table. wine hanji, cut and torn paper, wine lacquer, ink. pictures in img/ui, words and fields stay real ===== */
+:root{--p-pk:#721826;--p-ink:#5b1020;--p-sub:#6d2233;--p-wine:#7c1424;--p-gold:#fbeed9;--p-press:0 .7px 0 rgba(255,255,255,.32);
  --p-on:#fff3e2;--p-ons:#f8dfcd;--p-onp:0 1px 0 rgba(30,0,6,.5);--p-onl:#f0cd86;--p-line:rgba(255,243,226,.6);/* ink straight on the table */
- --p-tile:url(img/ui/wine.webp);--p-table:url(img/ui/table-wine.webp);--p-tablew:url(img/ui/table-w-wine.webp);--p-btn:url(img/ui/btn-p.webp);--p-btnc:#ef90a8;--p-btnt:#5b1020;--p-btnd:rgba(91,16,32,.55);--p-btns:0 .7px 0 rgba(255,255,255,.45);
- --p-hi:url(img/ui/slip-p.webp);--p-hic:#f2c1ca;--p-tk:url(img/ui/ticket.webp);--p-tkc:#f3ebdc;--p-tk2:url(img/ui/ticket-p.webp);--p-tk2c:#f2c2ca;--p-tab:url(img/ui/slip-p.webp) 39 54 54 42 fill/13px 18px 18px 14px stretch;--p-tabc:#f2c1ca;--p-tabt:#5b1020;
- --p-back:url(img/ui/back-p.webp);--p-backc:#ea8298;--p-shade:rgba(24,0,6,.62);
+ --p-tile:url(img/ui/wine.webp);--p-table:url(img/ui/table-wine.webp);--p-tablew:url(img/ui/table-w-wine.webp);--p-btn:url(img/ui/btn-w.webp);--p-btnc:#faf5ec;--p-btnt:#5b1020;--p-btnd:rgba(91,16,32,.5);--p-btns:0 .7px 0 rgba(255,255,255,.8);
+ --p-hi:url(img/ui/slip-k.webp);--p-hic:#ecddc0;--p-tk:url(img/ui/ticket.webp);--p-tkc:#f3ebdc;--p-tk2:url(img/ui/ticket-w.webp);--p-tk2c:#fbf8f3;--p-tab:url(img/ui/lac.webp) 45 60 60 48 fill/15px 20px 20px 16px stretch;--p-tabc:#620017;--p-tabt:#fdf0dc;
+ --p-back:url(img/ui/back-i.webp);--p-backc:#efe5d2;--p-shade:rgba(24,0,6,.62);
  --paper:#f5eedf;--k19:#5b1020;--mute:#7b4650;--hair:rgba(91,16,32,.2)}
 html{background:var(--p-pk)!important}
 body{background:var(--p-pk) var(--p-tile) 50% 0/400px 480px!important;color:var(--p-ink)!important;-webkit-tap-highlight-color:transparent}
@@ -64,6 +64,8 @@ body:not(.has) #top{position:relative;z-index:1;padding:0 24px 28px!important;ov
 :is(#luckS,#out,#out2,#deepS,#matchS,#talS,#menu,.faq)>.wrap{position:relative;isolation:isolate}
 :is(#luckS,#out,#out2,#deepS,#matchS,#talS,#menu,.faq)>.wrap::before,.pp-tn::before{content:"";position:absolute;inset:-10px;z-index:-1;box-sizing:border-box;border:solid transparent;border-width:24px 0 28px;padding:0 24px;pointer-events:none;background:url(img/ui/torn-t.webp) 0 0/100% 25px no-repeat border-box border-box,url(img/ui/torn-b.webp) 0 100%/100% 29px no-repeat border-box border-box,url(img/ui/torn-l.webp) 0 0/25px 480px repeat-y padding-box padding-box,url(img/ui/torn-r.webp) 100% 0/25px 480px repeat-y padding-box padding-box,url(img/ui/cream.webp) 0 0/400px 480px repeat content-box content-box}
 /* wine lacquer with gold leaf letters */
+/* a button is always the other colour: ivory straight on the wine table, wine on ivory paper */
+:is(button.buy,a.buy,#fgo,#dpBtn,#monBtn,#collGo,#whyBtn,.askCta,#chat .go,#duo .go,#ps19 .go,#dn19 .go,#ws20 .go,.tview .go,#ask .sticky button):not(#card,#askCta1){--p-btn:url(img/ui/btn.webp);--p-btnc:#5f0219;--p-btnt:#fdf0dc;--p-btnd:rgba(253,240,220,.55);--p-btns:0 -.6px 0 rgba(40,0,8,.55),0 .6px 0 rgba(255,240,205,.12)}
 :is(button.buy.hot,button.buy,a.buy,#card,#fgo,#dpBtn,#monBtn,#collGo,#whyBtn,.askCta,#chat .go,#duo .go:not(.l),#ps19 .go,#dn19 .go,#ws20 .go,.tview .go:first-of-type){position:relative!important;isolation:isolate;background:none!important;border:0!important;box-shadow:none!important;color:var(--p-btnt)!important;font:700 16.5px/1.25 AP,Rubik,sans-serif!important;letter-spacing:-.008em!important;text-shadow:var(--p-btns);min-height:56px!important;padding:12px 26px!important;border-radius:30px!important;transition:transform .12s;-webkit-appearance:none}
 :is(button.buy.hot,button.buy,a.buy,#card,#fgo,#dpBtn,#monBtn,#collGo,#whyBtn,.askCta,#chat .go,#duo .go:not(.l),#ps19 .go,#dn19 .go,#ws20 .go,.tview .go:first-of-type)::before{content:"";position:absolute;inset:-4px -12px -13px -5px;z-index:-1;box-sizing:border-box;border:1px solid transparent;padding:4px 12px 13px 5px;border-radius:70px;background:var(--p-btnc) content-box content-box;border-image:var(--p-btn) 0 141 0 120 fill/0 47px 0 40px stretch}
 :is(button.buy.hot,button.buy,a.buy,#card,#fgo,#dpBtn,#monBtn,#collGo,#whyBtn,.askCta,#chat .go,#duo .go:not(.l),#ps19 .go,#dn19 .go,#ws20 .go,.tview .go:first-of-type):active{transform:translateY(1.5px) scale(.994)}
@@ -351,7 +353,7 @@ body.v20 footer.band>.wrap{margin:26px 24px 0!important;padding:0 0 96px!importa
 #ask .road .now i{background:var(--p-ink)}#ask .road .now small{color:var(--p-ink)}
 #ask .plan b,#ask .rows .hi b,#ask .rows .hi em,#ask .rows em.v{color:#9c1f35}
 #ask .rows b,#ask .rows em{color:var(--p-ink)}#ask .rows span{color:#5a2f36}
-#ask .rows .now{background:rgba(242,193,202,.55);box-shadow:-10px 0 0 rgba(242,193,202,.55),10px 0 0 rgba(242,193,202,.55)}
+#ask .rows .now{background:rgba(226,207,170,.5);box-shadow:-10px 0 0 rgba(226,207,170,.5),10px 0 0 rgba(226,207,170,.5)}
 #ask .how{border-left:2px solid rgba(156,31,53,.35);color:#6b4540}
 #ask .same{padding:6px 0}#ask .same summary{color:var(--p-ink)}
 /* the price: two tickets with a stub to tear off */

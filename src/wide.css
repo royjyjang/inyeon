@@ -18,6 +18,8 @@ body.has nav{background:var(--p-pk) var(--p-tile) 50% 0/400px 480px!important}
 .tabs button.on{color:var(--p-tabt)!important}
 .tabs button svg{box-sizing:border-box;width:21px!important;height:21px!important;margin:0!important;padding:0!important;flex:none;opacity:1!important;stroke:currentColor!important}
 .tabs button.on::before{inset:3px 2px -3px 2px}
+/* here the menu lies on the wine table itself, so the chosen one is ivory */
+.tabs{--p-tab:url(img/ui/slip-w.webp) 39 54 54 42 fill/13px 18px 18px 14px stretch;--p-tabc:#fbf8f3;--p-tabt:#5b1020}
 #tabs.tabs button svg.li{stroke:currentColor!important}
 /* ---- first screen ---- */
 /* the cards in the picture begin at 44% of its width: move it so that they begin right after the words */
