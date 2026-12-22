@@ -1,0 +1,19 @@
+<!--first--><style id="firstcss">/* the first second. The whole page needs one to three seconds on a slow phone line; until it is ready this still picture of the first screen lies on top. paper.js takes it away.
+   The sizes --fs and --ch are used by the real first screen too, so both stand on the same spot. {{names}} come from the colour list in paper.css (build.py) */
+@font-face{font-family:WMp;src:url(fonts/fraunces-600.woff2) format("woff2");font-display:block}
+#top,#pre{--fs:min(8.85vw,40px);--ch:clamp(150px,calc(100vh - 392px - 3.18*var(--fs)),392px)}
+@supports(height:1svh){#top,#pre{--ch:clamp(150px,calc(100svh - 308px - 3.18*var(--fs)),392px)}}
+@media(max-height:610px) and (max-width:899px){#top,#pre{--fs:min(8vw,30px);--ch:clamp(140px,calc(100vh - 364px - 3.18*var(--fs)),300px)}@supports(height:1svh){#top,#pre{--ch:clamp(140px,calc(100svh - 280px - 3.18*var(--fs)),300px)}}}
+html,body{background:{{--p-pk}}!important}body{clip-path:none!important;box-shadow:none!important}
+#pre{--x:max(24px,calc(50vw - 216px));position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;overflow:hidden;pointer-events:none;background:{{--p-pk}} {{--p-tile}} 50% 0/400px 480px;color:{{--p-on}};transition:opacity .2s linear;animation:preEnd 0s linear 12s forwards}
+#pre.off{opacity:0}@keyframes preEnd{to{visibility:hidden}}
+#pre .t{position:absolute;left:0;top:0;width:100%;height:0;padding-top:81.966%;background:{{--p-table}} 50% 0/100% auto no-repeat}
+#pre .l{position:absolute;left:var(--x);top:15.7px;height:30.5px;display:flex;align-items:center;gap:8px;font:400 23px/.76 WMp,serif;letter-spacing:.015em;white-space:nowrap;text-shadow:{{--p-onp}}}
+#pre .l svg{width:29px;height:29px;flex:none}#pre .l span{display:block}#pre .l span span{font-size:.4em;letter-spacing:1.716em;margin:.66em -1.716em 0 .085em}
+#pre .c{position:absolute;left:50%;top:calc(90px - .07*var(--ch));width:calc(1.3*var(--ch));height:calc(1.42*var(--ch));margin-left:calc(-.52*var(--ch))}
+#pre .h{position:absolute;left:calc(var(--x) + 16px);top:calc(110px + var(--ch));font:400 var(--fs)/1.06 WMp,serif;letter-spacing:-.017em;white-space:nowrap;text-shadow:{{--p-onp}}}#pre .h span{display:block}
+@media(max-width:350px){#pre{--x:18px}}
+.h0 #pre .t,.h0 #pre .c,.h0 #pre .h{display:none}
+@media(min-width:520px){#pre .t,#pre .c,#pre .h{display:none}#pre{--x:calc(max(0px,50vw - 300px) + 24px)}}
+@media(min-width:900px){#pre{--x:max(44px,calc(50vw - 600px))}#pre .l{top:26.7px}}
+</style><div id="pre" aria-hidden="true"><div class="t"></div><img class="c" src="img/ui/first.webp" alt=""><div class="l"><svg><use href="#seal"/></svg><span>INYEON<span>SEOUL</span></span></div><div class="h"><span>Your bias has a</span><span>Korean birth type.</span><span>So do you.</span></div></div><!--/first-->

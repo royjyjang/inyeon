@@ -41,3 +41,5 @@ window.__HIT=function(n){try{
  if(!(navigator.sendBeacon&&navigator.sendBeacon(u)))fetch(u,{mode:"no-cors",keepalive:true}).catch(function(){})
 }catch(e){}};
 (function(){var seen=false,go=function(){if(!seen&&document.visibilityState==="visible"){seen=true;__HIT("view")}};addEventListener("load",go);document.addEventListener("visibilitychange",go)})();
+/* 3. someone who comes back with a birthday sees their own page, so the still first screen (first.html) shows only the table and the logo */
+if(__BOX.get("saju-in"))document.documentElement.classList.add("h0");

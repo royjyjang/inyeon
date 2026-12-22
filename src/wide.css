@@ -15,7 +15,7 @@ body.has nav{background:var(--p-pk) var(--p-tile) 50% 0/400px 480px!important}
 .wis{font-size:16px}
 .tabs{top:17px!important;bottom:auto!important;left:auto!important;right:max(30px,calc(50% - 574px))!important;transform:none!important;width:auto!important;max-width:none!important;height:50px;display:flex!important;gap:2px;padding:0!important;background:none!important;box-shadow:none!important}
 .tabs button{display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:9px;height:50px;padding:0 18px!important;color:var(--p-on)!important;font:600 12px/1 AP,Rubik,sans-serif!important;letter-spacing:.075em!important}
-.tabs button.on{color:var(--p-ink)!important}
+.tabs button.on{color:var(--p-tabt)!important}
 .tabs button svg{box-sizing:border-box;width:21px!important;height:21px!important;margin:0!important;padding:0!important;flex:none;opacity:1!important;stroke:currentColor!important}
 .tabs button.on::before{inset:3px 2px -3px 2px}
 #tabs.tabs button svg.li{stroke:currentColor!important}

@@ -23,9 +23,17 @@ out=base[:j]+layer+base[j:]
 # privacy. safe.js runs before every other script. Above it stands the content security policy: the browser runs only the scripts listed here by
 # fingerprint, and sends nothing to any address that is not named here. A new outside address has to be added on purpose.
 out=re.sub(r'<meta http-equiv="Content-Security-Policy"[^>]*>\n?|<meta name="referrer"[^>]*>\n?|<script id="safejs">[\s\S]*?</script>\n?','',out)
+# the still first screen (src/first.html) stands right after the drawings at the top of the body; its colours are read from paper.css
+def first():
+    var=dict(re.findall(r'(--[a-z0-9-]+):((?:url\([^)]*\)|[^;}])+)',re.search(r':root\{([\s\S]*?)\}',rd('paper.css')).group(1)))
+    return re.sub(r'\{\{(--[a-z0-9-]+)\}\}',lambda m:var[m.group(1)],rd('first.html').strip()),var
+out=re.sub(r'<!--first-->[\s\S]*?<!--/first-->\n?|<!--ahead-->[\s\S]*?<!--/ahead-->\n?','',out)
+F,V=first();k=out.index('</svg>',out.index('<body'))+6;out=out[:k]+F+'\n'+out[k:]
+pic=lambda n:re.search(r'url\(([^)]*)\)',V[n]).group(1)
+AHEAD='<!--ahead--><style>html,body{background:'+V['--p-pk']+'!important}</style><link rel="preload" href="fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>'+''.join(f'<link rel="preload" as="image" href="{u}" media="(max-width:519px)">' for u in ('img/ui/first.webp',pic('--p-table'),pic('--p-tk'),pic('--p-btn')))+'<!--/ahead-->\n'
 head='<meta charset="utf-8">'
 assert out.count(head)==1
-out=out.replace(head,head+'@CSP@<script id="safejs">'+rd('safe.js')+'</script>\n')
+out=out.replace(head,head+'@CSP@<script id="safejs">'+rd('safe.js')+'</script>\n'+AHEAD)
 COUNT,PAY='https://inyeon.goatcounter.com','https://api.gumroad.com'
 hashes=sorted({"'sha256-"+base64.b64encode(hashlib.sha256(x.encode('utf-8')).digest()).decode()+"'" for x in re.findall(r'<script(?:\s[^>]*)?>([\s\S]*?)</script>',out)})
 csp='; '.join(["default-src 'none'","script-src "+' '.join(hashes),"style-src 'self' 'unsafe-inline'","img-src 'self' data: blob:","font-src 'self' data:",f"connect-src 'self' {COUNT} {PAY}","media-src 'self' data: blob:","form-action 'none'","base-uri 'none'","object-src 'none'","frame-src 'none'","worker-src 'none'"])

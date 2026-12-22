@@ -106,7 +106,7 @@ function build(){const s=$("talS");if(!s||$("shop19"))return;const wrap=s.queryS
  const tb=document.querySelector('#tabs [data-g=tal]');if(tb){const n=[...tb.childNodes].find(n=>n.nodeType==3&&/Talismans/.test(n.textContent));if(n)n.textContent="Shop"}
  const h=document.createElement("div");h.id="shop19";h.innerHTML=`
  <h2>Shop</h2><p class="lede">Read your chart a little deeper. Then keep something made just for you.</p>
- <button class="hero" id="shHero"><div class="art"><img src="img/n/pass.webp" alt=""><span class="smp">Sample</span></div>
+ <button class="hero" id="shHero"><div class="art"><img src="img/n/pass.webp" alt="" loading="lazy"><span class="smp">Sample</span></div>
   <div class="tx"><small class="eb">Made for you · Opening soon</small><h3>Your wish. Your name.<br><i>Written in Hangul.</i></h3><p>A Korean bujeok with your name in Hangul brush, marks from your four pillars and a certificate that explains it all.</p><span class="cta">See how it works →</span></div></button>
  <h3 class="sub">Read your chart</h3>
  <button class="row" data-a="chat"><span class="ic" data-i="chat"></span><span><b>Talk to your type</b><small>A quick chat. One free answer a day.</small></span><span class="pr">Free</span></button>
