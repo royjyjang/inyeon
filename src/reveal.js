@@ -30,8 +30,9 @@
   .thread .bow{transition:transform .55s cubic-bezier(.5,0,1,.6),opacity .4s .12s;transform-box:fill-box;transform-origin:center}
   .loose .thread path{stroke-dashoffset:1;opacity:0}
   .loose .thread .bow{stroke-dashoffset:0;transform:translateY(120px) rotate(14deg);opacity:0}
-  .burst{position:absolute;left:50%;top:46%;width:190vmin;height:190vmin;margin:-95vmin;z-index:-1;opacity:0;transform:scale(.45);transition:opacity .5s,transform 1.1s cubic-bezier(.2,.8,.2,1);background:var(--glow);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent),var(--ray) center/100% 100% no-repeat;-webkit-mask-composite:source-in;mask:radial-gradient(closest-side,#000 30%,transparent) intersect,var(--ray) center/100% 100% no-repeat}
-  .open .burst{opacity:.75;transform:none}
+  .burst{position:absolute;left:50%;top:46%;width:190vmin;height:190vmin;margin:-95vmin;z-index:-1;opacity:0;background:var(--glow);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent),var(--ray) center/100% 100% no-repeat;-webkit-mask-composite:source-in;mask:radial-gradient(closest-side,#000 30%,transparent) intersect,var(--ray) center/100% 100% no-repeat}
+  .open .burst{animation:burst 3.1s both} /* a flash, then gone: a pattern that stays behind the card makes the eyes swim */
+  @keyframes burst{0%{opacity:0;transform:scale(.45);animation-timing-function:cubic-bezier(.2,.8,.2,1)}20%{opacity:.75}42%{opacity:.7;transform:none;animation-timing-function:ease-in}100%{opacity:0;transform:scale(1.05)}}
   .message{position:absolute;bottom:1%;text-align:center;font:400 clamp(24px,4vh,34px)/1 WM,'Times New Roman',serif;letter-spacing:-.015em;text-shadow:var(--p-onp,none);opacity:0;transition:opacity .5s}
   .message.hint{font:700 11.5px AP,Pre,Rubik,Arial;letter-spacing:.16em;text-transform:uppercase;bottom:3%;opacity:.85;transition:opacity .25s}
   .message small{display:block;margin-bottom:10px;font:700 11px/1 Pre,Rubik,Arial;letter-spacing:.2em;text-transform:uppercase}
@@ -42,6 +43,7 @@
   @media(max-height:710px){.card{width:min(68vw,34dvh)}.message{bottom:0;font-size:23px}}
   @media(max-height:520px){.message{display:none}.scene{padding-block:0}.card{width:34dvh}}
   .still .lift,.still .thread *{transition:none!important}
+  .still .burst{display:none}
   `;
   let audio, current;
   function activateSound(){
