@@ -162,13 +162,15 @@ const pairOf=(x,K)=>{const g=[0,0,0,0,0],P=x.P;[P.year,P.month,P.hour].filter(Bo
 
 const parts=Object.keys(ROOTS).map(k=>{const R=ROOTS[k];return {k,e:R.e,l:"Your question",t:R.t,f:x=>{const e=x.el(R.g),c=x.cnt[e]-(R.g?0:1);
    return [`${R.a(e)} ${c>2?R.n[3](N[c]||c):R.n[c]}`,x.fav(e)?R.y:R.z]}}}).concat([
- {k:"d-past",e:"⏪",l:"Check us",t:"2023, 2024, 2025: did we get it right?",f:(x,K)=>{
-   const one=([y,b,name])=>{const e=K.bEl(b),L=LOOK[K.grpOf(x.me,e)][x.fav(e)?0:1];
-     const s=b===x.har?` The ${K.ANI[b]} also pairs with your ${x.ani} day, so someone came close, or came back.`:b===x.opp?` The ${K.ANI[b]} also stands opposite your ${x.ani} day, so something at home, in love or in your routine moved, whether you liked it or not.`:b===x.db?` It was also your own sign, so everything felt personal.`:"";
-     return `<b>${y}, ${name}.</b> ${L[0].toUpperCase()+L.slice(1)}${s}`};
-   return ["Before you trust any date in this reading, test us on years you've already lived. This is what they look like in your chart.",
-     one([2023,3,"the year of the Rabbit"]),one([2024,4,"the year of the Dragon"]),one([2025,5,"the year of the Snake"]),
-     "If two of these three sound right, trust the dates below a little more. If they don't, trust yourself more. Many Koreans read saju the same way."]}},
+ /* 2027 is one of the years (1907, 1967, 2027, 2087) whose March, April and May are written with the letters of the years 2023, 2024 and 2025 */
+ {k:"d-past",e:"⏪",l:"Once in 60 years",t:"2027 replays your last three years",f:(x,K)=>{
+   const one=([y,b,m])=>{const L=LOOK[K.grpOf(x.me,K.bEl(b))][x.fav(K.bEl(b))?0:1],a=K.ANI[b];
+     const s=b===x.har?` The ${a} pairs with your ${x.ani} day, so someone came close, or came back.`:b===x.opp?` The ${a} stands opposite your ${x.ani} day, so something at home, in love or in your routine moved, whether you liked it or not.${x.hard.b===b&&x.hard.y===2027?` That's why ${m} is your slow month in this reading.`:""}`:b===x.db?` It was your own sign, so everything felt personal.`:"";
+     return `<b>${y}, the ${a}. Back in ${m}.</b> In your chart it was a year when ${L}${s}`};
+   return ["This happens once in sixty years. In 2027 the months are written with the same two letters as whole years: March like 2023, April like 2024, May like 2025. One month each. So the best forecast for your spring is your own memory.",
+     one([2023,3,"March"]),one([2024,4,"April"]),one([2025,5,"May"]),
+     "You won't live the same year twice. But you'll know the weather when it comes, and this time you'll have a coat.",
+     {h:`<p class="do"><b>Do this</b> ${Date.now()<Date.UTC(2027,2,4)?"Tonight, write one line for each year: what changed, and who was there. Put the three lines in your calendar on March 6, April 5 and May 6, the days these months begin.":"Write one line for each year: what changed, and who was there. Then write what the same month of 2027 brought back."}</p>`}]}},
  {k:"d-letters",e:"🔎",l:"Your chart, up close",t:"What your chart has, and what it's missing",f:(x,K)=>{
    const c=x.cnt,L=K.EL.slice().sort((a,b)=>c[b]-c[a]),tot=L.reduce((s,e)=>s+c[e],0),lead=L[0],gone=K.EL.filter(e=>!c[e]),miss=gone.includes(x.ue)?x.ue:gone[0],jong=(window.__GEOK||{}).jong;
    const tie=L.filter(e=>c[e]===c[lead]),open=tie.length>2?`${lead} and others share the lead. The ${lead} side means `:tie.length>1?`${K.and(tie)} lead together. The ${lead} side means `:c[lead]>2?`A lot of ${lead} means `:`${lead} leads, but only just. It means `;
