@@ -27,7 +27,7 @@
   button:focus-visible{outline:2px solid;outline-offset:2px}
   .scene{isolation:isolate;position:relative;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh;min-height:410px;background:var(--paper);padding:max(8px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom))}
   .row{display:flex;align-items:center;justify-content:space-between;width:min(100%,460px);margin:auto}
-  .logo{display:flex;gap:6px;align-items:center;font:400 21px WM,serif;letter-spacing:.015em;cursor:pointer}
+  .logo{display:flex;gap:7px;align-items:center;font:400 21px WM,serif;letter-spacing:.015em;cursor:pointer}.logo svg{width:28px;height:28px;flex:none}
   .mini{font:700 10px Pre,Rubik,Arial;letter-spacing:.12em;text-transform:uppercase}
   .stage{position:relative;display:grid;place-items:center;perspective:900px;touch-action:none;-webkit-user-select:none;user-select:none}
   .wave{position:absolute;inset:0;background:radial-gradient(closest-side at 50% 46%,var(--tone),transparent);z-index:-1;opacity:0}
@@ -39,7 +39,7 @@
   .front{background:linear-gradient(170deg,color-mix(in srgb,var(--tone) 70%,#fff) 0%,var(--tone) 45%,color-mix(in srgb,var(--tone) 82%,#3e2723) 100%)}.front:before{content:"";position:absolute;inset:-30% -30% 10%;background:var(--ray) 50% 42%/120% auto no-repeat;opacity:.22;pointer-events:none}.front:after{content:"";position:absolute;inset:3.2%;border:1px solid #ffffff8c;border-radius:4cqw;pointer-events:none}.front .grain{opacity:.4}.back{transform:rotateY(180deg);background:#fffdf9;display:grid;place-items:center}
   .back:before{content:'';position:absolute;inset:4%;border:1px solid #cbbfab;border-radius:4cqw}
   .back .mini{position:absolute;bottom:10%;letter-spacing:.35em}
-  .back .emb{width:30%;opacity:.2;filter:grayscale(1)}
+  .back .emb{width:31%}.back .emb svg{display:block;width:100%;height:auto}
   .grain{position:absolute;inset:0;pointer-events:none;opacity:.45;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .15 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
   .sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,#fff0 30%,#fff5 46%,#fff9 50%,#fff5 54%,#fff0 70%);background-size:320% 100%;background-repeat:no-repeat}
   .holo{position:absolute;inset:0;pointer-events:none;opacity:.2;background:linear-gradient(115deg,#ffd9ea,#d9f1ff,#fff4c9,#e6dcff,#d9ffe9,#ffd9ea);background-size:420% 100%}
@@ -61,7 +61,7 @@
   .open .eyes{animation:blink .22s .45s ease-in-out,blink .22s 3.4s ease-in-out}
   @keyframes blink{48%,56%{transform:scaleY(.09)}}
   .meta,.foot{position:absolute;left:7.2%;right:7.2%;display:flex;align-items:center;justify-content:space-between;font:600 2.7cqw Pre,Rubik,Arial;letter-spacing:.2em;text-transform:uppercase}
-  .meta{top:4.4%}.meta svg{width:7.4cqw;height:7.4cqw}
+  .meta{top:4.2%}.meta svg{width:8cqw;height:8cqw}
   .foot{bottom:4.4%;border-top:1px solid #3e272355;padding-top:3cqw}
   .title{position:absolute;top:65.5%;height:13%;line-height:1;display:flex;align-items:center;justify-content:center;gap:.22em;width:100%;font:var(--size)/1 Instr,'Times New Roman',serif;letter-spacing:-.04em;white-space:nowrap}
   .ko{position:absolute;top:79.6%;width:100%;text-align:center;font:400 3.6cqw Pre,PKR,sans-serif;letter-spacing:.5em;text-indent:.5em;opacity:.75}
@@ -142,14 +142,14 @@
     }
     function render(){
       cancel();
-      const size=Math.min(16.5,205/english.length);
+      const size=Math.min(14.4,178/(english.length+1));
       root.innerHTML=`<style>${css}</style><section class="scene enter" style="--ray:${rays[index].replace(/"/g,'&quot;')};--tone:${colors[index]};--size:${size}cqw">
       <div class="wave"></div>
-      <div class="row"><div class="logo"><svg width="24" height="24" viewBox="0 0 100 100" aria-hidden="true"><filter id="sealr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter><g filter="url(#sealr)"><rect x="6" y="6" width="88" height="88" rx="12" fill="#e8503a"/><rect x="13" y="13" width="74" height="74" rx="6" fill="none" stroke="#fff" stroke-width="2.4"/><text x="50" y="47" text-anchor="middle" font-family="Song Myung,serif" font-size="38" fill="#fff">인</text><text x="50" y="82" text-anchor="middle" font-family="Song Myung,serif" font-size="38" fill="#fff">연</text></g></svg>INYEON</div><button class="mini sound"></button></div>
+      <div class="row"><div class="logo">${window.__SEAL||""}INYEON</div><button class="mini sound"></button></div>
       <div class="stage"><div class="lift"><div class="shadow"></div><div class="card">
-      <div class="face back"><img class="emb" src="img/seal19.png" alt=""><span class="mini">INYEON</span><i class="grain"></i><i class="sheen"></i><i class="dim"></i></div>
+      <div class="face back"><i class="emb">${window.__SEAL||""}</i><span class="mini">INYEON</span><i class="grain"></i><i class="sheen"></i><i class="dim"></i></div>
       <div class="face front">
-      <div class="meta"><svg viewBox="0 0 100 100" aria-hidden="true"><filter id="sealr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter><g filter="url(#sealr)"><rect x="6" y="6" width="88" height="88" rx="12" fill="#e8503a"/><rect x="13" y="13" width="74" height="74" rx="6" fill="none" stroke="#fff" stroke-width="2.4"/><text x="50" y="47" text-anchor="middle" font-family="Song Myung,serif" font-size="38" fill="#fff">인</text><text x="50" y="82" text-anchor="middle" font-family="Song Myung,serif" font-size="38" fill="#fff">연</text></g></svg><span>No. ${String(number).padStart(3,'0')} / 060</span></div>
+      <div class="meta">${window.__SEAL||""}<span>No. ${String(number).padStart(3,'0')} / 060</span></div>
       <div class="win"><div class="portrait">${drawing}</div></div>
       <div class="title"><span>${stems[stem]}</span><i>${animals[animal]}</i></div>
       <div class="ko" lang="ko">${korean[stem]+hangul[animal]}</div>
@@ -158,7 +158,7 @@
       <div><div class="row"><button class="replay">↻ &nbsp; Replay</button><button class="primary">Skip</button></div>
       ${options.demo?'<div class="options">'+elements.map((e,i)=>'<button aria-pressed="'+(i===index)+'">'+e+'</button>').join('')+'</div>':''}</div></section>`;
       const svg=root.querySelector('.portrait svg');
-      svg.setAttribute('viewBox','-130 -140 260 240');
+      svg.setAttribute('viewBox','-150 -164 300 280'); // ears, horns and waving hands stay inside the window
 
       const eyes=[...svg.children].filter(node=>['ellipse','circle'].includes(node.localName)&&Math.abs(+node.getAttribute('cx'))>=28&&Math.abs(+node.getAttribute('cx'))<=43&&+node.getAttribute('cy')>=10&&+node.getAttribute('cy')<=36);
       if(eyes.length){

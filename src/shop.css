@@ -14,10 +14,10 @@
 #shop19 .sub{font:400 22px/1.1 var(--disp)!important;letter-spacing:-.02em!important;text-transform:none!important;margin:30px 0 4px;color:var(--k19);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 #shop19 .sub small{font:600 10px Rubik,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 #shop19 .row{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--hair);cursor:pointer;color:var(--k19)}
-#shop19 .row .ic{font-size:22px;width:28px;text-align:center}
+#shop19 .row .ic{flex:none;font-size:22px;width:28px;text-align:center}
 #shop19 .row b{display:block;font:600 15px Rubik,sans-serif}
 #shop19 .row small{display:block;font:400 13px/1.4 Rubik,sans-serif;color:var(--mute);margin-top:2px}
-#shop19 .row .pr,#shop19 .row .ar{margin-left:auto;font:600 12px Rubik,sans-serif;white-space:nowrap;color:var(--k19)}
+#shop19 .row .pr,#shop19 .row .ar{flex:none;margin-left:auto;font:600 12px Rubik,sans-serif;white-space:nowrap;color:var(--k19)}
 #shop19 .row .n{font:400 30px/1 Dok19,serif;color:#d8331f;min-width:28px}
 #mine19{margin-top:6px}
 #ps19,#dn19,#rt19{position:fixed;inset:0;z-index:95;background:rgba(20,20,17,.45);display:flex;align-items:flex-end;justify-content:center}
