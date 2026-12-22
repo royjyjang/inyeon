@@ -61,6 +61,7 @@ body.v20 .band>.wrap{max-width:none!important;margin:30px max(54px,calc(50% - 55
 #tcard{padding:18px 0 0!important}#tcard .pc19{width:340px!important}
 #out>.wrap{margin:30px 10px 0 508px!important;padding:34px 40px 40px!important}
 #out>.wrap.res{margin-top:22px!important}
+#out>#cardOut{margin:0 10px 0 508px!important;padding:26px 24px 2px}
 #out>.wrap:has(#fullD){clear:both;margin-left:10px!important}
 #out>#duoCta{margin-bottom:36px!important}
 #mon{grid-template-columns:repeat(3,1fr)!important;column-gap:44px!important}#mon>:has(button),#mon>button{grid-column:1/-1}
