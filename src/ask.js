@@ -145,7 +145,7 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
  ${list}
  ${OPEN?"":`<div class="price" id="askPrice"><div class="lab">Unlock all ${parts} parts</div><h3>Read the rest of your answer</h3>
   <div class="opt on" data-p="1"><i></i><div><b>This reading</b>All ${parts} parts of this answer</div><span class="p">$0.99</span></div>
-  <div class="opt" data-p="6"><i></i><div><b>6 readings<span class="best">SAVE 16%</span></b>$0.83 each · 5 more questions, or some for friends</div><span class="p">$4.99</span></div>
+  <div class="opt" data-p="6"><i></i><div><b>6 readings<span class="best">SAVE 16%</span></b>$0.83 each · for new questions, or for friends</div><span class="p">$4.99</span></div>
   <p class="plus">Any reading also opens every hidden sign in your chart and all 12 months of 2027.</p>
   <button class="go" id="askBuy" type="button" style="background:#3e2723;color:#fff">Unlock now</button>
   <div id="askThx"></div>
@@ -162,6 +162,7 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
  if(N>0){bb.textContent=`Unlock with 1 reading · ${N} left`;bb.style.background="#b8432f";root.querySelectorAll(".opt").forEach(o=>o.style.display="none")}
 
  root.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{root.querySelectorAll(".opt").forEach(x=>x.classList.toggle("on",x===o))});
+ if(window.IntersectionObserver)new IntersectionObserver(([e])=>{const b=root.querySelector(".sticky");b&&b.classList.toggle("off",e.isIntersecting)},{root,threshold:.3}).observe($("askPrice")); /* one buy button at a time */
  $("askStick").onclick=()=>{track("ask-sticky");$("askPrice").scrollIntoView({behavior:"smooth",block:"center"})};
  $("askBuy").onclick=()=>{const p=root.querySelector(".opt.on").dataset.p;
   if(cred()>0){track("ask-unlock-credit");return unlock(id)}
