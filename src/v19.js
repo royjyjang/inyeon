@@ -14,7 +14,7 @@ var EN=["Great Tree","Climbing Vine","Sun","Candle","Mountain","Garden","Sword",
 var ELS=["Wood","Wood","Fire","Fire","Earth","Earth","Metal","Metal","Water","Water"];
 function rose(){var s='';[0,45,90,135].forEach(function(b){for(var k=0;k<9;k++){var a=b-9+k*2.25;s+='<ellipse rx="'+(60.8+k*1.55).toFixed(2)+'" ry="'+(171.6-k*1.4).toFixed(1)+'" transform="rotate('+a+')"/>'}});return '<svg class="rose" viewBox="-180 -180 360 360" fill="none" stroke="currentColor" stroke-width=".85" aria-hidden="true">'+s+'</svg>'}
 var ROSE=rose();
-// round 인연 mark: one source, the #seal symbol in the page markup
+// 인연 seal: one source, the #seal symbol in the page markup
 var SEAL=window.__SEAL='<svg viewBox="0 0 100 100" aria-hidden="true">'+((document.getElementById("seal")||{}).innerHTML||"")+'</svg>';
 function nameHTML(t){t=String(t||"").replace(/^The /,"");var w=t.split(" ");var last=w.pop();return (w.length?w.join(" ")+" ":"")+"<em>"+last+"</em>"}
 window.__PC=function(r,el,o){var ds=r.ds,b=r.P.day[1];el=el||ELS[ds];

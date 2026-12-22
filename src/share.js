@@ -18,14 +18,14 @@ function mix(a,b,p){var f=function(h){return [1,3,5].map(function(i){return pars
 function lin(x,deg,cx,cy,w,h,stops){var a=deg*Math.PI/180,dx=Math.sin(a),dy=-Math.cos(a),l=(Math.abs(w*dx)+Math.abs(h*dy))/2,g=x.createLinearGradient(cx-dx*l,cy-dy*l,cx+dx*l,cy+dy*l);stops.forEach(function(s){g.addColorStop(s[0],s[1])});return g}
 // letter-spaced label; drawn glyph by glyph because Safari ignores canvas letterSpacing
 function label(x,t,px,py,ls,al){var c=Array.from(t),w=c.map(function(k){return x.measureText(k).width}),W=w.reduce(function(a,b){return a+b},0)+ls*(c.length-1),s=al==="right"?px-W:al==="center"?px-W/2:px;x.textAlign="left";c.forEach(function(k,i){x.fillText(k,s,py);s+=w[i]+ls});return W}
-function seal(x,px,py,k){var d=document.querySelector("#seal path");x.save();x.translate(px,py);x.scale(k,k);x.fillStyle=WINE;x.beginPath();x.arc(50,50,48,0,Math.PI*2);x.fill();if(d){var p=new Path2D(d.getAttribute("d"));x.fillStyle=x.strokeStyle="#fff8ee";x.lineWidth=1.8;x.lineJoin="round";x.fill(p);x.stroke(p)}x.restore()}
+function seal(x,px,py,k){var d=document.querySelector("#seal path");x.save();x.translate(px,py);x.scale(k,k);x.fillStyle=WINE;x.beginPath();x.roundRect(3,3,94,94,15);x.fill();x.strokeStyle="#fff8ee";x.lineWidth=1.9;x.beginPath();x.roundRect(8.5,8.5,83,83,9.5);x.stroke();if(d){var p=new Path2D(d.getAttribute("d"));x.fillStyle="#fff8ee";x.lineWidth=1.5;x.lineJoin="round";x.fill(p);x.stroke(p)}x.restore()}
 async function draw(r){var H=window.__H,el=H.sEl(r.ds),b=r.P.day[1],C=COL[el];
  var fo=window.__FOIL?__FOIL(r.P):null,fi=fo&&__FOILINFO[fo];
  var c=document.createElement("canvas");c.width=1080;c.height=1920;var x=c.getContext("2d");
  try{await Promise.all(["400 48px WM","38px 'Song Myung'","700 19px Rubik","400 140px Instr","italic 400 140px Instr","800 40px Rubik","600 30px Rubik","800 60px PKR"].map(function(f){return document.fonts.load(f)}))}catch(e){}
  x.fillStyle="#efe9df";x.fillRect(0,0,1080,1920);
  // header
- x.textBaseline="alphabetic";seal(x,68,71,.6);x.fillStyle=INK;x.textAlign="left";x.font="400 48px WM, serif";x.fillText("INYEON",140,118);
+ x.textBaseline="alphabetic";seal(x,69,73,.57);x.fillStyle=INK;x.textAlign="left";x.font="400 48px WM, serif";x.fillText("INYEON",140,118);
  x.font="600 24px Rubik, sans-serif";label(x,"KOREAN SAJU",880,112,4,"right");x.textAlign="right";x.font="800 34px PKR, Rubik, sans-serif";x.fillText("인연",1008,114);
  x.fillRect(72,150,936,2);
  // headline
@@ -57,7 +57,7 @@ async function draw(r){var H=window.__H,el=H.sEl(r.ds),b=r.P.day[1],C=COL[el];
  if(S.line2){x.strokeStyle=S.line2;x.lineWidth=2.6;x.beginPath();x.roundRect(L+13,T+22,CW-26,CH-44,35);x.stroke()}
  if(S.sheen){x.save();x.globalCompositeOperation=S.sb||"soft-light";x.globalAlpha=S.sa;x.fillStyle=lin(x,115,0,0,CW*2.6,CH*2.6,S.sheen);x.fillRect(L,T,CW,CH);x.restore()}
  // top row
- seal(x,L+50.4,T+44.6,.518);
+ seal(x,L+50.4,T+46.5,.48);
  if(fi){x.font="700 18.8px Rubik, sans-serif";var tg="✦ "+fi[0].toUpperCase(),tw=Array.from(tg).reduce(function(a,k){return a+x.measureText(k).width+2.3},0)+34;x.fillStyle=lin(x,110,L+118+tw/2,T+70.5,tw,40,S.tag);x.beginPath();x.roundRect(L+118,T+50.8,tw,39.5,20);x.fill();x.fillStyle=S.deep?"#2a1b18":"#141411";label(x,tg,L+118+17,T+77.2,2.3)}
  x.fillStyle=S.text;x.font="600 17.5px Rubik, sans-serif";label(x,"NO. "+String(r.bnum).padStart(3,"0")+" / 060",L+650,T+76.8,3.5,"right");
  x.restore();x.restore();
