@@ -5,7 +5,7 @@
  var nv=navigator.vibrate&&navigator.vibrate.bind(navigator);window.__rawVibrate=nv;
  if(nv){try{navigator.vibrate=function(p){if(Date.now()<muteUntil)return false;return nv(p)}}catch(e){}}
  var oc=null;
- function soundPref(){try{return localStorage.getItem("inyeon-sound")==="on"}catch(e){return false}}
+ function soundPref(){try{return __BOX.get("inyeon-sound")==="on"}catch(e){return false}}
  function close(){if(ctl){try{ctl.destroy()}catch(e){}ctl=null}if(host){host.remove();host=null}muteUntil=0;document.body.style.overflow="";if(oc){window.__confetti=oc;oc=null}}
  function keep(){close();var k=$("rvKeep"),rv=$("reveal");if(k){k.hidden=false;k.click()}else if(rv){rv.hidden=true}}
  document.addEventListener("saju",function(){var rv=$("reveal"),r=window.__R;
@@ -18,7 +18,7 @@
   var snd=soundPref();if(snd)window.InyeonReveal.activateSound();
   try{ctl=window.InyeonReveal.play(host,r,{sound:snd,haptic:true,onKeep:keep});
    host.shadowRoot&&host.shadowRoot.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".logo")){keep();window.__INY_HOME&&window.__INY_HOME()}});
-   host.shadowRoot&&host.shadowRoot.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".sound")){setTimeout(function(){var s=host&&host.shadowRoot.querySelector(".sound");try{localStorage.setItem("inyeon-sound",s&&s.getAttribute("aria-pressed")==="true"?"on":"off")}catch(_){}},0)}});
+   host.shadowRoot&&host.shadowRoot.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".sound")){setTimeout(function(){var s=host&&host.shadowRoot.querySelector(".sound");try{__BOX.set("inyeon-sound",s&&s.getAttribute("aria-pressed")==="true"?"on":"off")}catch(_){}},0)}});
   }catch(err){console.warn(err);close();rv.hidden=false}
  });
  addEventListener("popstate",close);

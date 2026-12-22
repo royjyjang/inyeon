@@ -3,7 +3,7 @@
 (function(){
 const $=i=>document.getElementById(i);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const track=n=>{try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:"click-"+n,title:n,event:true})}catch(e){}};
+const track=n=>window.__HIT&&__HIT(n);
 const tab=g=>{const b=document.querySelector('#tabs [data-g='+g+']');b&&b.click()};
 const ROM=["Gap","Eul","Byeong","Jeong","Mu","Gi","Gyeong","Sin","Im","Gye"];
 const BROM=["ja","chuk","in","myo","jin","sa","o","mi","sin","yu","sul","hae"];
@@ -18,10 +18,10 @@ const LOVE=[["single","Single"],["crush","Have a crush"],["dating","Dating"],["m
 const WORK=[["student","Student"],["job","Working a job"],["own","Building my own thing"],["hunting","Looking for work"],["break","Taking a break"]];
 const EXQ=["Will we get back together?","Should I quit my job this year?","When will I meet my person?","Is 2027 my year for money?"];
 const LIB="inyeon-readings";
-const lib=()=>{try{return JSON.parse(localStorage.getItem(LIB)||"[]")}catch(e){return[]}};
-const saveLib=x=>{try{const L=lib().filter(r=>r.id!==x.id);L.unshift(x);localStorage.setItem(LIB,JSON.stringify(L.slice(0,10)))}catch(e){}};
+const lib=()=>{try{return JSON.parse(__BOX.get(LIB)||"[]")}catch(e){return[]}};
+const saveLib=x=>{try{const L=lib().filter(r=>r.id!==x.id);L.unshift(x);__BOX.set(LIB,JSON.stringify(L.slice(0,10)))}catch(e){}};
 /* who asks: saju reads love and the 10-year cycles differently for women and men, so nobody gets a reading on a guess. null = not told yet */
-const GD=[["f","Woman"],["m","Man"],["x","Rather not say"]],gdNow=()=>{const g=$("gd")?$("gd").value:"x";if(g!=="x")return g;try{return localStorage.getItem("inyeon-gd")}catch(e){return null}};
+const GD=[["f","Woman"],["m","Man"],["x","Rather not say"]],gdNow=()=>{const g=$("gd")?$("gd").value:"x";if(g!=="x")return g;try{return __BOX.get("inyeon-gd")}catch(e){return null}};
 let S={love:null,work:null,q:"",name:"",tb:""},root;
 /* v46 · paid unlock. v50: every sale has its own code, the license key on the Gumroad receipt, and Gumroad itself tells us if it is good.
    codes: gift codes we hand out by email, {sha256(CODE): readings}. keys: [Gumroad product id, readings]. devices: how many phones or browsers one key may open. */
@@ -31,17 +31,17 @@ const SELL=window.__SELL!==false; /* the switch is at the top of index.html */
 const CR="inyeon-credits",UL="inyeon-unlocked";
 /* memory fallback: if storage is blocked (some private modes), a paid unlock still works for this visit */
 const MEM={cr:null,ul:null,codes:null};
-const cred=()=>{try{const v=localStorage.getItem(CR);if(v!=null)return+v||0}catch(e){}return MEM.cr||0};
-const setCred=n=>{MEM.cr=Math.max(0,n);try{localStorage.setItem(CR,String(MEM.cr))}catch(e){}};
-const opened=()=>{try{const v=localStorage.getItem(UL);if(v)return JSON.parse(v)}catch(e){}return MEM.ul||[]};
+const cred=()=>{try{const v=__BOX.get(CR);if(v!=null)return+v||0}catch(e){}return MEM.cr||0};
+const setCred=n=>{MEM.cr=Math.max(0,n);try{__BOX.set(CR,String(MEM.cr))}catch(e){}};
+const opened=()=>{try{const v=__BOX.get(UL);if(v)return JSON.parse(v)}catch(e){}return MEM.ul||[]};
 const isOpen=id=>opened().includes(id)||(MEM.ul||[]).includes(id);
-const markOpen=id=>{const L=opened();if(!L.includes(id))L.push(id);MEM.ul=L.slice(-50);try{localStorage.setItem(UL,JSON.stringify(MEM.ul))}catch(e){}};
+const markOpen=id=>{const L=opened();if(!L.includes(id))L.push(id);MEM.ul=L.slice(-50);try{__BOX.set(UL,JSON.stringify(MEM.ul))}catch(e){}};
 const idOf=(r,z)=>[r.bnum,z.love,z.work,z.q].join("|")+(z.tb?"|@"+z.tb:"");
 const parse=id=>{const m=/\|@(\d{4}-\d{2}-\d{2})$/.exec(id),a=(m?id.slice(0,m.index):id).split("|");return {b:a[0],love:a[1],work:a[2],q:a.slice(3).join("|"),tb:m?m[1]:""}};
 /* readings this person opened before this one, oldest first: read.js never repeats their parts */
 const earlier=(r,id)=>{const L=opened().filter(x=>x.split("|")[0]===String(r.bnum)),i=L.indexOf(id);return (i<0?L:L.slice(0,i)).map(parse)};
 window.__OPENED=r=>opened().some(x=>x.split("|")[0]===String(r.bnum));
-const usedCodes=()=>{try{const v=localStorage.getItem("inyeon-codes");if(v)return JSON.parse(v)}catch(e){}return MEM.codes||[]};
+const usedCodes=()=>{try{const v=__BOX.get("inyeon-codes");if(v)return JSON.parse(v)}catch(e){}return MEM.codes||[]};
 async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 /* ask Gumroad about a license key: how many readings it is worth, or why not (see WHY) */
 async function verify(key){
@@ -58,16 +58,16 @@ async function redeem(c){let key=c.trim().toUpperCase().replace(/\s+/g,""),h="";
  const U=usedCodes();if(h&&U.includes(h))return -1;
  let n=PAY.codes[h]||0;if(!n&&/^[A-Z0-9]{8}(-[A-Z0-9]{8}){3}$/.test(key))n=await verify(key);
  if(n<1){track("ask-code-"+(n?"no"+-n:"bad"));return n}
- U.push(h);MEM.codes=U;try{localStorage.setItem("inyeon-codes",JSON.stringify(U))}catch(e){}setCred(cred()+n);track("ask-code-ok-"+n);return n}
+ U.push(h);MEM.codes=U;try{__BOX.set("inyeon-codes",JSON.stringify(U))}catch(e){}setCred(cred()+n);track("ask-code-ok-"+n);return n}
 /* the reading someone went to pay for. TikTok, Instagram and others open links in their own small browser, where a new tab often does nothing: there we pay in the same tab */
 const INAPP=/Instagram|FBAN|FBAV|musical_ly|Bytedance|TikTok|Snapchat|KAKAOTALK|Line\/|Barcelona/i.test(navigator.userAgent),PEND="inyeon-pending";
-const pend=()=>{try{const v=JSON.parse(localStorage.getItem(PEND)||"null"),r=window.__R;return v&&v.id&&r&&Date.now()-v.t<3*864e5&&!isOpen(v.id)&&v.id.split("|")[0]===String(r.bnum)?v.id:null}catch(e){return null}};
+const pend=()=>{try{const v=JSON.parse(__BOX.get(PEND)||"null"),r=window.__R;return v&&v.id&&r&&Date.now()-v.t<864e5&&!isOpen(v.id)&&v.id.split("|")[0]===String(r.bnum)?v.id:null}catch(e){return null}};
 const recall=id=>{const z=parse(id),x=lib().find(y=>y.id===id)||{};S={love:z.love,work:z.work,q:z.q,name:x.name||"",tb:z.tb}};
-function unlock(id){setCred(cred()-1);markOpen(id);try{localStorage.removeItem(PEND)}catch(e){}report(true);document.dispatchEvent(new Event("inyeon-open"));backBar()}
+function unlock(id){__BOX.keep(true);setCred(cred()-1);markOpen(id);try{__BOX.del(PEND)}catch(e){}report(true);document.dispatchEvent(new Event("inyeon-open"));backBar()}
 function backBar(){let b=$("askBack");const id=pend();if(!id||(root&&!root.hidden)){b&&b.remove();return}if(b)return;
  b=document.createElement("div");b.id="askBack";b.innerHTML=`<button type="button" class="go2"><b>Paid already?</b> Enter your code and open your reading →</button><button type="button" class="x2" aria-label="Dismiss">×</button>`;document.body.appendChild(b);
  b.querySelector(".go2").onclick=()=>{track("ask-back");recall(id);report(true);backBar();const h=$("askHave");if(h){h.click();$("askPrice").scrollIntoView({block:"center"})}};
- b.querySelector(".x2").onclick=()=>{try{localStorage.removeItem(PEND)}catch(e){}b.remove()}}
+ b.querySelector(".x2").onclick=()=>{try{__BOX.del(PEND)}catch(e){}b.remove()}}
 /* "Open my reading" on the receipt carries the code in the link: ?code=... */
 async function fromLink(){const m=/[?&]code=([A-Za-z0-9-]{6,40})/.exec(location.search);if(!m)return;try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
  const n=await redeem(m[1]),id=pend(),say=t=>window.__W&&__W.toast&&__W.toast(t);
@@ -98,7 +98,7 @@ function form(){S.gd=S.gd||gdNow();const r=window.__R,L=lib().filter(x=>String(x
  <div class="q"><div class="lab">4 of 4 · Your question</div><h3>Ask one thing, in your words</h3><textarea id="askQ" maxlength="140" placeholder="e.g. ${EXQ[0]}"></textarea><div class="ex">${EXQ.map(e=>`<button type="button">${e}</button>`).join("")}</div>
  <div style="margin-top:12px"><input type="text" id="askN" maxlength="20" placeholder="Your first name (optional)" autocomplete="given-name" enterkeyhint="go"></div></div>
  <button class="go" id="askGo" type="button" disabled>Read my chart</button>
- <p class="fine">Your birthday stays in this browser. Korean saju for reflection and fun.</p>`);
+ <p class="fine">What you type here never leaves your device. Korean saju for reflection and fun.</p>`);
  root.querySelectorAll(".chips").forEach(c=>c.onclick=e=>{const b=e.target.closest("button");if(!b)return;c.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));S[c.dataset.k]=b.dataset.v;if(c.dataset.k==="love")$("askTb").hidden=S.love==="single"&&!S.tb;navigator.vibrate&&navigator.vibrate(6);ok()});
  root.querySelectorAll(".chips button").forEach(b=>b.classList.toggle("on",S[b.parentNode.dataset.k]===b.dataset.v));$("askQ").value=S.q||"";$("askN").value=S.name||"";
  const q=$("askQ");root.querySelectorAll(".ex button").forEach(b=>b.onclick=()=>{q.value=b.textContent;ok()});q.oninput=ok;
@@ -111,7 +111,7 @@ function form(){S.gd=S.gd||gdNow();const r=window.__R,L=lib().filter(x=>String(x
   track("ask-read");window.__GD(S.gd);
   shell(`<div class="load"><div class="orb"></div><b>Reading your four pillars…</b></div>`);setTimeout(()=>report(false),1300)}}
 /* questions a chart must not answer */
-function stop(g){track("ask-stop-"+g);
+function stop(g){track("ask-stop");
  shell(`<div class="care"><div class="lab">Before anything else</div><h1>${{care:"You matter more than any reading.",safe:"You deserve to be safe.",stop:"This one isn't for a chart."}[g]}</h1>
  ${{care:`<p>What you wrote sounds heavy, and a birth chart is not the right thing for it. Please talk to someone today, even if it feels small or strange to say.</p><p>In the US, call or text <a href="tel:988"><b>988</b></a>, any time. In other countries, <a href="https://findahelpline.com" target="_blank" rel="noopener"><b>findahelpline.com</b></a> lists free lines near you. If you're in danger right now, call your local emergency number.</p>`,
  safe:`<p>If someone is hurting you, please don't wait for a better month. It isn't your fault, and you don't have to decide everything today.</p><p>In the US, the National Domestic Violence Hotline is free and open all day: <a href="tel:18007997233"><b>1-800-799-7233</b></a>, or text START to 88788. In other countries, <a href="https://findahelpline.com" target="_blank" rel="noopener"><b>findahelpline.com</b></a> lists free lines near you. If you're in danger right now, call your local emergency number.</p>`,
@@ -148,7 +148,7 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
   <div class="row hot"><span>Your key month</span><b>${kM}</b></div></div>
  <p class="note">Real calculation from your birthday. The meaning is in the parts below.</p>
  ${prev.length?`<details class="same"><summary>01 and 02 · Who you are and the big picture <small>Same as last time. Tap to read again.</small></summary>${free2}</details>`:free2}
- <div class="cnt">${OPEN?`All ${parts} parts are open. Yours to keep 🤍`:`${T.length} more parts are ready for ${S.name?esc(S.name):"you"} 👇`}</div>
+ <div class="cnt">${OPEN?`All ${parts} parts are open. Yours to keep 🤍<small>Saved on this device only. You can delete it in Me.</small>`:`${T.length} more parts are ready for ${S.name?esc(S.name):"you"} 👇`}</div>
  ${list}
  ${OPEN?"":`<div class="price" id="askPrice"><div class="lab">${SELL?`Unlock all ${parts} parts`:"Opening soon"}</div><h3>${SELL?"Read the rest of your answer":"The full answer opens in a few days"}</h3>
   ${SELL||cred()>0?`<div class="opt on" data-p="1"><i></i><div><b>This reading</b>All ${parts} parts of this answer</div><span class="p">$1.99</span></div>
@@ -157,7 +157,7 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
   <button class="go" id="askBuy" type="button" style="background:#3e2723;color:#fff">Unlock now</button>`:`<p class="plus">The first two parts above are yours already. Follow <b>@inyeon.seoul</b> on TikTok and you'll hear it first.</p>`}
   <div id="askThx"></div>
   <div class="code"><button type="button" id="askHave">I have a code</button><div id="askCodeBox" hidden><input type="text" id="askCode" placeholder="Paste your code" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go"><button type="button" id="askUse">Unlock</button></div></div>
-  ${SELL?`<p class="fine" style="margin-top:10px">Paid safely through Gumroad. Unused readings: full refund within 7 days.</p>`:""}</div>`}
+  ${SELL?`<p class="fine" style="margin-top:10px">Paid safely through Gumroad. Unused readings: full refund within 7 days.<br>Your birthday and question wait on this device while you pay. Gumroad never sees them.</p>`:""}</div>`}
  <button class="go" id="askShare" type="button" style="background:#fff;margin-top:22px">Share my type and question</button>
  <div class="rec"><div class="lab">You might also like</div><h3>Picked for your chart</h3><div id="askRec"></div></div>
  <p class="fine" style="margin-top:30px">INYEON Seoul<br>Korean saju reading for reflection and fun. Not financial, medical or legal advice.<br>Questions? <a href="mailto:inyeon.seoul@gmail.com">inyeon.seoul@gmail.com</a></p>
@@ -173,7 +173,7 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
  if($("askStick"))$("askStick").onclick=()=>{track("ask-sticky");$("askPrice").scrollIntoView({behavior:"smooth",block:"center"})};
  if(bb)bb.onclick=()=>{const p=root.querySelector(".opt.on").dataset.p;
   if(cred()>0){track("ask-unlock-credit");return unlock(id)}
-  track("ask-buy-"+p);try{localStorage.setItem(PEND,JSON.stringify({id,t:Date.now()}))}catch(e){}
+  track("ask-buy-"+p);__BOX.hold();try{__BOX.set(PEND,JSON.stringify({id,t:Date.now()}))}catch(e){}
   const u=p==="6"?PAY.g6:PAY.g1;
   $("askThx").innerHTML=`<div class="thanks"><b>${INAPP?"Opening checkout…":"Checkout opened in a new tab."}</b><br>Your code is on the Gumroad receipt and in your email, under “License key”. Copy it, come back here and paste it below.<br><a href="${u}">Nothing opened? Pay here.</a></div>`;$("askCodeBox").hidden=false;
   if(INAPP)location.href=u;else window.open(u,"_blank","noopener")};
@@ -197,8 +197,8 @@ function rec(r,inAsk){const el=inAsk?$("askRec"):null;if(!el)return;const t=talF
  const items=[
   {ic:`<img src="img/n/${t}_s.webp" alt="">`,bg:"#fbe9c6",b:`${TALN[t]} talisman · opening soon`,why:`Why this one: ${{reunion:"it's for two people who may meet again.",bloom:"it's for two people growing together.",pass:"it's for the day you see your name on the list.",money:"it's for a little more room in your life."}[t]||`it carries ${r.useEl}, the element your chart needs most.`} Drawn with your name in Hangul.`,go:()=>{close();window.__DRAWN&&__DRAWN.sheet?__DRAWN.sheet(t):tab("tal");track("ask-rec-tal")}},
   (S.love==="crush"||S.love==="dating"||S.love==="complicated")?
-  {ic:"💞",bg:"#fde3ec",b:"See how your charts fit · free",why:"Why this one: you told us there's someone. Add their birthday and see your match score.",go:()=>{close();tab("match");track("ask-rec-match")}}:
-  {ic:"💬",bg:"#e6f0ff",b:`Talk to your ${esc(r.btype)} · first answer free`,why:"Why this one: quick questions between readings, answered from your chart.",go:()=>{close();window.__CHAT&&__CHAT();track("ask-rec-chat")}},
+  {ic:"💞",bg:"#fde3ec",b:"See how your charts fit · free",why:"Why this one: you told us there's someone. Add their birthday and see your match score.",go:()=>{close();tab("match");track("ask-rec-2")}}:
+  {ic:"💬",bg:"#e6f0ff",b:`Talk to your ${esc(r.btype)} · first answer free`,why:"Why this one: quick questions between readings, answered from your chart.",go:()=>{close();window.__CHAT&&__CHAT();track("ask-rec-2")}},
   {ic:"📈",bg:"#eaf7ee",b:"Today's Fortune · free every day",why:"Why this one: your score changes daily. Check it before a big day.",go:()=>{close();tab("today");setTimeout(()=>{const s=$("luckS");s&&s.scrollIntoView({behavior:"smooth"})},80);track("ask-rec-today")}}];
  el.innerHTML=items.map((x,i)=>`<div class="rc" data-i="${i}"><div class="ic" style="background:${x.bg}">${x.ic}</div><div><b>${x.b}</b><small class="why">${x.why.replace(/^Why this one:/,"<b>Why this one:</b>")}</small></div></div>`).join("");
  el.querySelectorAll(".rc").forEach(c=>c.onclick=()=>items[+c.dataset.i].go())}
@@ -207,7 +207,7 @@ const jd=(y,m,d)=>{const a=Math.floor((14-m)/12),yy=y+4800-a,mm=m+12*a-3;return 
 function todayTal(){const r=window.__R,s=$("luckS");if(!r||!s)return;const t=new Date(),di=(jd(t.getFullYear(),t.getMonth()+1,t.getDate())+49)%60,el=sEl(di%10),ok=window.__FAV(r,el),id=TALPICK[ok?el:r.useEl];
  let c=$("todayTal");if(!c){c=document.createElement("div");c.id="todayTal";const box=s.querySelector(".box")||s;box.appendChild(c)}
  c.innerHTML=`<img src="img/n/${id}_s.webp" alt="${TALN[id]} preview" style="filter:blur(1.5px)"><div><span class="k">Today's talisman for you</span><b>${TALN[id]}</b><small>Today runs on ${el}${ok?", and that suits your chart. Keep this one close.":`. Your chart needs ${r.useEl} more, so keep this one close.`}</small><button type="button" class="buy hot" style="background:#111;color:#fff">See it with my name · opening soon</button></div>`;
- c.querySelector("button").onclick=()=>{track("today-tal-"+id);window.__DRAWN&&__DRAWN.sheet?__DRAWN.sheet(id):tab("tal")}}
+ c.querySelector("button").onclick=()=>{track("today-tal");window.__DRAWN&&__DRAWN.sheet?__DRAWN.sheet(id):tab("tal")}}
 const SIGNS=["Capricorn","Aquarius","Pisces","Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius"],CUT=[20,19,21,20,21,21,23,23,23,23,22,22];
 function sun(m,d){return d<CUT[m-1]?SIGNS[m-1]:SIGNS[m%12]}
 function goodDays(r){const out=[],t=new Date();for(let k=0;k<45&&out.length<5;k++){const d=new Date(t);d.setDate(t.getDate()+k);
@@ -215,7 +215,7 @@ function goodDays(r){const out=[],t=new Date();for(let k=0;k<45&&out.length<5;k+
  if(sEl(st)===r.useEl&&Math.abs(br-r.P.day[1])!==6)out.push(d)}return out}
 function extras(){const r=window.__R,s=$("luckS");if(!r||!s)return;const box=s.querySelector(".box")||s;
  let z=$("zodLine");if(!z){z=document.createElement("p");z.id="zodLine";z.style.cssText="text-align:center;font:600 13px Rubik,sans-serif;color:#555;margin:6px 0 0";const h=box.querySelector("h2");h?h.after(z):box.prepend(z)}
- const bd=(()=>{try{return JSON.parse(localStorage.getItem("saju-in")||"null").bd}catch(e){return null}})();
+ const bd=(()=>{try{return JSON.parse(__BOX.get("saju-in")||"null").bd}catch(e){return null}})();
  if(bd){const [y,m,d]=bd.split("-").map(Number);const yb=((r.P.year[1])%12+12)%12;z.textContent=`${sun(m,d)} sun · Korean year of the ${ANI[yb]}`}else z.remove();
  let g=$("goodDays");if(!g){g=document.createElement("div");g.id="goodDays";box.appendChild(g)}
  const D=goodDays(r),all=window.__OPENED(r),br=d=>(jd(d.getFullYear(),d.getMonth()+1,d.getDate())+49)%12;

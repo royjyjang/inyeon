@@ -2,7 +2,7 @@
 (function(){
 const $=i=>document.getElementById(i);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const track=n=>{try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:"click-"+n,title:n,event:true})}catch(e){}};
+const track=n=>window.__HIT&&__HIT(n);
 /* by how the two day elements meet: same, you feed them, you shape them, they shape you, they feed you */
 const TAG=[["Mirror pair","Same element, same moves. Easy to love, hard to argue with."],["Care pair","You fuel them. Make sure it flows both ways."],["Spark pair","You steer, they push back. Sparks first, then growth."],["Spark pair","They steer, you push back. Sparks first, then growth."],["Care pair","They fuel you. Say thank you out loud."]];
 const theirs=v=>{const [y,m,d]=v.split("-").map(Number),P=window.__pillars(y,m,d,null,Date.UTC(y,m-1,d,3)),H=window.__H,ds=P.day[0],db=P.day[1];let n=0;for(let i=0;i<60;i++)if(i%10===ds&&i%12===db)n=i+1;

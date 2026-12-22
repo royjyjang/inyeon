@@ -17,7 +17,7 @@ function setup(){const tz=document.getElementById("tz");if(!tz||document.getElem
  const choose=c=>{window.__CITY=c;inp.value=label(c);close();
   if([...tz.options].some(o=>o.value===c.tz))tz.value=c.tz;
   ok.textContent=`✓ Using ${c.n}'s sun time (${c.lon>=0?c.lon.toFixed(1)+"°E":(-c.lon).toFixed(1)+"°W"})`;
-  try{localStorage.setItem("inyeon-city",JSON.stringify(c))}catch(e){}};
+  try{__BOX.set("inyeon-city",JSON.stringify(c))}catch(e){}};
  const paint=()=>{ul.innerHTML=hits.map((c,i)=>`<li role="option" data-i="${i}"${i===act?' class="on" aria-selected="true"':""}><b>${c.n}</b><span>${c.pr?c.pr+", ":""}${c.co}</span></li>`).join("");ul.hidden=!hits.length;inp.setAttribute("aria-expanded",String(!!hits.length))};
  const search=async()=>{const q=fold(inp.value.trim());window.__CITY=null;ok.textContent="";if(q.length<2){hits=[];paint();return}
   const D=await load();if(fold(inp.value.trim())!==q)return;
@@ -29,7 +29,7 @@ function setup(){const tz=document.getElementById("tz");if(!tz||document.getElem
   else if(e.key==="ArrowUp"){act=Math.max(0,act-1);paint();e.preventDefault()}else if(e.key==="Enter"&&act>=0){choose(hits[act]);e.preventDefault()}else if(e.key==="Escape")close()});
  ul.addEventListener("pointerdown",e=>{const li=e.target.closest("li");if(li){e.preventDefault();choose(hits[+li.dataset.i])}});
  inp.addEventListener("blur",()=>setTimeout(close,150));
- try{const c=JSON.parse(localStorage.getItem("inyeon-city")||"null");if(c&&c.n)choose(c)}catch(e){}
+ try{const c=JSON.parse(__BOX.get("inyeon-city")||"null");if(c&&c.n)choose(c)}catch(e){}
  tz.addEventListener("change",()=>{if(window.__CITY&&__CITY.tz!==tz.value){window.__CITY=null;inp.value="";ok.textContent=""}})}
 if(document.readyState=="loading")document.addEventListener("DOMContentLoaded",setup);else setup();
 })();

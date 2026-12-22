@@ -1,0 +1,17 @@
+/* privacy: remember me, delete everything */
+#pv20{margin:0 0 30px;padding:20px 0 22px;border-bottom:1px solid var(--k19)}
+#pv20 h3{font:400 24px/1.1 var(--disp)!important;letter-spacing:-.02em!important;text-transform:none!important;color:var(--k19)!important;margin:0 0 6px}
+#pv20 p{font:400 14px/1.55 Rubik,sans-serif;color:#5b5550;margin:0 0 14px}
+.pvk{position:relative;display:flex!important;gap:12px;align-items:flex-start;text-align:left;cursor:pointer;margin:0;padding:12px 0}
+.pvk input{position:absolute;opacity:0;width:44px;height:26px;min-height:0;margin:0;padding:0}
+.pvk i{flex:none;width:44px;height:26px;border-radius:26px;background:#d8cfc3;position:relative;transition:background .2s;margin-top:1px}
+.pvk i:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(62,39,35,.3)}
+.pvk input:checked+i{background:#791c25}.pvk input:checked+i:after{transform:translateX(18px)}
+.pvk input:focus-visible+i{outline:3px solid #791c25;outline-offset:2px}
+.pvk b{display:block;font:600 15px/1.35 Rubik,sans-serif;color:var(--k19)}
+.pvk small{display:block;font:400 13px/1.45 Rubik,sans-serif;color:#5b5550;margin-top:2px}
+#pvDel{all:unset;cursor:pointer;display:inline-block;font:600 14px/1.3 Rubik,sans-serif!important;color:#791c25!important;border:0!important;border-bottom:1px solid #791c25!important;border-radius:0!important;padding:10px 0 2px!important;min-height:0!important}
+#pvDel:focus-visible{outline:3px solid #791c25;outline-offset:4px}
+#pv20 .pvn{margin:10px 0 0;color:#791c25}
+#pvToday{margin:20px 0 0;padding:14px 0 0;border-top:1px solid #e4dccf}
+#ask .cnt small{display:block;font:400 12.5px/1.5 AP,sans-serif;margin-top:4px}

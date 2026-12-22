@@ -65,7 +65,7 @@ function toHangul(name){const parts=String(name).normalize("NFD").replace(/[\u03
  return parts.map(p=>DICT[p]||rule(p)).join("").slice(0,6)}
 window.__TOHANGUL=toHangul;
 /* ---------- UI ---------- */
-const track=(n)=>{try{window.goatcounter&&goatcounter.count({path:"click-"+n,title:n,event:true})}catch(e){}};
+const track=n=>window.__HIT&&__HIT(n);
 function goTab(g){const b=document.querySelector('#tabs [data-g='+g+']');b&&b.click()}
 function needChart(){if(window.__R)return false;window.__W&&__W.toast("Find your birth type first. It takes 10 seconds.");B.classList.remove("has");goTab("today");setTimeout(()=>{const f=$("f");f&&f.scrollIntoView({behavior:"smooth",block:"center"});const b=document.querySelector("#bdM")||$("bd");b&&b.focus()},200);return true}
 const HOW=`<div class="how19"><h4>What you get</h4><ol>
@@ -95,7 +95,7 @@ function sheet(id){track("talisman-open");if(needChart())return;id=TAL[id]?id:"p
  const upd=()=>{K.textContent=toHangul(N.value.trim())||"—";const t=TAL[cur];$("psW").textContent=t[2];$("psWk").textContent=t[3];$("psI").src=`img/n/${cur}.webp`};
  N.oninput=upd;
  v.querySelectorAll(".pick button").forEach(b=>b.onclick=()=>{v.querySelectorAll(".pick button").forEach(x=>x.classList.toggle("on",x==b));cur=b.dataset.id;track("talisman-pick-"+cur);upd()});
- $("psGo").onclick=()=>{track("talisman-notify-"+cur);try{const a=JSON.parse(localStorage.getItem("inyeon-wait")||"[]");a.push({id:cur,t:Date.now()});localStorage.setItem("inyeon-wait",JSON.stringify(a))}catch(e){}
+ $("psGo").onclick=()=>{track("talisman-notify");try{const a=JSON.parse(__BOX.get("inyeon-wait")||"[]");a.push({id:cur,t:Date.now()});__BOX.set("inyeon-wait",JSON.stringify(a))}catch(e){}
   $("psGo").outerHTML=`<p class="done19">Thank you. Personal talismans open very soon. Keep this page, we’ll show it here first.</p>`};
  upd()}
 /* ---------- build shop ---------- */
@@ -122,7 +122,6 @@ function build(){const s=$("talS");if(!s||$("shop19"))return;const wrap=s.queryS
 if(document.readyState=="loading")document.addEventListener("DOMContentLoaded",build);else build();
 window.__DRAWN={sheet,toHangul};
 /* ---------- v23 intent test: analytics + paid buttons = opening soon ---------- */
-(function(){if(!document.querySelector('script[data-goatcounter]')){const g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.dataset.goatcounter="https://inyeon.goatcounter.com/count";document.head.appendChild(g)}
- let sent=false;document.addEventListener("saju",()=>{if(!sent){sent=true;track("result-shown")}});})();
+(function(){let sent=false;document.addEventListener("saju",()=>{if(!sent){sent=true;track("result-shown")}});})();
 
 })();

@@ -30,7 +30,7 @@ ready(function(){
  // hero copy
  var h=document.querySelector("#top h1");if(h){h.classList.add('bias19');h.innerHTML='<span>Your bias has a</span><span>Korean birth type.</span><span><em>So do you.</em></span>';}
  var l=document.querySelector("#top .lede");if(l)l.innerHTML="60 types. One is yours.<br>Find out which one in 10 seconds. It's free.";
- var sb=document.querySelector("#f button[type=submit]");if(sb&&!document.querySelector(".priv19")){var pv=document.createElement("p");pv.className="priv19";pv.textContent="Your birthday stays on your device.";sb.insertAdjacentElement("afterend",pv)}
+ var sb=document.querySelector("#f button[type=submit]");if(sb&&!document.querySelector(".priv19")){var pv=document.createElement("p");pv.className="priv19";pv.textContent="Your birthday never leaves your device. Close this tab and it's gone.";sb.insertAdjacentElement("afterend",pv)}
  // stage
  var f=$("f");if(f&&!document.querySelector(".v19stage")){var st=document.createElement("div");st.className="v19stage";st.setAttribute("aria-hidden","true");
   st.innerHTML='<div class="who"></div><span class="fig cap19"></span><span class="vert cap19"></span>';
@@ -106,7 +106,7 @@ function open(){var r=window.__R;if(!r||!window.__PC)return;var mine=window.__FO
   return '<div class="row'+(t===mine?' me':'')+'">'+c+'<div class="tx"><b>'+name+(t===mine?'<span class="yt">YOURS</span>':'')+'</b><div class="od">'+odds+'</div><p>'+mean+'</p></div></div>'}).join('');
  window.__FOIL=orig;
  var o=document.createElement('div');o.id='rar19';o.innerHTML='<div class="sh"><button class="x" aria-label="Close">×</button><h3>Card rarities</h3><p class="sub">Your birth chart decides your card, so every rarity is earned, not bought. Rarer cards come from rarer star patterns in a chart.</p>'+rows+'</div>';
- o.addEventListener('click',function(e){if(e.target===o||e.target.closest('.x'))o.remove()});document.body.appendChild(o);try{track&&track('click-rarity')}catch(e){}}
+ o.addEventListener('click',function(e){if(e.target===o||e.target.closest('.x'))o.remove()});document.body.appendChild(o);window.__HIT&&__HIT('rarity')}
 window.__RAR=open;
 document.addEventListener('saju',function(){setTimeout(function(){var n=document.querySelector('#tcard .foilnote');if(n&&!n.querySelector('.rarbtn')){var b=document.createElement('button');b.className='rarbtn';b.textContent='See all 6 rarities';b.onclick=open;n.appendChild(b)}},400)});
 document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#tcard .ftag'))open()});
