@@ -74,7 +74,7 @@ async function fromLink(){const m=/[?&]code=([A-Za-z0-9-]{6,40})/.exec(location.
  if(cred()>0&&id){recall(id);unlock(id);return}
  if(n>0)say(window.__R?`${n>1?n+" readings are":"Your reading is"} ready. Ask your chart anything.`:`${n>1?n+" readings are":"Your reading is"} ready. Enter your birthday first.`);
  else say(WHY(n).replace(/<[^>]+>/g,""))}
-const top=()=>`<div class="top"><span class="mk">INYEON <span>SEOUL</span></span><button class="x" aria-label="Close" type="button">×</button></div>`;
+const top=()=>`<div class="top"><i class="sl">${window.__SEAL||""}</i><span class="mk">INYEON <span>SEOUL</span></span><button class="x" aria-label="Close" type="button">×</button></div>`;
 function shell(html){if(!root||root.hidden)window.__BACK&&__BACK.open(shut);
  if(!root){root=document.createElement("div");root.id="ask";document.body.appendChild(root)}
  root.hidden=false;document.documentElement.style.overflow="hidden";root.innerHTML=`<div class="w">${top()}${html}</div>`;root.scrollTop=0;
@@ -109,7 +109,7 @@ function form(){S.gd=S.gd||gdNow();const r=window.__R,L=lib().filter(x=>String(x
  $("askGo").onclick=()=>{S.q=q.value.trim();S.name=$("askN").value.trim();const g=__READ.guard(S.q);if(g)return stop(g);
   const [m,d,y]=[...root.querySelectorAll(".bd3 select")].map(e=>+e.value);S.tb=!$("askTb").hidden&&m&&d&&y?`${y}-${String(m).padStart(2,"0")}-${String(Math.min(d,new Date(y,m,0).getDate())).padStart(2,"0")}`:"";
   track("ask-read");window.__GD(S.gd);
-  shell(`<div class="load"><div class="orb"></div><b>Reading your four pillars…</b></div>`);setTimeout(()=>report(false),1300)}}
+  shell(`<div class="load"><div class="orb"><i></i><i></i><i></i><i></i></div><b>Reading your four pillars…</b></div>`);setTimeout(()=>report(false),1300)}}
 /* questions a chart must not answer */
 function stop(g){track("ask-stop");
  shell(`<div class="care"><div class="lab">Before anything else</div><h1>${{care:"You matter more than any reading.",safe:"You deserve to be safe.",stop:"This one isn't for a chart."}[g]}</h1>
@@ -130,13 +130,13 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
  /* locked: titles only, and the first sentence of the answer with the result blurred */
  const DOT='<b class="bl" aria-label="hidden">●●●●●●●</b>',hide=t=>t.replace(/<b>.*?<\/b>/g,DOT);
  const tease=b=>{const L=((/<p>(.*?)<\/p>/.exec(b)||[])[1]||"").replace(/([.!?])\s+(?=[A-Z<“])/g,"$1\n").split("\n"),n=t=>t.replace(/<b>.*?<\/b>/g,"").split(/\s+/).filter(Boolean).length,k=n(L[0])<4&&L[1]?2:1;return hide(L.slice(0,k).join(" "))+(L.length>k?" "+DOT+DOT:"")};
- const lock=(x,i)=>{const c=i===T.length-1?" sec2":"",h=`<div class="lab">${String(i+3).padStart(2,"0")} · ${x.l}</div><h2><em>${x.e}</em>${x.t}</h2>`;
+ const lock=(x,i)=>{const c=i===T.length-1?" sec2":"",h=`<div class="lab">${String(i+3).padStart(2,"0")} · ${x.l}</div><h2>${x.t}</h2>`;
   return OPEN?`<div class="sec op${c}">${h}${x.b}</div>`:`<div class="lk${c}">${h}${i?"":`<p class="tz">${tease(x.b)}</p>`}<div class="bars"><i style="width:96%"></i><i style="width:88%"></i><i style="width:64%"></i></div></div>`};
  /* locked list: the question's own parts one by one, the rest as one short list, the secret line last */
- const qn=T.filter(x=>x.l==="Your question").length,rows=T.slice(qn,-1),list=OPEN?T.map(lock).join(""):T.slice(0,qn).map(lock).join("")+`<div class="toc"><div class="lab">Also in this reading</div><h3>${T.some(x=>x.k==="d-road")?"Your whole chart, part by part":"More from your chart"}</h3>${rows.map(x=>`<div class="lk"><em>${x.e}</em><span>${x.t}</span></div>`).join("")}</div>`+lock(T[T.length-1],T.length-1);
+ const qn=T.filter(x=>x.l==="Your question").length,rows=T.slice(qn,-1),list=OPEN?T.map(lock).join(""):T.slice(0,qn).map(lock).join("")+`<div class="toc"><div class="lab">Also in this reading</div><h3>${T.some(x=>x.k==="d-road")?"Your whole chart, part by part":"More from your chart"}</h3>${rows.map((x,i)=>`<div class="lk"><em>${String(qn+i+3).padStart(2,"0")}</em><span>${x.t}</span></div>`).join("")}</div>`+lock(T[T.length-1],T.length-1);
  const parts=T.length+2,free2=`<div class="sec"><div class="lab">01 · Who you are <span class="free">FREE</span></div><h2>${esc(r.btype)}, explained</h2>${p1.map(t=>`<p>${t}</p>`).join("")}</div>
  <div class="sec"><div class="lab">02 · The big picture <span class="free">FREE</span></div><h2>${esc(GX.jong||GX.geok||"Your pattern")}</h2>${p2.map(t=>`<p>${t}</p>`).join("")}</div>`;
- shell(`<div class="ahero"><div class="lab">${PRODUCTS.ask.lab}</div><h1>${S.name?esc(S.name)+", the ":"The "}<i>${esc(r.btype.replace(/^the /i,""))}</i></h1>
+ shell(`<div class="sheet pp-tn"><div class="ahero"><div class="lab">${PRODUCTS.ask.lab}</div><h1>${S.name?esc(S.name)+", the ":"The "}<i>${esc(r.btype.replace(/^the /i,""))}</i></h1>
  <div class="meta"><span>${LOVE.find(x=>x[0]===S.love)[1]}</span><span>${WORK.find(x=>x[0]===S.work)[1]}</span><span>No. ${r.bnum} of 60</span></div></div>
  ${S.q?`<div class="asked"><div class="lab" style="font-style:normal;margin-bottom:4px">You asked</div>“${esc(S.q)}”</div>`:""}
  <div class="ev"><div class="lab" style="color:#6b5f57">What we read first <span class="free">FREE</span></div>
@@ -148,25 +148,25 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
   <div class="row hot"><span>Your key month</span><b>${kM}</b></div></div>
  <p class="note">Real calculation from your birthday. The meaning is in the parts below.</p>
  ${prev.length?`<details class="same"><summary>01 and 02 · Who you are and the big picture <small>Same as last time. Tap to read again.</small></summary>${free2}</details>`:free2}
- <div class="cnt">${OPEN?`All ${parts} parts are open. Yours to keep 🤍<small>Saved on this device only. You can delete it in Me.</small>`:`${T.length} more parts are ready for ${S.name?esc(S.name):"you"} 👇`}</div>
- ${list}
- ${OPEN?"":`<div class="price" id="askPrice"><div class="lab">${SELL?`Unlock all ${parts} parts`:"Opening soon"}</div><h3>${SELL?"Read the rest of your answer":"The full answer opens in a few days"}</h3>
+ <div class="cnt">${OPEN?`All ${parts} parts are open. Yours to keep.<small>Saved on this device only. You can delete it in Me.</small>`:`${T.length} more parts are ready for ${S.name?esc(S.name):"you"}`}</div>
+ ${list}</div>
+ <aside class="side">${OPEN?"":`<div class="price" id="askPrice"><div class="lab">${SELL?`Unlock all ${parts} parts`:"Opening soon"}</div><h3>${SELL?"Read the rest of your answer":"The full answer opens in a few days"}</h3>
   ${SELL||cred()>0?`<div class="opt on" data-p="1"><i></i><div><b>This reading</b>All ${parts} parts of this answer</div><span class="p">$1.99</span></div>
   <div class="opt" data-p="6"><i></i><div><b>6 readings<span class="best">SAVE 58%</span></b>$0.83 each · for new questions, or for friends</div><span class="p">$4.99</span></div>
   <p class="plus">Any reading also opens every hidden sign in your chart and all 12 months of 2027.</p>
-  <button class="go" id="askBuy" type="button" style="background:#3e2723;color:#fff">Unlock now</button>`:`<p class="plus">The first two parts above are yours already. Follow <b>@inyeon.seoul</b> on TikTok and you'll hear it first.</p>`}
+  <button class="go" id="askBuy" type="button">Unlock now</button>`:`<p class="plus">The first two parts above are yours already. Follow <b>@inyeon.seoul</b> on TikTok and you'll hear it first.</p>`}
   <div id="askThx"></div>
   <div class="code"><button type="button" id="askHave">I have a code</button><div id="askCodeBox" hidden><input type="text" id="askCode" placeholder="Paste your code" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go"><button type="button" id="askUse">Unlock</button></div></div>
   ${SELL?`<p class="fine" style="margin-top:10px">Paid safely through Gumroad. Unused readings: full refund within 7 days.<br>Your birthday and question wait on this device while you pay. Gumroad never sees them.</p>`:""}</div>`}
- <button class="go" id="askShare" type="button" style="background:#fff;margin-top:22px">Share my type and question</button>
+ <button class="go" id="askShare" type="button" style="margin-top:22px">Share my type and question</button>
  <div class="rec"><div class="lab">You might also like</div><h3>Picked for your chart</h3><div id="askRec"></div></div>
- <p class="fine" style="margin-top:30px">INYEON Seoul<br>Korean saju reading for reflection and fun. Not financial, medical or legal advice.<br>Questions? <a href="mailto:inyeon.seoul@gmail.com">inyeon.seoul@gmail.com</a></p>
+ <p class="fine" style="margin-top:30px">INYEON Seoul<br>Korean saju reading for reflection and fun. Not financial, medical or legal advice.<br>Questions? <a href="mailto:inyeon.seoul@gmail.com">inyeon.seoul@gmail.com</a></p></aside>
  ${OPEN?"":`${SELL?`<div class="sticky"><button type="button" id="askStick">Unlock all ${parts} parts · $1.99</button></div>`:""}`}`);
  if(OPEN){$("askShare").onclick=shareFn;const m=document.createElement("div");m.className="more2";const n=cred();
   m.innerHTML=`<b>Still wondering about something?</b><p>Ask your chart the next question. ${n?`You have ${n} reading${n>1?"s":""} left.`:"Your first 2 parts are always free."}</p><button type="button" class="go">Ask another question</button>`;
   $("askShare").before(m);m.querySelector("button").onclick=()=>{track("ask-again");S={love:S.love,work:S.work,q:"",name:S.name,tb:S.tb};form()};rec(r,true);return}
  const N=cred(),bb=$("askBuy");
- if(N>0){bb.textContent=`Unlock with 1 reading · ${N} left`;bb.style.background="#b8432f";root.querySelectorAll(".opt").forEach(o=>o.style.display="none")}
+ if(N>0){bb.textContent=`Unlock with 1 reading · ${N} left`;root.querySelectorAll(".opt").forEach(o=>o.style.display="none")}
 
  root.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{root.querySelectorAll(".opt").forEach(x=>x.classList.toggle("on",x===o))});
  if(SELL&&window.IntersectionObserver)new IntersectionObserver(([e])=>{const b=root.querySelector(".sticky");b&&b.classList.toggle("off",e.isIntersecting)},{root,threshold:.3}).observe($("askPrice")); /* one buy button at a time */
@@ -185,7 +185,7 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
  function shareFn(){return shareIt()}
  async function shareIt(){track("ask-share");const url=location.origin+location.pathname+"?ref=ask";const text=`I'm the ${r.btype}, No. ${r.bnum} of 60 Korean birth types. I asked my chart: “${S.q||"what 2027 holds"}”. What's your type?`;
   try{if(navigator.share){await navigator.share({title:"My Korean birth type",text,url});return}}catch(e){return}
-  try{await navigator.clipboard.writeText(text+" "+url);$("askShare").textContent="Copied. Paste it anywhere ✨"}catch(e){}};
+  try{await navigator.clipboard.writeText(text+" "+url);$("askShare").textContent="Copied. Paste it anywhere"}catch(e){}};
  rec(r,true)}
 /* ---------- recommendations (end of every result) ---------- */
 const TALPICK={Wood:"bloom",Fire:"ticket",Earth:"money",Metal:"pass",Water:"peace"};
@@ -195,12 +195,12 @@ function talFor(r){const L=S.love,W=S.work;
  return TALPICK[r.useEl]||"peace"}
 function rec(r,inAsk){const el=inAsk?$("askRec"):null;if(!el)return;const t=talFor(r);
  const items=[
-  {ic:`<img src="img/n/${t}_s.webp" alt="">`,bg:"#fbe9c6",b:`${TALN[t]} talisman · opening soon`,why:`Why this one: ${{reunion:"it's for two people who may meet again.",bloom:"it's for two people growing together.",pass:"it's for the day you see your name on the list.",money:"it's for a little more room in your life."}[t]||`it carries ${r.useEl}, the element your chart needs most.`} Drawn with your name in Hangul.`,go:()=>{close();window.__DRAWN&&__DRAWN.sheet?__DRAWN.sheet(t):tab("tal");track("ask-rec-tal")}},
+  {ic:`<img src="img/n/${t}_s.webp" alt="">`,b:`${TALN[t]} talisman · opening soon`,why:`Why this one: ${{reunion:"it's for two people who may meet again.",bloom:"it's for two people growing together.",pass:"it's for the day you see your name on the list.",money:"it's for a little more room in your life."}[t]||`it carries ${r.useEl}, the element your chart needs most.`} Drawn with your name in Hangul.`,go:()=>{close();window.__DRAWN&&__DRAWN.sheet?__DRAWN.sheet(t):tab("tal");track("ask-rec-tal")}},
   (S.love==="crush"||S.love==="dating"||S.love==="complicated")?
-  {ic:"💞",bg:"#fde3ec",b:"See how your charts fit · free",why:"Why this one: you told us there's someone. Add their birthday and see your match score.",go:()=>{close();tab("match");track("ask-rec-2")}}:
-  {ic:"💬",bg:"#e6f0ff",b:`Talk to your ${esc(r.btype)} · first answer free`,why:"Why this one: quick questions between readings, answered from your chart.",go:()=>{close();window.__CHAT&&__CHAT();track("ask-rec-2")}},
-  {ic:"📈",bg:"#eaf7ee",b:"Today's Fortune · free every day",why:"Why this one: your score changes daily. Check it before a big day.",go:()=>{close();tab("today");setTimeout(()=>{const s=$("luckS");s&&s.scrollIntoView({behavior:"smooth"})},80);track("ask-rec-today")}}];
- el.innerHTML=items.map((x,i)=>`<div class="rc" data-i="${i}"><div class="ic" style="background:${x.bg}">${x.ic}</div><div><b>${x.b}</b><small class="why">${x.why.replace(/^Why this one:/,"<b>Why this one:</b>")}</small></div></div>`).join("");
+  {ic:"",k:"match",b:"See how your charts fit · free",why:"Why this one: you told us there's someone. Add their birthday and see your match score.",go:()=>{close();tab("match");track("ask-rec-2")}}:
+  {ic:"",k:"chat",b:`Talk to your ${esc(r.btype)} · first answer free`,why:"Why this one: quick questions between readings, answered from your chart.",go:()=>{close();window.__CHAT&&__CHAT();track("ask-rec-2")}},
+  {ic:"",k:"today",b:"Today's Fortune · free every day",why:"Why this one: your score changes daily. Check it before a big day.",go:()=>{close();tab("today");setTimeout(()=>{const s=$("luckS");s&&s.scrollIntoView({behavior:"smooth"})},80);track("ask-rec-today")}}];
+ el.innerHTML=items.map((x,i)=>`<div class="rc" data-i="${i}"><div class="ic"${x.k?` data-i="${x.k}"`:""}>${x.ic}</div><div><b>${x.b}</b><small class="why">${x.why.replace(/^Why this one:/,"<b>Why this one:</b>")}</small></div></div>`).join("");
  el.querySelectorAll(".rc").forEach(c=>c.onclick=()=>items[+c.dataset.i].go())}
 /* ---------- entry cards on the free result + today's talisman pick ---------- */
 const jd=(y,m,d)=>{const a=Math.floor((14-m)/12),yy=y+4800-a,mm=m+12*a-3;return d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045};
@@ -219,18 +219,18 @@ function extras(){const r=window.__R,s=$("luckS");if(!r||!s)return;const box=s.q
  if(bd){const [y,m,d]=bd.split("-").map(Number);const yb=((r.P.year[1])%12+12)%12;z.textContent=`${sun(m,d)} sun · Korean year of the ${ANI[yb]}`}else z.remove();
  let g=$("goodDays");if(!g){g=document.createElement("div");g.id="goodDays";box.appendChild(g)}
  const D=goodDays(r),all=window.__OPENED(r),br=d=>(jd(d.getFullYear(),d.getMonth()+1,d.getDate())+49)%12;
- g.innerHTML=`<div class="gdh"><span class="k">Your good days · next 45 days</span>${all?"":'<span class="pf">Partly free</span>'}</div><div class="gdl">${D.map((d,i)=>`<div><b>${d.toLocaleDateString("en-US",{month:"short",day:"numeric"})}</b><small>${d.toLocaleDateString("en-US",{weekday:"short"})}</small>${all||i<2?`<em>good for ${__READ.dayFor(r,br(d))}</em>`:`<em class="lock">🔒</em>`}</div>`).join("")}</div><p class="gdn">Days when your balancing element, ${r.useEl}, rules the day.${all?"":" Any reading opens what each day is best for."}</p>`;
+ g.innerHTML=`<div class="gdh"><span class="k">Your good days · next 45 days</span>${all?"":'<span class="pf">Partly free</span>'}</div><div class="gdl">${D.map((d,i)=>`<div><b>${d.toLocaleDateString("en-US",{month:"short",day:"numeric"})}</b><small>${d.toLocaleDateString("en-US",{weekday:"short"})}</small>${all||i<2?`<em>good for ${__READ.dayFor(r,br(d))}</em>`:`<em class="lock"></em>`}</div>`).join("")}</div><p class="gdn">Days when your balancing element, ${r.useEl}, rules the day.${all?"":" Any reading opens what each day is best for."}</p>`;
  g.onclick=()=>{track("gooddays");open("gooddays")}}
 function entry(){const r=window.__R;if(!r)return;
- const mk=(id,after,src)=>{if(!after||$(id))return;const c=document.createElement("div");c.id=id;c.className="askCta";c.innerHTML=`<span class="ai">🔮</span><div>Ask your chart one question<small>Your first reading has 24 parts, 2 of them free.</small></div><span class="ar">→</span>`;c.onclick=()=>open(src);after.after(c)};
+ const mk=(id,after,src)=>{if(!after||$(id))return;const c=document.createElement("div");c.id=id;c.className="askCta";c.innerHTML=`<span class="ai"></span><div>Ask your chart one question<small>Your first reading has 24 parts, 2 of them free.</small></div><span class="ar">→</span>`;c.onclick=()=>open(src);after.after(c)};
  mk("askCta1",$("chatCta")||$("tcard"),"type");
- const ls=$("luckS");if(ls){const w=ls.querySelector(".wrap")||ls;if(!$("askCta2")){const c=document.createElement("div");c.id="askCta2";c.className="askCta";c.style.margin="14px 0 0";c.innerHTML=`<span class="ai">🔮</span><div>Something on your mind today?<small>Ask your chart. First 2 parts free.</small></div><span class="ar">→</span>`;c.onclick=()=>open("today");w.appendChild(c)}}
+ const ls=$("luckS");if(ls){const w=ls.querySelector(".wrap")||ls;if(!$("askCta2")){const c=document.createElement("div");c.id="askCta2";c.className="askCta";c.style.margin="14px 0 0";c.innerHTML=`<span class="ai"></span><div>Something on your mind today?<small>Ask your chart. First 2 parts free.</small></div><span class="ar">→</span>`;c.onclick=()=>open("today");w.appendChild(c)}}
  todayTal();extras()}
 document.addEventListener("saju",()=>setTimeout(entry,60));document.addEventListener("inyeon-open",()=>setTimeout(extras,0));document.addEventListener("saju",()=>setTimeout(backBar,300));if(window.__R)setTimeout(entry,60);
 if(document.readyState==="complete")setTimeout(fromLink,500);else addEventListener("load",()=>setTimeout(fromLink,500));setTimeout(backBar,900);
 function shopRow(){const h=$("shop19");if(!h||$("askRow"))return;const first=h.querySelector(".row");if(!first)return;
  const b=document.createElement("button");b.className="row";b.id="askRow";b.type="button";
- b.innerHTML=`<span class="ic">🔮</span><span><b>Ask your chart · 24-part reading</b><small>Your question, read from your four pillars. Partly free.</small></span><span class="pr sell">$1.99</span>`;
+ b.innerHTML=`<span class="ic" data-i="ask"></span><span><b>Ask your chart · 24-part reading</b><small>Your question, read from your four pillars. Partly free.</small></span><span class="pr sell">$1.99</span>`;
  b.onclick=()=>{track("shop-ask");open("shop")};first.before(b)}
 if(document.readyState=="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(shopRow,50));else setTimeout(shopRow,50);
 window.__ASK=open;window.__BD=BD;

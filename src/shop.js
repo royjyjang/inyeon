@@ -109,10 +109,10 @@ function build(){const s=$("talS");if(!s||$("shop19"))return;const wrap=s.queryS
  <button class="hero" id="shHero"><div class="art"><img src="img/n/pass.webp" alt=""><span class="smp">Sample</span></div>
   <div class="tx"><small class="eb">Made for you · Opening soon</small><h3>Your wish. Your name.<br><i>Written in Hangul.</i></h3><p>A Korean bujeok with your name in Hangul brush, marks from your four pillars and a certificate that explains it all.</p><span class="cta">See how it works →</span></div></button>
  <h3 class="sub">Read your chart</h3>
- <button class="row" data-a="chat"><span class="ic">💬</span><span><b>Talk to your type</b><small>A quick chat. One free answer a day.</small></span><span class="pr">Free</span></button>
- <button class="row" data-a="y27"><span class="ic">📅</span><span><b>2027, month by month</b><small>Love, money and focus for each month.</small></span><span class="pr">With a reading</span></button>
- <button class="row" data-a="match"><span class="ic">💞</span><span><b>Bias Match</b><small>Your chart and theirs, side by side.</small></span><span class="pr">Free</span></button>
- <button class="row" data-a="duo"><span class="ic">🫶</span><span><b>Duo chat</b><small>Your character meets theirs.</small></span><span class="pr">Free</span></button>
+ <button class="row" data-a="chat"><span class="ic" data-i="chat"></span><span><b>Talk to your type</b><small>A quick chat. One free answer a day.</small></span><span class="pr">Free</span></button>
+ <button class="row" data-a="y27"><span class="ic" data-i="y27"></span><span><b>2027, month by month</b><small>Love, money and focus for each month.</small></span><span class="pr">With a reading</span></button>
+ <button class="row" data-a="match"><span class="ic" data-i="match"></span><span><b>Bias Match</b><small>Your chart and theirs, side by side.</small></span><span class="pr">Free</span></button>
+ <button class="row" data-a="duo"><span class="ic" data-i="duo"></span><span><b>Duo chat</b><small>Your character meets theirs.</small></span><span class="pr">Free</span></button>
  <h3 class="sub">Six talismans <small>made for one person</small></h3>`;
  wrap.prepend(h);const oh=[...wrap.children].find(e=>e.tagName=="H2"&&e!==h.querySelector("h2"));if(oh){oh.style.display="none";const p=oh.nextElementSibling;if(p&&p.tagName=="P")p.style.display="none"}
  $("shHero").onclick=()=>sheet("pass");

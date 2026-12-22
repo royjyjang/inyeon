@@ -1,0 +1,57 @@
+/* paper: the few things the paper look needs beyond styles */
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+function ready(fn){document.readyState!="loading"?fn():document.addEventListener("DOMContentLoaded",fn)}
+ready(function(){
+ // top right: what this is, in plain words
+ var tag=$(".v19tag");if(tag)tag.innerHTML='<button type="button" class="wis">What is saju?</button>';
+ // birthday: which day, and the birth time beside it
+ var l=$(".bd19l"),t=$("#bdT");if(l){l.innerHTML="<small>The day you were actually born</small>";if(t)l.appendChild(t)}
+ var pv=$(".priv19");if(pv)pv.textContent="Free in 10 seconds. Your birthday stays on this device.";
+ // the card held above the table: Rain Snake first, then any of the 60. each one shows the foil its day really carries
+ var who=$(".v19stage .who");if(who&&window.__PC){
+  var ES="Wood Wood Fire Fire Earth Earth Metal Metal Water Water".split(" "),EN=["Great Tree","Climbing Vine","Sun","Candle","Mountain","Garden","Sword","Jewel","Ocean","Rain"],AN="Rat Ox Tiger Rabbit Dragon Snake Horse Goat Monkey Rooster Dog Pig".split(" ");
+  var face=function(n){var ds=n%10,b=n%12,no=[-1,-9];return __PC({ds:ds,P:{year:no,month:no,day:[ds,b],hour:no},bnum:n+1,btype:EN[ds]+" "+AN[b]},ES[ds])};
+  var rest=[];for(var i=0;i<60;i++)if(i!==29)rest.push(i);rest.sort(function(){return Math.random()-.5});
+  // never the same colour twice in a row
+  var q=[29];while(rest.length){var e=ES[q[q.length-1]%10],j=0;while(j<rest.length-1&&ES[rest[j]%10]===e)j++;q.push(rest.splice(j,1)[0])}
+  var k=0,show=function(){who.innerHTML=face(q[k++%60])};window.__STAGE&&__STAGE.stop&&__STAGE.stop();show();
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(function(){if(document.body.classList.contains("has")||document.hidden)return;who.classList.add("out");
+   setTimeout(function(){show();who.classList.add("in");who.classList.remove("out");who.offsetWidth;who.classList.remove("in")},340)},3400)}
+});
+})();
+/* the five days of Today: one red thread over five pins, at the same heights as the numbers */
+(function(){
+var svg=document.getElementById("lkSvg");if(!svg)return;
+var box=document.createElement("div");box.id="ppThr";box.setAttribute("aria-hidden","true");svg.insertAdjacentElement("afterend",box);
+function draw(){
+ var c=[].slice.call(svg.querySelectorAll("circle")),W=box.clientWidth;if(c.length<2||!W)return;
+ var n=c.length,pad=16,step=(W-pad*2)/n,P=c.map(function(e,i){return[pad+step*(i+.5),14+(+e.getAttribute("cy")-8)*1.02]});
+ var A=[[-1,P[0][1]+8]].concat(P,[[W+1,P[n-1][1]-4]]),d="M"+A[0];
+ for(var i=0;i<A.length-1;i++){var a=A[i-1]||A[i],b=A[i],e=A[i+1],f=A[i+2]||e,t=.17;d+="C"+[b[0]+(e[0]-a[0])*t,b[1]+(e[1]-a[1])*t,e[0]-(f[0]-b[0])*t,e[1]-(f[1]-b[1])*t,e[0],e[1]].map(function(v){return v.toFixed(1)})}
+ var s=function(k){return '<path d="'+d+'" fill="none" stroke-linecap="round" '+k+'/>'};
+ box.innerHTML='<svg><g transform="translate(2.6 4.6)">'+s('stroke="#5b1020" stroke-opacity=".10" stroke-width="5.5"')+s('stroke="#5b1020" stroke-opacity=".2" stroke-width="2.6"')+'</g>'+s('stroke="#8b1328" stroke-width="2.7"')+s('stroke="#c8405a" stroke-width="1.5" stroke-dasharray="1.7 2.1"')+s('stroke="#4d0614" stroke-opacity=".5" stroke-width="2.7" stroke-dasharray=".7 3.1" stroke-linecap="butt"')+'</svg>'+P.map(function(p,i){var now=+c[i].getAttribute("r")>5;return '<i'+(now?' class="now"':'')+' style="left:'+p[0].toFixed(1)+'px;top:'+p[1].toFixed(1)+'px"></i>'}).join("")}
+new MutationObserver(draw).observe(svg,{childList:true});addEventListener("resize",draw);
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#tabs,#iconS"))setTimeout(draw,60)});document.addEventListener("saju",function(){setTimeout(draw,60)});draw();
+})();
+/* top right of the start screen: what saju is, on one sheet of paper */
+(function(){
+var P=[["Year","무인"],["Month","경신"],["Day","계사"],["Hour","무오"]],back;
+function open(){
+ if(document.getElementById("ws20"))return;var o=document.createElement("div");o.id="ws20";back=document.activeElement;
+ o.innerHTML='<div class="in" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="wsH"><button type="button" class="x" aria-label="Close">×</button><h3 id="wsH">What is saju?</h3>'+
+ '<p><b>Saju</b> means four pillars: the year, month, day and hour you were born. Each pillar is two letters, so one birthday becomes eight.</p>'+
+ '<div class="fp">'+P.map(function(p,i){return '<div'+(i==2?' class="d"':'')+'><small>'+p[0]+'</small><b lang="ko">'+p[1][0]+'<br>'+p[1][1]+'</b></div>'}).join("")+'</div>'+
+ '<p><b>The day pillar is you.</b> There are 60 of them, and each one has its own card here. This one is the Rain Snake.</p>'+
+ '<p>Koreans look at it before a wedding, a new job or a new year. Think of it as a map of your timing. It doesn\'t decide anything for you.</p>'+
+ '<p><b>Inyeon</b> <span lang="ko">(인연)</span> is the Korean word for the thread that ties two people together.</p>'+
+ '<button type="button" class="go">Find my card</button></div>';
+ var shut=function(){o.remove();document.body.style.overflow="";document.removeEventListener("keydown",esc);back&&back.focus&&back.focus()},close=function(){shut();window.__BACK&&__BACK.close()},esc=function(e){if(e.key==="Escape")close()};
+ o.addEventListener("click",function(e){if(e.target===o||e.target.closest(".x"))close();else if(e.target.closest(".go")){close();var m=document.getElementById("bdM");m&&m.focus()}});
+ document.body.appendChild(o);document.body.style.overflow="hidden";document.addEventListener("keydown",esc);window.__BACK&&__BACK.open(shut);o.querySelector(".in").focus({preventScroll:true});window.__HIT&&__HIT("what-is-saju")}
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".wis"))open()});window.__WIS=open;
+// pictures the next screens need, fetched once the first screen is quiet
+function warm(){["back","btn","slip-c","slip-w","lac","torn-t","cream"].forEach(function(n){var i=new Image();i.src="img/ui/"+n+".webp"})}
+addEventListener("load",function(){setTimeout(warm,900)});
+})();

@@ -39,7 +39,7 @@ ready(function(){
   var order=[];for(var i=0;i<60;i++)order.push(i);order.sort(function(){return Math.random()-.5});
   var k=0;function show(){var n=order[k++%60],ds=n%10,b=n%12,el=ELS[ds];who.innerHTML=window.__PC?__PC({ds:ds,P:{day:[0,b]},bnum:((6*ds-5*b)%60+60)%60+1,btype:EN[ds]+" "+AN[b]},el,{plain:1}):"";fig.innerHTML="No. "+String(n+1).padStart(3,"0")+" &nbsp;·&nbsp; "+EN[ds]+" "+AN[b];vert.innerHTML="";}
   show();var red=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(!red)setInterval(function(){if(document.body.classList.contains("hasR")||document.hidden)return;who.classList.add("out");setTimeout(function(){show();who.classList.remove("out")},350)},2400);
+  var tm=red?0:setInterval(function(){if(document.body.classList.contains("hasR")||document.hidden)return;who.classList.add("out");setTimeout(function(){show();who.classList.remove("out")},350)},2400);window.__STAGE={stop:function(){clearInterval(tm)}};
  }
  // birth ticket
  var row=document.querySelector("#f .row");if(false&&row&&!document.querySelector(".tk19")){var tk=document.createElement("div");tk.className="tk19";row.parentNode.insertBefore(tk,row);
