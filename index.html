@@ -471,7 +471,7 @@ hard:["2027 crowds you with rivals. Protect your money and keep friendships sepa
 <section class="band" data-t="me" id="menu" hidden style="padding-top:0"><div class="wrap"><h2>More for you</h2><div class="menu">
 <div class="m"><span class="tag">Free</span><b>My Birth Type</b><span class="note">Your type card, pillars and five elements.</span></div>
 <div class="m"><span class="tag">Free</span><b>Bias Match</b><span class="note">You and your partner, crush or bias, chart to chart.</span></div>
-<div class="m"><span class="tag">From $0.99</span><b>Ask Your Chart</b><span class="note">One question, a 17-part answer. The first 2 parts are free.</span></div>
+<div class="m"><span class="tag">From $0.99</span><b>Ask Your Chart</b><span class="note">One question, answered from your whole chart. The first 2 parts are free.</span></div>
 <div class="m"><span class="tag">With any reading</span><b>2027, Month by Month</b><span class="note">Twelve months of love, money and focus. February is free.</span></div>
 </div></div></section>
 
@@ -481,7 +481,7 @@ hard:["2027 crowds you with rivals. Protect your money and keep friendships sepa
 <details><summary>Do I need my exact birth time?</summary><p>Not at all. Without it you still get 3 of 4 pillars and your type. If you know it, your chart gets a little fuller.</p></details>
 <details><summary>Solar or lunar birthday?</summary><p>Use the day you were actually born, in the regular calendar, even if your papers say something else. We turn it into the Korean calendar for you.</p></details>
 <details><summary>How exact is the chart?</summary><p>Your pillars come from the real position of the sun, not from a list of dates. We checked our season changes against NASA's planet data for 1900 to 2052, and they match to within a minute. If you add a birth time and city, we also correct it to true sun time.</p></details>
-<details><summary>What do I get when I pay?</summary><p>One reading is a 17-part answer to the question you type, written from your own chart. Five readings cost $4.99, which is $0.99 each, and you can use them for new questions or for a friend. One reading alone is $1.99. Any reading also opens every hidden sign and all 12 months of 2027. Payment runs through Gumroad, your code is on the receipt, and unused readings are refunded within 7 days.</p></details>
+<details><summary>What do I get when I pay?</summary><p>An answer to the question you type, with a 12-month chart and three next steps, and then your full chart: who you are, love, work, money, 2027 and your ten-year road. Your first reading has 24 parts. Later ones have 17, with new topics each time. Five readings cost $4.99, which is $0.99 each, and you can use them for new questions or for a friend. One reading alone is $1.99. Any reading also opens every hidden sign and all 12 months of 2027. Payment runs through Gumroad, your code is on the receipt, and unused readings are refunded within 7 days.</p></details>
 <details><summary>My code doesn't work. Who do I ask?</summary><p>Write to <a href="mailto:inyeon.seoul@gmail.com">inyeon.seoul@gmail.com</a> with your receipt. A person in Seoul reads it.</p></details>
 <details><summary>Do you store my birthday?</summary><p>No. Your chart is calculated on your own device. We only see the email Gumroad shares for an order.</p></details>
 </div></section>
@@ -600,10 +600,10 @@ $("yrText").textContent=YEAR27[window.__FAV({P,useEl},"Fire")?"fav":"hard"][GROU
 const fwd=gd==="x"?true:((P.year[0]%2===0)===(gd==="m"));
 const startAge=Math.max(1,Math.round(termGapDays(utc,fwd)/3));
 const mi60=(()=>{for(let i=0;i<60;i++)if(i%10===P.month[0]&&i%12===P.month[1])return i})();
-const nowY=new Date().getFullYear(),age=nowY-y;
+const nowD=new Date(),nowM=nowD.getMonth()+1,age=nowD.getFullYear()-y-(nowM<m||(nowM===m&&nowD.getDate()<d)?1:0);
 let cur=null;
-$("dy").innerHTML=Array.from({length:8},(_,k)=>{const idx=((mi60+(fwd?1:-1)*(k+1))%60+60)%60,s=idx%10,b=idx%12,a0=startAge+k*10,isNow=age>=a0&&age<a0+10;if(isNow)cur={s,b,a0};return `<div class="${isNow?"now":""}"><small>Age ${a0}</small><div class="hj"><span class="${sEl(s)}">${STEMS[s]}</span><span class="${bEl(b)}">${BR[b]}</span></div><small>${GROUPS[grp(ds,s)]}</small></div>`}).join("");
-window.__DY={cur,startAge,age};$("dyNote").textContent=(gd==="x"?"Gender not set, so cycles run forward by default. ":"")+`Each cycle lasts 10 years, starting at age ${startAge}. Scroll sideways; the outlined one is now.`;
+$("dy").innerHTML=Array.from({length:Math.max(8,Math.floor((age-startAge)/10)+2)},(_,k)=>{const idx=((mi60+(fwd?1:-1)*(k+1))%60+60)%60,s=idx%10,b=idx%12,a0=startAge+k*10,isNow=age>=a0&&age<a0+10;if(isNow)cur={s,b,a0};return `<div class="${isNow?"now":""}"><small>Age ${a0}</small><div class="hj"><span class="${sEl(s)}">${STEMS[s]}</span><span class="${bEl(b)}">${BR[b]}</span></div><small>${GROUPS[grp(ds,s)]}</small></div>`}).join("");
+window.__DY={cur,startAge,age,fwd};$("dyNote").textContent=(gd==="x"?"Gender not set, so cycles run forward by default. ":"")+`Each cycle lasts 10 years, starting at age ${startAge}. Scroll sideways; the outlined one is now.`;
 $("dyNow").textContent=cur?`Right now (age ${cur.a0} to ${cur.a0+9}) you're in a ${GROUPS[grp(ds,cur.s)]} cycle: a decade about ${DYT[GROUPS[grp(ds,cur.s)]]}.`:"";
 const L=LUCK[useEl],mt=MATCH[P.year[1]];
 $("lucky").innerHTML=`<div><b>Lucky color</b><span><i class="sw" style="background:${L[3]}"></i>${L[0]}</span></div><div><b>Lucky numbers</b><span>${L[1]}</span></div><div><b>Lucky direction</b><span>${L[2]}</span></div><div><b>Best-match signs <small>by birth year</small></b><span>${mt.slice(0,2).map(i=>ANI[i]).join(", ")}, ${ANI[mt[2]]}</span></div>`;
@@ -959,7 +959,7 @@ function open2(){chips.innerHTML=CH.map(c=>`<button data-k="${c[0]}">${free()?'<
   if(!free())return wall();A.free=dayKey();save();
   bub(b.textContent.replace(/^(Free|Tomorrow)/,""),1);chips.style.pointerEvents="none";say(ANS[k](),()=>{chips.style.pointerEvents="";open2()})});
  if(!A.greet){A.greet=1;save();say([`${VO[el][0]} i'm ${nm()}, the you inside your chart.`,"tap a question below. your first answer each day is free."])}}
-function wall(){const p=document.createElement("div");p.className="pay";p.innerHTML=`<div>${av().replace('class="av"','class="av"')}<h3>That was today's free answer</h3><p>${nm()} is back tomorrow with another one.<br>Can't wait? Ask your chart one real question and get a 17-part answer.</p><button type="button" class="buy">Ask your chart · from $0.99</button><p style="margin:12px 0 0;font-size:11px">For fun · not advice</p></div>`;p.onclick=e=>{if(e.target===p)p.remove()};p.querySelector("button").onclick=()=>{p.remove();box.hidden=true;window.__ASK&&__ASK("chat")};box.appendChild(p)}
+function wall(){const p=document.createElement("div");p.className="pay";p.innerHTML=`<div>${av().replace('class="av"','class="av"')}<h3>That was today's free answer</h3><p>${nm()} is back tomorrow with another one.<br>Can't wait? Ask your chart one real question and get a full reading.</p><button type="button" class="buy">Ask your chart · from $0.99</button><p style="margin:12px 0 0;font-size:11px">For fun · not advice</p></div>`;p.onclick=e=>{if(e.target===p)p.remove()};p.querySelector("button").onclick=()=>{p.remove();box.hidden=true;window.__ASK&&__ASK("chat")};box.appendChild(p)}
 function openChat(){R=window.__R;if(!R)return;el=R.el;me=EL.indexOf(el);
  box=$("chat");if(!box){box=document.createElement("div");box.id="chat";document.body.appendChild(box)}
  box.hidden=false;box.innerHTML=`<div class="hd">${av()}<div><b>${R.btype}</b><small>character chat · for fun</small></div><button class="x" aria-label="Close">×</button></div><div class="bar" hidden><span></span><span></span></div><div class="log"></div><div class="chips"></div>`;
@@ -1615,7 +1615,7 @@ button.buy.hot *{color:#fbf8f2!important}
 #ask .lk.sec2{background:linear-gradient(135deg,#3e2723,#5b3a2e);color:#fff;border-radius:18px;padding:18px 18px;margin:18px 0 0;border:0}
 #ask .lk.sec2 .lab{color:#ffd27a}
 #ask .lk.sec2 h2{color:#fff}
-#ask .lk.sec2:after{filter:invert(1)}
+#ask .lk.sec2:after{filter:invert(1);right:16px}
 #ask .lk.sec2 .bars i{background:linear-gradient(90deg,#ffffff26,#ffffff12)}
 #ask .cnt{text-align:center;font:600 13px AP,sans-serif;color:var(--sub);margin:22px 0 10px}
 #ask .price{background:#fff;border:1.5px solid #3e2723;border-radius:22px;padding:18px;margin:8px 0 0}
@@ -1715,6 +1715,34 @@ button.buy.hot *{color:#fbf8f2!important}
 #askBack .go2 b{display:block;font-weight:600}
 #askBack .x2{background:none;border:0;color:inherit;font-size:22px;line-height:1;width:44px;height:44px;cursor:pointer;opacity:.8}
 #ask .thanks a{color:#791c25;font-weight:600}
+/* long parts: 12-month chart, three steps, ten-year road */
+#ask .mon12{margin:18px 0 6px;padding:16px 14px 12px;background:#fff;border:1px solid var(--line);border-radius:16px}
+#ask .mon12 .cap{margin:0 0 12px;font-size:13px;font-weight:600;color:#3e2723}
+#ask .mon12 .b,#ask .road{display:flex;gap:5px}
+#ask .mon12 .b span,#ask .road span{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+#ask .mon12 .b span:before,#ask .road span:before{content:"";flex:1}
+#ask .mon12 .b span{height:105px}#ask .road span{height:105px}
+#ask .mon12 .b i,#ask .road i{width:100%;height:calc(var(--h)*.78);border-radius:5px 5px 2px 2px;background:#e3d8ca;flex:none}
+#ask .mon12 small,#ask .road small{font-size:12px;line-height:14px;color:var(--sub);flex:none}
+#ask .mon12 .hi i,#ask .mon12 .key i.hi,#ask .road .hi i{background:#791c25}
+#ask .mon12 .hi small,#ask .road .hi small{color:#791c25;font-weight:700}
+#ask .mon12 .lo i,#ask .mon12 .key i.lo{background:#fff;box-shadow:inset 0 0 0 1.5px #a89a8b}
+#ask .mon12 .key{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:12px 0 0;font-size:13px;line-height:1.4;color:var(--sub)}
+#ask .mon12 .key i{width:11px;height:11px;border-radius:3px;flex:none}#ask .mon12 .key i.lo{margin-left:8px}
+#ask .plan{list-style:none;margin:16px 0;padding:0;border-top:1px solid var(--line)}
+#ask .plan li{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.55}
+#ask .plan b{flex:0 0 92px;font-size:13.5px;line-height:1.75;color:#791c25}
+#ask .plan span{flex:1}
+#ask .road{margin:14px 0}
+#ask .road .now i{background:#3e2723}#ask .road .now small{color:#3e2723;font-weight:700}
+#ask .src{font-size:13.5px;color:var(--sub)}
+/* locked: everything after the question is one short list */
+#ask .toc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 16px 4px;margin:22px 0 0}
+#ask .toc h3{font:500 21px/1.3 AF,serif;margin:4px 0 6px}
+#ask .toc .lk{display:flex;gap:9px;padding:11px 28px 11px 0;font-size:15.5px;line-height:1.45}
+#ask .toc .lk:last-child{border:0}
+#ask .toc .lk em{font-style:normal;flex:0 0 24px}
+#ask .toc .lk:after{top:14px;right:0;width:15px;height:15px}
 
 /* ===== v48 · Match tab ===== */
 .mt{padding:28px 0 8px}
@@ -2327,8 +2355,260 @@ window.__DRAWN={sheet,toHangul};
  window.__REV24={close:close};
 })();
 
+/* v49 · The long parts of a reading. src/read.js calls these with x (everything known about one chart) and K (its small helpers).
+   __DEEP.picture(month branch, day stem): the free first part, one picture for each day stem in each season.
+   __DEEP.parts: long parts, each given once per person. Seven come with the first reading; __DEEP.ROOT names the one that explains a kind of question.
+   __DEEP.plan[kind]: three steps under every answer.   __DEEP.strip(): the next 12 months for this question.   */
+(function(){
+const SEASON=b=>[2,3,4].includes(b)?0:[5,6,7].includes(b)?1:[8,9,10].includes(b)?2:3;
+const WHEN=b=>`${["early","mid","late"][(b+10)%3]}${(b+10)%3===1?"-":" "}${["spring","summer","autumn","winter"][SEASON(b)]}`;
+/* day stem x season of birth (spring, summer, autumn, winter) */
+const PIC=[
+["a tall tree in spring. The sap is up and every branch wants to go somewhere at once. You start a lot of things, and standing still feels almost painful to you. Your growth is real. It needs someone to prune it now and then, and that someone is you.",
+ "a tall tree in full summer. Everyone comes to sit in your shade: friends, family, people you barely know. You look like you never run out. But a tree in the heat drinks more than it shows, and you often give away water you needed yourself.",
+ "a tall tree in autumn. The easy green is gone and what's left is strong wood, the kind people build houses with. You were useful early in life. You learned to let go faster than other people your age, and it made you look calmer than you feel.",
+ "a tall tree in the snow. From outside it looks like nothing is happening. Inside, the roots are working. You've had long stretches when nobody saw your effort, maybe not even you. A tree that has stood through winter doesn't fall over in a normal storm."],
+["a vine in spring, with something to climb on every side. You make friends quickly, you learn by trying, and you find a way around walls that stop louder people. The risk is growing in ten directions. Pick one wall and cover it.",
+ "a vine in bloom, and people stopping to look. You're charming without trying, and you know how to make a place feel nice. But heat makes a vine thirsty. After a week of being nice to everyone, you need a day of being nice to no one.",
+ "a vine in the autumn wind. You've learned to hold on tight. People think you're soft because you bend, and they haven't noticed that you're still here after the things that broke stronger people. Bending was never the weak part.",
+ "a vine under snow. You look fragile, and you've heard that more than once. But vines don't die in winter. They wait close to the wall. You can live on very little for a while, and then surprise everyone in spring."],
+["the spring sun, the one people have been waiting for. Things grow when you walk in: moods, ideas, other people's courage. You're at your best when you're cheering someone on. Check now and then that the one you're warming is turning toward you, too.",
+ "the sun at noon. Nobody can miss you. You do things at full power, love, work and arguments, and you expect the same back. People need you, and some days they need shade from you. Learning to be the evening sun is your life skill.",
+ "the autumn sun, warm, golden and a little sad. You care about what's worth keeping, and you notice when something is about to end. People tell you their real stories because your light doesn't burn. Don't spend all of it before evening.",
+ "the winter sun. Everyone wants you, and there are only a few hours of you a day. When you show up, it matters. Maybe you once felt your warmth wasn't enough to melt something. It wasn't you. It was January."],
+["a candle in the spring wind. There's plenty to burn, so ideas catch quickly, and the same wind that feeds you can blow you out. You do your best work in a small room, with a few people who protect the flame.",
+ "a candle on a bright summer day. Your light is real, but in full sun people don't always see it, and you've sometimes wondered if you matter. Wait for evening. You're the one people look for when the big lights go off.",
+ "a candle on an autumn night, the time candles are made for. You make a room feel safe, and you see small things others miss. People open up to you. You also burn down faster than you admit, so keep the last hour of the day for yourself.",
+ "a candle in the middle of winter. One small flame, and everyone in the room is sitting around it. You've often been the warm one in a cold place. It's a beautiful role and a tiring one. You're allowed to ask someone else to bring the wood."],
+["a mountain in spring. Roots push through you, everything wants a piece of you, and you let it. People use your time because you never look busy. You don't have to move to say no. A mountain says no by staying where it is.",
+ "a mountain in summer, hot and dry on top and full of life underneath. You carry a lot and you're proud of it. What people don't see is how rarely you cool down. A little rain, a little rest, and you turn green again in a week.",
+ "a mountain in autumn, when the air is clear and people climb up for the view. You give good advice, and you've given a lot of it. Your own gold is inside, and you tend to mention it last. Mention it earlier.",
+ "a mountain in the snow, quiet and white. People respect you before they know you, and some never come close enough to find the spring still running inside. Leave a path open. A small one is enough."],
+["a garden in spring, when everyone wants to plant something in you: their ideas, their problems, their plans. You make things grow, and you're good at it. Keep one corner for seeds that are only yours.",
+ "a garden in high summer, warm and full. You feed people, sometimes with food and sometimes with time. Soil that gives all summer gets dry, and dry soil cracks without a sound. If small things have been annoying you, that's what it is.",
+ "a garden at harvest. You know what works because you've tried it, and you don't like waste. Other people dream. You ask what it costs and who's cooking. That practical eye is a gift. Let yourself want one thing that isn't practical.",
+ "a garden under frost. People walk past and think nothing is there. You know better. You keep seeds for years: old plans, old names, old hurts. One of those seeds is ready now. Some of the others can go."],
+["a sword in a field of flowers. Everything around you is soft, and you cut faster than you mean to. One honest sentence of yours has changed a whole evening before. You don't need to be less honest. You need to choose the moment.",
+ "a sword still in the fire. The heat has been on you for a while: rules, pressure, people expecting a lot. It's uncomfortable, and it's also how good steel is made. You're tougher than you were three years ago. Step out of the fire sometimes. Steel needs that, too.",
+ "a sword in autumn, the season of metal. This is you at full strength: clear, loyal, hard to fool. When you believe in something, you don't need company. The danger is that a sharp blade looks for something to cut. Choose the target before your mood does.",
+ "a sword in cold water. It made you bright, quick and a little lonely. You think clearly when others panic. But cold metal is hard to hold, and people sometimes let go before they know you. Warm hands matter more to you than clever ones."],
+["a small jewel in a spring field. The flowers get the attention and you get missed at first. The people who do find you don't forget it. You've learned to be patient about being noticed, and you don't trust people who shout.",
+ "a jewel in the summer sun. You shine, and you also get hot. People notice how you look before they ask how you feel, so you've had to hold yourself together in front of them. What you need is shade, and someone who doesn't need you to sparkle.",
+ "a jewel in autumn, clear and finished, when metal is at its best. You know your worth, and you can spot quality from across the room. The hard part is people who can't. You keep explaining yourself to them. You can stop.",
+ "a jewel washed by cold water, clean and very bright. Your mind is quick and your words can be, too. You see what's wrong first. The people who last with you are the ones who understand that you only polish what you love."],
+["the sea in spring, when everything drinks from it. You have enough ideas for five people, and five people use them. You slip into other people's plans easily. Once a month, look at where the water went, and ask if any of it came back.",
+ "the sea in summer, the place everyone runs to. You make people feel lighter. Nobody asks what it's like to be the beach in August. The busy days take more from you than you notice, and you come back at night, when it's quiet.",
+ "the sea in autumn, cool, clear and deep. Your mind is at its best here: you see patterns, you plan far, you remember. You also see the end of things early, and that can spoil the middle. Stay for the middle.",
+ "the sea in winter, dark, wide and strong. Nothing about you is small: your plans, your moods, your loyalty. People admire it from the shore. A sea this big needs a harbor more than it needs more water. Pick one place or one person to come back to."],
+["spring rain, the kind farmers wait for. You make things start. You're the one who sends the message, the link, the kind word, and then someone else gets the flower. Stay next time, and watch it open.",
+ "rain in the hottest week of the year. Everyone is glad you came. You notice who's tired, who's upset, who hasn't eaten. But light rain dries quickly in that heat. When you feel empty by evening, it isn't weakness. It's weather.",
+ "autumn rain, clear and thoughtful. You feel the change in people before they do, and you like a window between you and the noise. Long rain can make anyone heavy. Keep something in your week that makes you laugh out loud.",
+ "winter rain, close to snow. Quiet, clean, easy to miss and impossible to hold. People find you calm. Inside, you're moving all the time. What you need is warmth that stays, not warmth that visits."]];
+const picture=(mb,ds)=>`Now add the season. On the Korean calendar you were born in ${WHEN(mb)}, so picture ${PIC[ds][SEASON(mb)]}`;
+
+/* ---------- the letters: most, none, and what wakes the chart up ---------- */
+const MOST={Wood:"you start things, you grow by meeting people, and you hate the words “not yet.” Others feel pulled forward by you. The shadow side: you're already on the next branch when they finally catch up.",
+ Fire:"feelings arrive fast and show on your face. You warm up a room, and you can also heat up an argument. The shadow side: when you stop caring, people feel the cold right away.",
+ Earth:"you hold on: to people, to plans, to the old sweater. You're the one who remembers and the one who stays. The shadow side: you keep some things long after they've stopped keeping you.",
+ Metal:"you judge quickly, and you're usually right. You like things clean: words, endings, kitchens. The shadow side: people hide their mistakes from you, and then you're the last to know.",
+ Water:"you think around every corner, even when the road is straight. You understand people and you adapt. The shadow side: by the time you've seen all the options, someone else has picked one."};
+const NONE={Wood:"There's no Wood at all. Starting is the hard part for you. Once somebody has opened the door, you walk through it just fine, so stop waiting for the mood and borrow someone else's push.",
+ Fire:"There's no Fire at all. You feel a lot and people can't see it. They ask if you're okay on days when you're happy. Say the good things out loud, because nobody can read them on your face.",
+ Earth:"There's no Earth at all. You can feel like a guest, even in your own home. Small routines look boring to you, and they're exactly what holds you: the same breakfast, the same walk, the same seat.",
+ Metal:"There's no Metal at all. Ending things is hard: chats, jobs, arguments, the last page of a book. You keep people in your life because you never found the right sentence. A short one is enough.",
+ Water:"There's no Water at all. Rest doesn't come to you by itself. You run until something stops you. Put quiet time in your calendar like a meeting, and don't cancel it for someone who asked late."};
+const ALL="All five elements are in your chart. That's useful: you can talk to almost anyone, and you rarely fall apart completely. It also confuses people. They never know which version of you they'll get, and some days you don't either.";
+const WAKE={Wood:"something green that moves. When it's around, you make plans again. When it isn't, every day looks like the one before.",
+ Fire:"light and heat. When it's around, you talk, you laugh, you get noticed. When it isn't, you start to think you're boring. You're not boring. You're cold.",
+ Earth:"solid ground. When it's around, you sleep well and finish things. When it isn't, everything feels like it could change by Friday.",
+ Metal:"a clear edge. When it's around, you know what you want and you say it. When it isn't, you keep ten doors half open.",
+ Water:"coolness and depth. When it's around, you think clearly and forgive quickly. When it isn't, you run hot and decide too fast."};
+
+/* ---------- outside and inside: ten gods of the birth month stem and of the birth day branch ---------- */
+const OUT=["easy and equal. You don't act above anyone, you split the bill, you talk like you've known them for years. They relax. They also assume you don't need anything.",
+ "someone with a motor. You join in, you compete a little, you pay for the table and then wonder why. People like your speed. Some of them feel a race starting.",
+ "comfortable. You know where the good food is, you don't rush anyone, and you're good with your hands or with words. People want to sit next to you.",
+ "sharp and funny. You say what others only think, and you say it well. People remember you. The ones in charge remember you a little too well.",
+ "open and generous. You know a lot of people, you say “let's do it,” and you mean it that day. They think you're richer, or braver, than you feel.",
+ "sensible. You're on time, you read the details, you know what things cost. People hand you the keys, the budget and the group tickets.",
+ "strong, even a little hard. You look like someone who has handled worse. So people bring you their emergencies and forget to ask about yours.",
+ "proper. Polite, prepared, the one parents like. People trust you fast. They'd be surprised by what you say in the group chat.",
+ "hard to read. You look at things from the side, you like what few people like, and you don't fill silence. People get curious. Some give up too early.",
+ "kind and thoughtful. You listen, you know things, you don't push. People tell you their life story in an hour, and you go home full of it."];
+const INS=["who needs their own key, their own money and their own hour. You love people best when nobody is holding your sleeve.",
+ "who hates to lose, most of all to themselves. You go over it again in the shower. The people you love get the best and the worst of that drive.",
+ "soft. You want good food, a quiet evening and a person who isn't in a hurry. When you're tired, you don't get angry. You get slow.",
+ "whose feelings are much bigger than the jokes. You talk fast when you're hurt, and the sentence you regret is usually the first one.",
+ "restless. You're happiest with a trip, a plan or a deal in the air, and a calm month makes you suspicious. You give big presents and forget small dates.",
+ "careful. You count, you check, you keep receipts, also the emotional ones. You show love by taking care of boring things, and you'd like somebody to notice.",
+ "who is much harder on themselves than on anyone else. You sleep with one eye open. When somebody finally says “I've got this,” you don't quite believe it.",
+ "who needs to be proud of their life. A broken promise bothers you for days, even a small one, even your own. You'd like one place where you can be messy.",
+ "with a whole private world: theories, songs, strange interests, a dream you've told nobody. You need doors that close. It isn't distance. It's where you charge.",
+ "who wants to be looked after a little. A blanket, a soup, a “did you get home okay?” You ask for it by saying you're fine."];
+
+/* ---------- the three years before last: something the reader can check ---------- */
+const LOOK=[
+ ["people carried you: friends, siblings or teammates. You met at least one person you still think about, and you stood up for yourself more than the year before.","people cost you something: time, money or trust. A friendship changed shape, or someone took the place you thought was yours."],
+ ["you showed more of yourself. Something you made, said or posted got a reaction, and you felt lighter for it.","you gave out more than you got back. A lot of talking, helping and performing, and by December you were tired in a way sleep didn't fix."],
+ ["money or chances moved. A new income, a good deal, someone interesting. You said yes more often, and it mostly paid.","money came and went. You paid for things you hadn't planned, or you wanted something that was always one step ahead."],
+ ["you took on more, and it suited you: a new role, an exam, a title, someone serious. People started to treat you as older.","there was pressure. Rules, deadlines, someone above you, worry about how it all looked. You got through it, and nobody said well done. So: well done."],
+ ["you learned something, or someone looked after you. A teacher, a parent, a course, a few quiet months that put you back together.","you thought too much and moved too little. Plans stayed plans. Someone's good advice kept you in place longer than you wanted."]];
+
+/* ---------- the two strongest forces, as a pair (Peers 0, Expression 1, Wealth 2, Power 3, Resource 4) ---------- */
+const PAIR={
+ "01":"You have energy, and you have a way to let it out. This is the chart of someone who gets good by doing it in public, again and again. You don't need a better idea. You need more hours of showing the one you have. Money comes after people know your name.",
+ "02":"Strong hands, and something valuable on the table. You're good at getting things, and people around you are good at getting them from you. You earn best with clear shares: who owns what, who gets how much, on paper. With that, you go far with friends. Without it, you can lose the money and the friend.",
+ "03":"A strong will, and strong rules against it. You've spent a lot of time between “I'll do it my way” and “they expect me to.” Strangely, that's what makes you steady under pressure. You do best with a hard goal and a boss who leaves you alone.",
+ "04":"A lot comes in: knowledge, support, your own strength. Not enough goes out. You prepare more than you show, and you've watched less careful people get there first. Your engine starts when you make something and hand it over, finished or not.",
+ "12":"In Korea this is a famous pair: skill that turns into money. What you make or say has a price, and people pay it. Output matters more for you than luck. One good thing, offered often, beats ten ideas. Rest is part of the machine, so plan it.",
+ "13":"A free mouth and a strict frame, in one person. You see what's wrong with the system and you're good enough to fix it. So rules annoy you, and bosses need you. Pick places where results count more than manners. Say it once, say it well, then show it.",
+ "14":"You take in a lot and you give out a lot: the teacher, the writer, the friend who explains it best. This pair makes hard ideas easy to understand. Your trap is changing it one more time. Someone needed the version you had last week.",
+ "23":"You understand money and you understand responsibility, so people give you both. It's the chart of managers, owners and the friend who books everything. It's also heavy. Fewer, bigger things suit you better than being needed everywhere.",
+ "24":"One hand on what pays, one hand on what's true. You want to earn, and you want it to mean something, and the two keep interrupting each other. Do them in order: learn it properly first, then sell it. People like you get paid well for knowing one thing deeply.",
+ "34":"The classic Korean reading for this pair: pressure that turns into skill. Hard years teach you more than easy ones. You do well with exams, titles, teachers and long roads. Don't look for a job with no stress. Look for one where the stress teaches you something."};
+
+/* ---------- the force behind the question: how much of it this chart has (0, 1, 2, 3 or more), then whether it helps ---------- */
+const N=["none","one","two","three","four","five","six"];
+const ROOTS={
+ "d-job":{g:3,e:"🏛️",t:"What work is in your chart",a:el=>`In saju, a job with a title is Power, and in your chart that's ${el}.`,
+  n:["You have none of it. You can work hard for anyone, but you never really believed in bosses. You do best where results speak and nobody counts your hours. A bigger title won't change how a job feels to you. More freedom will.",
+   "You have one letter of it, and one is the classic number: one job, one boss, one promise at a time. You take it seriously and people see that. Give you two roles, or two people with orders, and you lose sleep.",
+   "You have two letters of it. You're responsible almost by reflex, and work finds you even on holiday. People promote you because you don't drop things. Your question is rarely “can I do it?” It's “why is it always me?”",
+   c=>`You have ${c} letters of it. That's a lot of weight on one person. You've lived with orders, deadlines or eyes on you for a long time, and you became strong there. You can also mistake pressure for meaning. A calmer job can be the bigger one.`],
+  y:"Power helps your chart. A clear role makes you better, so don't pick a job only because it's loose and easy.",z:"Power costs your chart energy, so a job has to give something back: learning, good people, or evenings that are really yours."},
+ "d-voice":{g:1,e:"🎤",t:"What talent is in your chart",a:el=>`In saju, showing what's inside you is Expression, and in your chart that's ${el}.`,
+  n:["You have none of it. You think it, you feel it, and then you wait for someone to ask. People are surprised when they finally see what you can do. So borrow a stage: a partner, a deadline, a group that expects you on Tuesday.",
+   "You have one letter of it. It's a real talent, small and clean, and it comes out best in one form. Don't try three things in the same month. Choose the one that makes you forget lunch.",
+   "You have two letters of it. Making and telling come naturally to you, and people feel lighter around your work. You get bored once it's good, so write down what worked before you run to the next thing.",
+   c=>`You have ${c} letters of it. It pours out of you: words, ideas, opinions, food. You can live from it. Having something to say was never the problem. Rest is, and so is finishing.`],
+  y:"Expression balances your chart. Showing your work is how you recover, not only how you get noticed.",z:"Expression uses up your chart's energy, so show less and show it better. Keep a quiet day after every big day."},
+ "d-learn":{g:4,e:"📖",t:"What learning is in your chart",a:el=>`In saju, learning is Resource, and in your chart that's ${el}.`,
+  n:["You have none of it. You don't learn from books first. You learn by doing it wrong, twice, and then never again. So study with your hands: teach it to a friend, do old tests, say it out loud.",
+   "You have one letter of it. You learn well from one good teacher and badly from five. Find the person or the book that makes sense to you, and stay with it to the end.",
+   "You have two letters of it. You understand quickly, and you like to understand everything before you start. That's your strength and your delay. Begin before it's clear.",
+   c=>`You have ${c} letters of it. You could study forever, and some days it looks like that's the plan. You know more than you think. What you need now is fewer books and one date on the calendar.`],
+  y:"Resource helps your chart, so study gives you calm, not only grades.",z:"Your chart already has plenty coming in, so spend half your study time on practice, out loud or on paper."},
+ "d-people":{g:0,e:"👭",t:"What friends are in your chart",a:el=>`In saju, friends are Peers, and they share your own element, ${el}.`,
+  n:["Apart from you, there's none of it in your chart. You often feel a little different from the group, even from a group that likes you. A few deep friendships suit you better than a big circle. One person who gets it is enough.",
+   "Apart from you, there's one letter of it: one close friend, sibling or rival who matters more than all the others. That person can lift you or cost you a whole year. Choose well, and talk early when something is off.",
+   "Apart from you, there are two letters of it. You're good in a team, and you hate losing to it. You share easily and you also keep count, mostly in silence. Say the number out loud once in a while.",
+   c=>`Apart from you, there are ${c} letters of it. You're surrounded: friends, siblings, people who want what you want. It gives you strength. It also makes you forget what you want when nobody's watching.`],
+  y:"Peers help your chart. You really do get stronger with the right people around you.",z:"Your chart already runs on its own strength, so more people doesn't mean more energy. Keep the circle small and honest."}};
+/* which of them belongs to which kind of question */
+const ROOT={quit:"d-job",hold:"d-job",hired:"d-job",raise:"d-job",path:"d-job",biz:"d-voice",stage:"d-voice",exam:"d-learn",study:"d-learn",friend:"d-people",clash:"d-people",meet:"d-love",feel:"d-love",back:"d-love",stay:"d-love",marry:"d-love",trust:"d-love",lonely:"d-people"};
+
+/* ---------- what you've been carrying: strongest force x strong or light chart ---------- */
+const CARRY=[
+ ["You learned to be your own backup. At some point you counted on someone and it didn't work, so you made a rule: I'll do it myself. The rule worked. It got you through things people still don't know about.","But you've been standing guard over a house that's safe now. You can sit down. Nobody will take it."],
+ ["You've spent years comparing your inside with other people's outside. They looked faster, closer to each other, more sure. You ran after them and told nobody you were out of breath.","You were never behind. You were carrying more, on a smaller frame, over the same distance."],
+ ["You've been the fun one, the helpful one, the one with something to say. It made people come, and you were never sure they'd come without it. On quiet days that thought still visits.","So hear it from your chart: the talent is yours, and it was never the rent you pay to be loved."],
+ ["You give like someone with twice your energy. You explain, you cheer people up, you answer the late message. Then the door closes and there's nothing left for you. You've called it being lazy or moody.","It's neither. It's an empty glass that poured all day."],
+ ["You've been the practical one for a long time. You looked at the price before you looked at the dress, and not only with money. You learned that things can be taken away, so you hold them tight.","You did a lot with a little. You're allowed to enjoy something before it's completely safe."],
+ ["You've had your eyes on a lot: the chance, the bill, the next thing, what others need. Wanting that much on so little sleep is tiring, and you've been hard on yourself for not catching all of it.","Nobody could. Some of those chances weren't yours. Letting two of them go isn't failing."],
+ ["You grew up fast. People said you were mature, and you took it as a compliment, and it was also a job. You learned to read what was expected and be it before anyone asked.","The strict voice in your head isn't really yours. It belongs to someone who was scared for you. You can thank it and turn it down."],
+ ["You've lived with pressure for so long that you call it normal. Being watched, being graded, being the one who mustn't make a mistake. You kept going on very little.","From outside it may look like an ordinary life. From inside it took a lot of courage. Your chart shows it."],
+ ["You became someone who understands before they act. Books, screens, long thoughts at night. And some evenings you wonder if life is happening in another room.","It isn't too late, and you didn't waste the time. You were collecting. Now open the box."],
+ ["You needed someone to say it was going to be okay, and you often had to say it to yourself. So you got good at understanding: people, moods, silences. You carry other people's reasons around with you.","Put a few down. Not everyone who hurt you had a reason worth keeping."]];
+
+/* ---------- the best decade ahead, by what it brings ---------- */
+const BEST=["You stop doing it alone. Good people, shared work, and more courage than you have today.","What you make finds its people. It's the decade to be known for something.","The work of earlier years turns into something you can hold: a home, savings, a thing that runs without you.","You're trusted with something big, and this time you're ready for it.","Life gets kinder. You learn, you teach, and people take care of you for a change."];
+
+const parts=Object.keys(ROOTS).map(k=>{const R=ROOTS[k];return {k,e:R.e,l:"Your question",t:R.t,f:x=>{const e=x.el(R.g),c=x.cnt[e]-(R.g?0:1);
+   return [`${R.a(e)} ${c>2?R.n[3](N[c]||c):R.n[c]}`,x.fav(e)?R.y:R.z]}}}).concat([
+ {k:"d-past",e:"⏪",l:"Check us",t:"2023, 2024, 2025: did we get it right?",f:(x,K)=>{
+   const one=([y,b,name])=>{const e=K.bEl(b),L=LOOK[K.grpOf(x.me,e)][x.fav(e)?0:1];
+     const s=b===x.har?` The ${K.ANI[b]} also pairs with your ${x.ani} day, so someone came close, or came back.`:b===x.opp?` The ${K.ANI[b]} also stands opposite your ${x.ani} day, so something at home, in love or in your routine moved, whether you liked it or not.`:b===x.db?` It was also your own sign, so everything felt personal.`:"";
+     return `<b>${y}, ${name}.</b> ${L[0].toUpperCase()+L.slice(1)}${s}`};
+   return ["Before you trust any date in this reading, test us on years you've already lived. This is what they look like in your chart.",
+     one([2023,3,"the year of the Rabbit"]),one([2024,4,"the year of the Dragon"]),one([2025,5,"the year of the Snake"]),
+     "If two of these three sound right, trust the dates below a little more. If they don't, trust yourself more. Many Koreans read saju the same way."]}},
+ {k:"d-letters",e:"🔎",l:"Your chart, up close",t:"What your chart has, and what it's missing",f:(x,K)=>{
+   const c=x.cnt,L=K.EL.slice().sort((a,b)=>c[b]-c[a]),tot=L.reduce((s,e)=>s+c[e],0),lead=L[0],gone=K.EL.filter(e=>!c[e]),miss=gone.includes(x.ue)?x.ue:gone[0],jong=(window.__GEOK||{}).jong;
+   const tie=L.filter(e=>c[e]===c[lead]),open=tie.length>2?`${lead} and others share the lead. The ${lead} side means `:tie.length>1?`${K.and(tie)} lead together. The ${lead} side means `:c[lead]>2?`A lot of ${lead} means `:`${lead} leads, but only just. It means `;
+   return [`Your birthday gives ${tot} letters: ${K.and(L.filter(e=>c[e]).map(e=>`${c[e]} ${e}`))}. ${open}${MOST[lead]}`,miss?NONE[miss]+(gone.length>1?` ${K.and(gone.filter(e=>e!==miss))} ${gone.length>2?"are":"is"} missing, too.`:""):ALL,
+     `What wakes your chart up is <b>${x.ue}</b>: ${WAKE[x.ue]}${jong&&x.ue===lead?" You already have a lot of it. Yours is one of the rare charts that win by going with their strongest side.":""}`]}},
+ {k:"d-faces",e:"🧥",l:"Who you are",t:"What people see first, and what they find later",f:(x,K)=>{
+   const a=x.ten(x.P.month[0]),b=x.ten(K.BM[x.db]);
+   return [`At first, people see someone ${OUT[a]}`.replace("someone someone","someone"),`Later they find someone ${INS[b]}`,
+     (a>>1)===(b>>1)?"With you the two are close together, which is rare. What people see is mostly what they get.":"The distance between those two people is why friends say “you're not what I expected.” Let the right ones in a little faster.",
+     `<span class="src">The first comes from your birth month, the second from your birth day, the ${x.ani}.</span>`]}},
+ {k:"d-love",e:"💗",l:"Love",t:"Where love sits in your chart",f:(x,K)=>{
+   const P=x.P,is=e=>x.ls.includes(e),at={day:is(K.bEl(P.day[1])),month:is(K.sEl(P.month[0]))||is(K.bEl(P.month[1])),hour:!!P.hour&&(is(K.sEl(P.hour[0]))||is(K.bEl(P.hour[1]))),year:is(K.sEl(P.year[0]))||is(K.bEl(P.year[1]))},n=x.ls.reduce((s,e)=>s+x.cnt[e],0)-(x.ls.includes(x.me)?1:0),st=K.or(x.ls),two=x.ls.length>1;
+   const w=n>=(two?5:4)?"many":["day","month","hour","year"].find(z=>at[z])||"none";
+   return [({
+     none:`Your love star, ${st}, doesn't appear in your chart. That doesn't mean no love. It means love doesn't hit you like lightning. It comes in through something else: a class, a job, a friend's sofa. And when a year or a month brings the star from outside, you feel it more than others do.`,
+     many:`You have ${n} letters of your love star, ${st}. People notice you, and there's often more than one story going on. Finding someone was never the problem. Many doors make a small room. You'll be happiest on the day you stop comparing.`,
+     day:`Your love star, ${st}, sits right under you, in your birth day, the seat of your partner. Koreans like this placement. It says the one who stays will really be at home with you. It also means a relationship changes you more than it changes most people, so choose like it matters.`,
+     month:`Your love star, ${st}, sits in your birth month, the seat of study, work and people your age. You don't meet people by looking for them. You meet them while you're busy with something. The line between “friend” and “more” gets blurry for you, and you usually know before they do.`,
+     hour:`Your love star, ${st}, sits in your birth hour, the seat of later life and private wishes. Love gets better for you with time. The early ones teach you, the later ones fit you. Don't worry if everyone else seems to be ahead.`,
+     year:`Your love star, ${st}, sits in your birth year, the seat of family and early life. You learned early what love should look like. You're drawn to people who feel familiar: the same town, the same jokes, a friend of your cousin. Old names tend to come back in your story.`})[w],
+    x.strong?"Your chart runs strong, so you need someone who can say no to you and smile while saying it. The ones who always agree lose you in a month.":"Your chart runs light, so the right person makes you feel rested, not only excited. If you come home more tired each time, believe it.",
+    w==="none"&&!P.hour?"One honest note: we don't have your birth hour, and it could still be hiding there. Add it if you find it.":""].filter(Boolean)}},
+ {k:"d-engine",e:"⚙️",l:"Work",t:"The engine under your work",f:(x,K)=>{
+   const g=[0,0,0,0,0],P=x.P;[P.year,P.month,P.hour].filter(Boolean).forEach(z=>g[K.grpOf(x.me,K.sEl(z[0]))]++);[P.year,P.month,P.day,P.hour].filter(Boolean).forEach(z=>g[K.grpOf(x.me,K.bEl(z[1]))]++);
+   const mg=K.grpOf(x.me,K.bEl(P.month[1]));let s=[0,1,2,3,4].filter(i=>i!==x.dom).sort((a,b)=>g[b]-g[a]||(b===mg)-(a===mg)||a-b)[0];if(!g[s])s=x.us!==x.dom?x.us:(x.dom+1)%5;
+   return [`The two forces doing most of the work in your chart are ${K.GR[x.dom]} and ${K.GR[s]}.`,PAIR[[x.dom,s].sort().join("")],
+     x.strong?"Your chart runs strong, so you can push this engine hard. What stops it is boredom, more than tiredness.":"Your chart runs light, so this engine needs fuel before it needs speed. One good partner or one good night of sleep does more for you than another hour of work."]}},
+ {k:"d-carry",e:"🫂",l:"For you",t:"What you've been carrying",f:x=>CARRY[x.dom*2+(x.strong?0:1)]},
+ {k:"d-road",e:"🛤️",l:"Your road",t:"Your whole life, ten years at a time",f:(x,K)=>{
+   const L=x.decades(),now=x.C?L.findIndex(d=>d.a0===x.C.a0):-1,mx=Math.max(...L.map(d=>d.v)),mn=Math.min(...L.map(d=>d.v)),h=d=>30+Math.round(70*(d.v-mn)/((mx-mn)||1));
+   const next=L.filter((d,i)=>i>now),mid=next.filter(d=>d.a0<65),cand=(mid.length?mid:next).slice().sort((a,b)=>b.v-a.v||a.a0-b.a0),best=cand[0],low=cand.length>1?cand[cand.length-1]:null,good=now>=0&&L[now].v>0&&(!best||L[now].v>=best.v),age=d=>`age ${d.a0} to ${d.a0+9}`;
+   const bar=`<div class="road" role="img" aria-label="Your life in ten-year steps.${best?` Steadiest ahead: ${age(best)}.`:""}${low?` Heaviest ahead: ${age(low)}.`:""}">${L.map((d,i)=>`<span class="${i===now?"now ":""}${d===best?"hi":""}"><i style="--h:${h(d)}px"></i><small>${d.a0}</small></span>`).join("")}</div>`;
+   if(now>=0&&x.age>=70){const past=L.slice(0,now+1).filter(d=>d.a0>=15).sort((a,b)=>b.v-a.v||a.a0-b.a0)[0];
+    return [{h:bar.replace(/ aria-label="[^"]*"/,' aria-label="Your life in ten-year steps."').replace(/hi"/,'"')},"Each bar is ten years. Taller means the years carried you, lower means you carried them. The dark one is now.",
+     `Your strongest stretch was <b>${age(past)}</b>, ${K.an(past.e)} decade. Tell somebody younger what you did in it. That's the part of your life they'll want to keep.`,
+     "The years from here are for choosing what stays: the people, the habits, and the one story you want told right."]}
+   return [{h:bar},`Each bar is ten years. Taller means the years carry you, lower means you carry them.${now>=0?" The dark one is now.":""}`,
+     good?"You're standing in one of your best stretches right now, so don't save it for later.":"",
+     !best?"":best.v>0?`${good?"The best one still ahead is":"Your best stretch ahead is"} <b>${age(best)}</b>, ${K.an(best.e)} decade. ${BEST[K.grpOf(x.me,best.e)]}`
+      :`From here the road goes uphill more than downhill, and it's better to hear that now than later. The steadiest stretch is <b>${age(best)}</b>, ${K.an(best.e)} decade. What makes the difference is what you bring into it: savings, sleep and a few people who know you well.`,
+     !low||low===best?"":best.v>0?`The one to respect is ${age(low)}. ${low.v>0?"It isn't bad, only slower than the rest.":"It isn't a bad decade, it's a heavy one. Go into it with savings, sleep and two people you can call."}`:`The steepest one is ${age(low)}. Don't start it tired or in debt.`].filter(Boolean)}}]);
+
+/* ---------- three steps under every answer: this week, before the month, in the month ---------- */
+const plan={
+ meet:["Tell two friends you'd like to meet someone. Most people never say it out loud.","Go to the same place three times: a class, a café, a run club. Familiar faces start talking.","Say yes to the plan you'd normally skip, and be the one who asks for a number."],
+ feel:["Ask them one small question that needs a real answer. See if they ask one back.","Meet once in daylight, just the two of you. Twenty minutes is enough.","Say it in one sentence. “I like spending time with you” does the job."],
+ back:["Write down the three things that hurt. Keep the list where you can find it.","Live one normal month without checking their page. Notice what gets easier.","If you still want it, meet in person for an hour and talk about what has changed."],
+ stay:["Tell them one thing you need, with one example. No history.","Do something new together once. New places show you who they are now.","Look at the facts: what changed, what didn't. Then choose, and stop voting every night."],
+ marry:["Say your own answer out loud first: what kind of life, where, with how much money.","Have the boring talk once: savings, debts, children, parents.","Ask, or say you'd like to be asked. Someone has to go first."],
+ trust:["Write down only what you saw and heard. Leave out what you imagined.","Tell one person you trust, so you don't carry it alone.","Decide what you'd need to feel safe again, and say it as a request."],
+ lonely:["Scroll through your last ten chats. Write back to the person who made you feel better.","Find one thing that happens every week and go four times, even when you don't feel like it.","Invite someone, not everyone. One table, two chairs."],
+ friend:["Notice who you want to text first when something good happens. Start there.","Say the small thing while it's still small.","Make one plan with the friend you keep postponing."],
+ family:["Ask them what life was like at your age. Then just listen.","Do one thing they've asked for, without being reminded. It buys you a calm room.","Tell them your decision in three sentences. Stop before the fourth."],
+ baby:["Say out loud what you want and what you're afraid of, to someone who loves you.","Take health questions to a doctor. A chart can't answer those.","Plan one thing that's only joy, with no goal in it."],
+ quit:["Count how many months you could live on your savings. Write the number down.","Have three talks with people who already do what you want to do.","Move with something signed, not with something promised."],
+ hold:["List what you finished in the last three months. You'll need it.","Ask your boss one question: “What matters most this quarter?” Do that first.","Have the honest talk about your place there, with your list in your hand."],
+ hired:["Rewrite the top five lines of your CV. That's all most people read.","Send ten good applications, not fifty fast ones. Ask one person for an introduction.","Answer every message the same day, and keep two clear mornings a week for interviews."],
+ raise:["Start a file called “proof” and put one number in it every Friday.","Find out what the job pays elsewhere. Say that number aloud until it sounds normal.","Ask for a meeting, say the number, then stay quiet."],
+ biz:["Sell it once, to one person, before you build any more of it.","Raise the price a little for the next three customers and see who stays.","Open with the smallest version you're not ashamed of."],
+ stage:["Post the thing you've been saving. It won't get better in your drafts.","Pick one kind of post and repeat it twenty times. People follow what they recognize.","Put your best work out, and spend an hour answering every comment."],
+ path:["Write down three days when you lost track of time. Look for what they share.","Try it small: one project, one course, one weekend.","Choose the one you'd still do when nobody claps."],
+ study:["Ask a student who's already there what they'd do differently.","Finish the papers first. Good students lose places over missing papers.","Send it a week early, and stop rereading it."],
+ exam:["Do one full practice test now, badly. It shows you what to study.","Start each day with your weakest topic, while you're fresh.","Sleep at the same hour for ten days before it. That's worth more than the last chapter."],
+ money:["Write down every fixed cost. Cancel one today.","Move a small amount on payday, before you see it.","Ask for more once: a raise, a price, an old debt."],
+ house:["Add up the real monthly cost, with repairs and travel, not only the rent or the loan.","See ten places before you love one.","Read every page before you sign, with someone who has done it before."],
+ move:["List what you'd miss. If it's people, plan how you'd see them.","Go for two weeks first, and live there like it's a normal Tuesday.","Book the date. Moves without a date stay dreams."],
+ rest:["Keep one evening this week completely empty.","Go to bed thirty minutes earlier for two weeks. Change nothing else.","Drop one duty for good. If things stay heavy for weeks, please talk to a doctor."],
+ fan:["Decide what you really want: the ticket, the photo, or the night with friends.","Get everything ready early: account, payment, alarm.","Go with someone who screams as loud as you do."],
+ luck:["Make more chances: one application, one message, one new room.","Say yes to something free and slightly strange.","Keep it light: fewer bets, more people."],
+ self:["Ask two friends what they come to you for. Write down their exact words.","Do one thing a week that you're bad at. It loosens the rest.","Say one true thing you usually keep to yourself."],
+ clash:["Say nothing for two days. Write the whole thing down instead.","Talk to them alone, sitting down, with one clear request.","If it's still the same, change the distance, not the person."],
+ decide:["Give the question a deadline. Put it in your calendar.","Test the smallest version of “yes” for one week.","Choose, tell one person, and stop asking for opinions."],
+ when:["Write down what “done” looks like. You can't see it arrive if you haven't named it.","Clear away one thing that's in the way, every week.","Leave some room. New things don't fit into a full week."],
+ year:["Pick one word for the year and write it where you'll see it.","Start the thing you want to have finished by December.","Ask for the big thing then. You'll rarely get a better month."],
+ open:["Say the question out loud to someone who won't try to fix it.","Change one small thing and see if the question changes, too.","Decide with a clear head, in the morning."]};
+/* m: the month in the answer. For a hard month (fights, shaky jobs) the last step comes in the steady month instead. */
+function steps(kind,m,x,K){const L=plan[kind]||plan.open,t=["This week",x.LV[0].k===m.k?"Next":`Before ${K.mName(m)}`,`In ${K.mName(m)}`];
+ return `<ul class="plan">${L.map((s,i)=>`<li><b>${t[i]}</b><span>${s}</span></li>`).join("")}</ul>`}
+/* bars for the next twelve months; the month in the answer is always the tallest and the hard month the lowest */
+function strip(x,K,m,score){const L=x.LV,s=L.map(score),o=L.map((z,i)=>i).filter(i=>L[i]!==m&&L[i]!==x.hard),mx=Math.max(...o.map(i=>s[i])),mn=Math.min(...o.map(i=>s[i]));
+ return `<div class="mon12" role="img" aria-label="The next 12 months for this question. Strongest: ${K.mFull(m)}. Slowest: ${K.mFull(x.hard)}."><p class="cap">Your next 12 months for this question</p><div class="b">${L.map((z,i)=>`<span class="${z===m?"hi":z===x.hard?"lo":""}"><i style="--h:${z===m?100:z===x.hard?14:Math.round(32+38*(s[i]-mn)/((mx-mn)||1))}px"></i><small>${K.MONL[z.mi].slice(0,1)}</small></span>`).join("")}</div><p class="key"><i class="hi"></i>${K.mFull(m)}<i class="lo"></i>${K.mFull(x.hard)}, go slow</p></div>`}
+window.__DEEP={picture,parts,steps,strip,plan,ROOT};
+})();
+
 /* v48 · Reading engine for "Ask your chart".
-   window.__READ(r, S, ctx) -> 15 locked parts [{e,l,t,b}]: 4 about the question, 11 about the rest of the chart.
+   window.__READ(r, S, ctx) -> locked parts [{e,l,t,b}]: 4 about the question, 11 about the rest of the chart,
+   and, with the first reading a person opens, the seven long parts of src/deep.js.
    ctx.prev = the readings this person already opened ([{love,work,q,tb}], oldest first). A part that was already opened is not given again.
    S.tb = the other person's birthday (yyyy-mm-dd, optional).
    Tables: U([..]) picks by the balancing element, M([..]) by the day element (Wood, Fire, Earth, Metal, Water),
@@ -2348,6 +2628,7 @@ const HOURS=["11 PM to 1 AM","1 to 3 AM","3 to 5 AM","5 to 7 AM","7 to 9 AM","9 
 const M27=Array.from({length:24},(_,k)=>{const mi=(k+1)%12;return {b:(2+k)%12,s:(8+k)%10,mi,y:2027+Math.floor((k+1)/12),k}});
 const live=()=>M27.filter(m=>Date.UTC(m.y,m.mi+1,1)>Date.now()).slice(0,12);
 const mName=m=>MONL[m.mi]+(m.y===2027?"":" "+m.y),mFull=m=>MONL[m.mi]+" "+m.y;
+const id60=(s,b)=>{for(let i=0;i<60;i++)if(i%10===s&&i%12===b)return i;return 0};
 const p=t=>`<p>${t}</p>`,cap=t=>t[0].toUpperCase()+t.slice(1),and=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1],or=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" or "+a[a.length-1];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -2413,12 +2694,14 @@ function chart(r,S,ctx){
  const bond=(har===7?2:TRINE(db).includes(7)?1:0)-(opp===7?2:0)-([1,10].includes(db)?1:0)+(lsEl.includes("Fire")?1:0)+(lsEl.reduce((a,e)=>a+cnt[e],0)>=2?.5:-.5);
  let T=null;if(/^\d{4}-\d{2}-\d{2}$/.test(S.tb||"")){const [y,m,d]=S.tb.split("-").map(Number),Q=window.__pillars(y,m,d,null,Date.UTC(y,m-1,d,3)),b=Q.day[1],e=sEl(Q.day[0]);let u=0;[Q.year,Q.month,Q.day].forEach(z=>{u+=(sEl(z[0])===ue)+(bEl(z[1])===ue)});
   T={P:Q,el:e,ani:ANI[b],rel:grpOf(me,e),br:b===har?"lock":TRINE(db).includes(b)?"team":b===opp?"clash":b===db?"same":"open",u,yr:(window.__H&&__H.MATCH?__H.MATCH[P.year[1]]:[]).includes(Q.year[1])?1:(Q.year[1]-P.year[1]+12)%12===6?-1:0,sc:matchScore(r,Q)}}
+ /* the first eight ten-year steps of this life, and how much each one carries the chart (same rule as "this decade") */
+ const decades=()=>{const D=window.__DY||{},m=id60(...P.month);return Array.from({length:Math.max(8,Math.floor((D.age-D.startAge)/10)+2)},(_,k)=>{const i=((m+(D.fwd===false?-1:1)*(k+1))%60+60)%60,s=i%10,b=i%12;return {a0:D.startAge+k*10,e:sEl(s),v:(fav(sEl(s))?2:-2)+(fav(bEl(b))?1:-1)-(b===opp?1:0)+(b===har?.5:0)}})};
  const vg=turn(),vd=turn(),va=turn(),vc=turn(),vw=turn();
  return {r,S,P,ds,db,me,ue,gd,strong,dom,cnt,har,pk,opp,ls:lsEl,key,next,hard,love,LV,top,fav,days,y27,f27,C,T,n,
   Y:window.__DB&&__DB.Y27?__DB.Y27[f27?"fav":"hard"][y27]:"",q:(S.q||"").toLowerCase(),
-  nm:S.name?esc(S.name):"you",Nm:S.name?esc(S.name):"You",ani:ANI[db],age:(window.__DY||{}).age,a1:(window.__DY||{}).startAge,
+  nm:S.name?esc(S.name):"you",Nm:S.name?esc(S.name):"You",ani:ANI[db],age:(window.__DY||{}).age,by:r.y,a1:(window.__DY||{}).startAge,
   kM:mName(key),hM:mName(hard),lM:mName(love),KM:mFull(key),HM:mFull(hard),LM:mFull(love),
-  yes:lean>0,bond,stay:T?T.sc>=78:bond>0,name:mName,full:mFull,
+  ten,decades,yes:lean>0,bond,stay:T?T.sc>=78:bond>0,name:mName,full:mFull,
   U:a=>a[EI(ue)],M:a=>a[EI(me)],D:a=>a[dom],us:grpOf(me,ue),el:g=>gEl(me,g),
   gives:()=>vg(GIVES[EI(ue)]),does:()=>vd(DOES[EI(ue)]),attr:()=>va(ATTR[dom]),career:()=>vc(CAREER[grpOf(me,ue)]),
   why:()=>{const w=vw(love.b===har?WHY.har:love.b===pk?WHY.pk:WHY.star);return love.b===har?w(ANI[love.b],ANI[db]):w(lsEl.includes(sEl(love.s))?sEl(love.s):bEl(love.b))},
@@ -2479,10 +2762,10 @@ const X={
    t.u>=2?`They also carry a lot of ${x.ue}, the element you're short on. That's why being near them feels like relief.`:t.u?`They carry a little ${x.ue}, your balancing element. Enough to feel good, not enough to lean on.`:`They have no ${x.ue} in the part we can read, so don't wait for them to fix what's missing. That part is yours.`]}],
  where:["🧭","Where you'll meet them (it's not where you think)",x=>[`Not in an app chat that goes nowhere. Your chart points to ${x.U(PLACE)}.`,`That's where ${x.ue} lives, your balancing element. People who carry it feel like home to you.`]],
  type:["🚩","The type you keep falling for, and why it hurts",x=>[`You keep falling for ${x.attr()}.`,`It hurts because they mirror your own strongest side. It's exciting, and it doubles your weak spot.`,`The one who lasts brings ${x.ue}: ${x.gives()}. Fewer fireworks, more peace.`]],
- path:["🎯","The work your chart is built for",x=>[`${cap(x.career())}.`,`That's ${FORCE[x.us]}, and it's what balances you. Work that uses it gives you energy instead of taking it.`,`You'll last longer and get noticed faster there than in anything that pays a little more.`]],
+ path:["🎯","The work your chart is built to last in",x=>[`<b>${cap(x.career())}</b>.`,x.us===x.dom?`That's ${FORCE[x.us]}. It's your strongest side and the one that balances you, and most people only get one of the two.`:`You're good at ${["work side by side with others","making things and talking about them","deals, sales and budgets","responsibility: managing, rules, big organizations","study, research and advice"][x.dom]} too, ${x.fav(x.el(x.dom))?"and it suits you":"and people will keep handing it to you. The difference is what's left of you at six"}. This kind of work runs on ${FORCE[x.us].split(",")[0]}, the force that balances you, so it gives back more than it takes.`]],
  helper:["🗝️","Who opens doors for you",x=>[`In saju your helper signs are the <b>${and(x.help)}</b>. People born in those years tend to show up for you at the right moment.`,`This year, ask ${x.D(["an old teammate","someone who has seen your work","the person who seems to know everyone","an old boss or teacher","someone older who once believed in you"])} first. Ask for something small and clear.`]],
  leak:["💸","Where your money leaks, and how to plug it",x=>[`Your money leaks through ${x.D(["friends and shared plans: bills that weren't yours, loans, group trips you didn't want","treats after a hard day, gifts, and subscriptions you forgot about","too many small bets at once: side hustles, coins and sales you jump on before the last one paid off","looking right: the better version, the nicer outfit, the upgrade so nobody judges you","getting ready: courses, books and tools you buy and never quite use"])}.`,`The plug: ${x.D(["keep one account nobody else touches, and say “let me check my budget” before any group spend.","wait 48 hours before anything over $30. Then turn one thing you're good at into something people pay for.","one bet at a time. Finish it, count it, then pick the next.","buy for use, not for image. One no-buy week a month resets you fast.","finish the last one before you buy the next one."])}`]],
- find:["💰","How money finds you",x=>{const e=x.el(2),n=x.cnt[e];return [`Your money element is ${e}. ${n===0?"Your chart has none of it. That sounds bad and isn't: money comes to you through skill and people, not luck, and it tends to stay.":n===1?"You have one clear mark of it, so one good source at a time suits you better than five small ones.":`You have ${n} marks of it, so money moves through you fast, in both directions. Your job is to slow it down.`}`,`It's loudest in <b>${x.full(x.top([2]))}</b>. Ask, sell and negotiate then.`]}],
+ find:["💰","How money finds you",x=>{const e=x.el(2),n=x.cnt[e];return [`Your money element is ${e}. ${n===0?"Your chart has none of it. That sounds bad and isn't: money comes to you through skill and people, and it tends to stay, because you never learned to throw it around. You do have to ask for it. It won't knock.":n===1?"You have one clear mark of it, so one good source at a time suits you better than five small ones. You notice every coin that goes out, and you feel it for a day.":n===2?"You have two marks of it. You see prices, chances and waste faster than other people, and you like it when things move. Your job is to keep some of it standing still.":`You have ${n} marks of it, so money moves through you fast, in both directions. You're brave with it and a little careless. A boring, automatic plan works best, because on a good day you'll spend the rest.`}`,x.strong?"Your chart runs strong, so it can hold money once it's there.":"Your chart runs light, so more money also means more to carry. Grow it slowly, and share the work.",`It's loudest in <b>${x.full(x.top([2]))}</b>. Ask, sell and negotiate then.`]}],
  mdays:["🗓️","Your money days",x=>{const e=x.el(2);return [`<b>${x.days.of(e,x.top([2]),3)}</b>. ${e} is your money element, and it sits on those days.`,`Use them for the thing you've been putting off: send the invoice, ask the price, list what you're selling.`,`Leave the big spending for another week.`]}],
  set:["🍀","Your charm kit for 2027",x=>[x.U(["Carry something made of wood: a pencil, a bead, a small comb. Eat green and a little sour before a big day. Kimchi counts. Sit by the window, facing east if you can.","Carry something red: a thread, a lipstick, a ticket stub. Eat something grilled or spicy before a big day. Sit where the light is, near the front.","Carry something round and plain: a coin, a smooth stone. Eat rice, soup or sweet potato before a big day. Sit in the middle, with your back to a wall.","Carry something silver: a ring, a chain, one good key ring. Eat something white and crisp before a big day, like pear or radish. Sit near the door, facing west if you can.","Carry something navy or black: a notebook, a scarf. Eat seaweed soup before a big day. Koreans have it on their birthday. Sit on the aisle, where you can leave quietly."]),`All of it belongs to ${x.ue}, your balancing element. It won't do the work for you. It reminds you what you're missing.`]],
  half1:["🌱","Your 2027, first half",x=>[season(x,"Wood","February to April"),season(x,"Fire","May to July")]],
@@ -2610,8 +2893,15 @@ const NOT={meet:["l-single0"],feel:["l-crush0","l-crush1","l-crush2"],stay:["l-d
 /* one line under every answer that shows which part of the chart it came from */
 const STANDS={hired:[[3,2],"offers and pay"],raise:[[3,2],"status and pay"],biz:[[1,2],"making and selling"],stage:[[1],"attention"],money:[[2],"money"],house:[[4],"documents"],exam:[[4],"learning"],study:[[4],"learning"],family:[[4],"parents"],baby:[null,"children"]};
 const carry=m=>sEl(m.s)===bEl(m.b)?`double ${sEl(m.s)}`:`${sEl(m.s)} over ${bEl(m.b)}`,an=w=>(/^[AEIOU]/.test(w)?"an ":"a ")+w;
-function how(x,kind){const lv=LOVEISH.includes(kind),z=STANDS[kind],g=z&&(z[0]||[x.gd==="m"?3:1]),m=kind==="marry"?x.mOf(x.har):lv?x.love:g?x.top(g):kind==="fan"?x.mOf(x.pk):kind==="clash"?x.hard:x.key;
+const forces=(x,kind)=>{const z=STANDS[kind];return z&&(z[0]||[x.gd==="m"?3:1])};
+const monthOf=(x,kind)=>{const g=forces(x,kind);return kind==="marry"?x.mOf(x.har):LOVEISH.includes(kind)?x.love:g?x.top(g):kind==="fan"?x.mOf(x.pk):kind==="clash"?x.hard:x.key};
+function how(x,kind){const lv=LOVEISH.includes(kind),z=STANDS[kind],g=forces(x,kind),m=monthOf(x,kind);
  return `<p class="how">How we read it: ${lv?`you were born on ${an(x.ani)} day, which pairs with the ${ANI[x.har]}, and your love star is ${or(x.ls)}`:g?`${and(g.map(x.el))} ${g.length>1?"stand":"stands"} for ${z[1]} in your chart`:kind==="fan"?`the ${ANI[x.pk]} is your peach-blossom sign`:kind==="clash"?`the ${ANI[x.opp]} sits opposite your ${x.ani} day`:`your chart runs ${x.strong?"strong":"light"} and balances with ${x.ue}`}. ${x.full(m)} is ${an(ANI[m.b])} month and carries ${carry(m)}.</p>`}
+/* under the answer: the next twelve months for this question, then three steps. No month chart for having children. */
+const KIT={EL,GR,ANI,MONL,TRINE,sEl,bEl,grpOf,and,or,an,mName,mFull,get BM(){return __H.BMAIN}};
+function extra(x,kind){const m=kind==="clash"?x.key:monthOf(x,kind),g=forces(x,kind),els=g?g.map(x.el):[x.ue],feed=EL[(EI(x.ue)+4)%5],d=x.db,hit=(L,z)=>(L.includes(sEl(z.s))?2:0)+(L.includes(bEl(z.b))?1:0);
+ const score=z=>LOVEISH.includes(kind)?hit(x.ls,z)+(z.b===HE[d]?3:0)+(z.b===peach(d)?2:0):hit(els,z)+(g?0:hit([feed],z)/4);
+ return (kind==="baby"?"":__DEEP.strip(x,KIT,m,score))+__DEEP.steps(kind,m,x,KIT)}
 /* the same kind of question, asked again by the same person */
 function again(x,kind){const lv=LOVEISH.includes(kind),mo=["money","biz","raise","hired"].includes(kind),m=lv?x.love:mo?x.top([2]):x.key;
  return [`You've asked this before, and the chart hasn't changed its mind. <b>${x.full(m)}</b> is still the month.`,`So this time, the days: <b>${lv?x.days.love(m,3):mo?x.days.of(x.el(2),m,3):x.days.good(m,3)}</b>.`,`If you're asking again because nothing moved, change one thing before you ask a third time: who you tell, when you start, or what you're ready to lose.`]}
@@ -2625,7 +2915,7 @@ const LOVE={
  complicated:[["🌀","Stay or go? What your chart leans toward",x=>[`It leans toward <b>${x.stay?"staying, if something changes":"going, gently"}</b>.`,`You grow when ${x.ue} is around you. Ask yourself honestly whether this person brings ${x.gives()}, or drains it.`]],["🔁","Why this keeps happening to you",x=>[`You keep choosing ${x.attr()}, and then waiting for them to become someone else.`,`It stops the day you say what you need in the first month instead of the sixth.`]],["🕊️","The month things finally get clear",x=>[`<b>${x.LM}</b>, when ${x.why()}.`,`Until then you don't have to decide. You only have to stop deciding every night.`]]],
  any:[
   ["❤️","How you love, in plain words",x=>[x.M(["You love by planning. When you picture someone in next summer, it's serious.","You love out loud. When it's real, everyone around you knows.","You love by staying. You remember what they like to eat.","You love by choosing. You don't choose often.","You love by understanding. You know what they mean before they say it."]),`Not everyone can read that. Say it once in normal words.`]],
-  ["🤲","What you need and don't ask for",x=>[x.D(["Someone who takes over for a day without being asked.","Someone who asks how you are and waits for the real answer.","Someone who gives without it becoming a trade.","Someone who likes you on a lazy Sunday, undone.","Someone who decides dinner."]),`You've hinted at it. Hints don't work on people who love you. Sentences do.`]],
+  ["🤲","What you need and don't ask for",x=>[x.D(["Someone who takes over for a day without being asked.","Someone who asks how you are and waits for the real answer.","Someone who gives without it becoming a trade.","Someone who likes you on a lazy Sunday, messy hair and all.","Someone who decides dinner."]),`You've hinted at it. Hints don't work on people who love you. Sentences do.`]],
   ["🕯️","The date that works on you",x=>[x.U(["A morning one. A market, a trail, a workshop where you both look silly.","Loud music, a late dinner, a reason to dress up.","Cooking at home. The shopping counts as the date.","A gallery, a good coffee, a place where someone cared about the details.","A drive with no plan. Rain helps."]),`Suggest it yourself. Nobody will guess.`]],
   ["🍲","Jeong: the Korean word your love runs on",x=>[`Koreans have a word for the bond that grows from time together, even with people who annoy you: <b>jeong</b>.`,x.M(["Yours grows side by side, while you're doing something else.","Yours grows fast and shows on your face.","You have more of it than anyone in the room. It's also why leaving is so hard for you.","Yours is rare and permanent.","Yours is quiet. People find out years later how much you cared."])]],
   ["🧵","Inyeon: why you met them",x=>{const b=x.pk===x.har?TRINE(x.db)[0]:x.pk;return [`Inyeon is the Korean idea that nobody crosses your path by accident.`,`In your chart it gathers around the ${ANI[x.har]} and the ${ANI[b]}. The next months for that are <b>${x.full(x.mOf(x.har))}</b> and <b>${x.full(x.mOf(b))}</b>. Someone you meet then, or meet again, is worth a second look.`]}],
@@ -2685,13 +2975,12 @@ const SELF=[
   ["🌞","…and what they envy in you",x=>[x.M(["That you know where you're going, even when you say you don't.","That you can still get excited.","That you don't fall apart.","That you know what you like.","That you see through things."]),`They won't tell you. So we did.`]]],
  [["🧨","What sets you off",x=>[x.D(["Being told how to do something you already know.","Being interrupted, or laughed at a second too long.","Unfairness. Someone getting for free what you paid for.","Being blamed for something you were careful about.","Being rushed into an answer."]),`Notice the first ten seconds. After that it isn't about them anymore.`]],
   ["🧯","…and how to come back from it",x=>[x.U(["Walk. Ten minutes, no phone. Come back with one sentence.","Tell someone safe the long version. Then give them the short one.","Eat something. Half of it was hunger.","Write the angry message. Delete it. Send the second one.","Cold water on your hands, then on your face. Old advice, still works."]),`You don't need to be calm for good. You need one minute.`]]]];
-const id60=(s,b)=>{for(let i=0;i<60;i++)if(i%10===s&&i%12===b)return i;return 0};
 const LIFE=[
  ["⏳","decade",x=>x.C?`Age ${x.C.a0} to ${x.C.a0+9}: what this decade is for`:"What this decade of your life is for",x=>{
   const rate=y=>{const s=(y-4)%10,b=(y-4)%12;return (x.fav(sEl(s))?2:-2)+(x.fav(bEl(b))?1:-1)-(b===x.opp?3:0)+(b===x.har?1:0)};
   const pick=(a,b)=>{const L=[];for(let y=a;y<=b;y++)L.push(y);const o=L.slice().sort((p,q)=>rate(q)-rate(p)||p-q);return [o.slice(0,L.length>4?2:1).sort(),o[o.length-1]]};
   if(!x.C){const [g,h]=pick(2027,2033);return [`Your first ten-year season starts at age ${x.a1||"four"}, so we look at the years right ahead instead.`,`The years that push you forward: <b>${and(g)}</b>. The one to take slowly: <b>${h}</b>.`]}
-  const e=sEl(x.C.s),y0=new Date().getFullYear()-((x.age==null?x.C.a0:x.age)-x.C.a0),end=y0+9,i=id60(x.C.s,x.C.b),k=Math.round((x.C.a0-x.a1)/10)+1,fwd=(id60(...x.P.month)+k)%60===i,nx=((i+(fwd?1:-1))%60+60)%60,e2=sEl(nx%10),[g,h]=pick(2027,Math.max(end,2031));
+  const e=sEl(x.C.s),end=x.by+x.C.a0+9,i=id60(x.C.s,x.C.b),k=Math.round((x.C.a0-x.a1)/10)+1,fwd=(id60(...x.P.month)+k)%60===i,nx=((i+(fwd?1:-1))%60+60)%60,e2=sEl(nx%10),[g,h]=pick(2027,Math.max(end,2031));
   return [`From ${x.C.a0} to ${x.C.a0+9} you're in ${/^[AEIOU]/.test(e)?"an":"a"} ${e} decade. It's for ${["finding your people, and splitting the right things with them","making things, and being known for them","money that comes from your own two hands","becoming someone others rely on","learning the thing you'll be known for"][grpOf(x.me,e)]}.`,
    `The years ahead that push you forward: <b>${and(g)}</b>. The one to take slowly: <b>${h}</b>.`,`The next decade starts around ${end+1}, and it runs on ${e2}. ${x.fav(e2)?"It's lighter for you, so plant things now that you want to pick then.":"It asks more of you, so save strength and money in the good years."}`]}],
  "helper","signs","roots","home",
@@ -2715,28 +3004,34 @@ function pick(L,n,seen,used){const o=[];
  for(const c of L)if(o.length<n&&!used.has(c.k)){o.push(c);used.add(c.k)} /* pool used up: repeat a part rather than leave a gap */
  return o}
 function assemble(S,seen,n){const kind=kindOf(S.q,S.love),used=new Set(NOT[kind]||[]),tb=/^\d{4}-\d{2}-\d{2}$/.test(S.tb||"")?S.tb:"",loveQ=LOVEISH.includes(kind),out=[];
+ const deep=(k,lab)=>{const c=__DEEP.parts.find(z=>z.k===k);if(!seen.has(k))out.push({k,e:c.e,t:c.t,f:c.f,lab:lab||(c.l==="Work"&&S.work==="student"?"Study":c.l)})};
  const LA=keyed(LOVE.any,"la"),WA=keyed(WORK.any,"wa"),MO=keyed(MONEY,"m"),YE=keyed(YEAR,"y"),put=(c,lab)=>out.push(Object.assign({},c,{lab}));
  if(tb)used.add("l-crush0");
  const pair=tb&&!seen.has("pair-"+tb)?[Object.assign(norm("",'pair'),{k:"pair-"+tb})]:[];
  out.push({k:"q-"+kind,lab:"Your question",kind,again:seen.has("q-"+kind)});
  let sup=(loveQ?pair:[]).concat(keyed(Q[kind].s,"q-"+kind).filter(c=>!seen.has(c.k))).slice(0,3);sup.forEach(c=>used.add(c.k));
  if(sup.length<3)sup=sup.concat(pick(loveQ?LA:WORKISH.includes(kind)?WA:["money","house","luck"].includes(kind)?MO:YE,3-sup.length,seen,used));
+ /* the long part behind this kind of question comes right after the answer; it takes the place of one short work part */
+ const root=__DEEP.ROOT[kind],fresh=root&&!seen.has(root);if(root)deep(root,"Your question");
  sup.forEach(c=>put(c,"Your question"));
+ ["d-past","d-letters","d-faces"].concat(root==="d-love"?[]:"d-love").forEach(k=>deep(k));
  const lv=loveQ?[]:pair;lv.concat(pick(keyed(LOVE[S.love]||LOVE.single,"l-"+S.love).concat(LA),2-lv.length,seen,used)).forEach(c=>put(c,"Love"));
- pick(keyed(WORK[S.work]||WORK.job,"w-"+S.work).concat(WA),2,seen,used).forEach(c=>put(c,S.work==="student"?"Study":"Work"));
+ deep("d-engine");
+ pick(keyed(WORK[S.work]||WORK.job,"w-"+S.work).concat(WA),fresh&&root!=="d-love"?1:2,seen,used).forEach(c=>put(c,S.work==="student"?"Study":"Work"));
  pick(YE,2,seen,used).forEach(c=>put(c,"2027"));
  pick(MO,1,seen,used).forEach(c=>put(c,"Money"));
  let i=SELF.findIndex((z,j)=>!seen.has("s"+j)&&!(typeof z[0]==="string"&&(seen.has(z[0])||used.has(z[0]))));if(i<0)i=n%SELF.length;
  SELF[i].forEach((z,j)=>out.push(Object.assign(norm("s"+i+(j?"b":""),z),{lab:j?"The good news":"The hard truth",mark:"s"+i})));
+ deep("d-carry");deep("d-road");
  pick(keyed(LIFE,"f"),1,seen,used).forEach(c=>put(c,c.k==="decade"?"Your 10-year cycle":"People and home"));
  out.push({k:"secret",e:"🔐",lab:"Only for you"});
  return {out,given:out.map(c=>c.k).concat(out.map(c=>c.mark),NOT[kind]||[]).filter(k=>k&&k!=="secret")}}
 window.__READ=function(r,S,ctx){
  const seen=new Set();let n=0;(ctx.prev||[]).forEach(z=>{assemble(z,seen,n).given.forEach(k=>seen.add(k));n++});
- const x=chart(r,S,ctx),body=a=>a.filter(Boolean).map(p).join("");
- return assemble(S,seen,n).out.map(c=>c.kind?{e:"❓",l:c.lab,k:c.k,t:S.q?`“${esc(S.q)}”`:"The question you didn't ask, answered anyway",b:body(c.again?again(x,c.kind):Q[c.kind].a(x))+how(x,c.kind)}
+ const x=chart(r,S,ctx),body=a=>a.filter(Boolean).map(z=>z.h||p(z)).join("");
+ return assemble(S,seen,n).out.map(c=>c.kind?{e:"❓",l:c.lab,k:c.k,t:S.q?`“${esc(S.q)}”`:"The question you didn't ask, answered anyway",b:c.again?body(again(x,c.kind))+how(x,c.kind):body(Q[c.kind].a(x))+extra(x,c.kind)+how(x,c.kind)}
   :c.k==="secret"?{e:c.e,l:c.lab,k:c.k,t:"One secret line, just for "+x.nm,b:`<p class="secret">“${SECRET[EI(x.me)][(r.bnum+n)%5]}”</p>`}
-  :{e:c.e,l:c.lab,k:c.k,t:typeof c.t==="function"?c.t(x):c.t,b:body(c.f(x))})};
+  :{e:c.e,l:c.lab,k:c.k,t:typeof c.t==="function"?c.t(x):c.t,b:body(c.f(x,KIT))})};
 /* the judgements the free chat may use, so it never disagrees with the reading */
 const facts=r=>{const X=window.__GEOK||{},x=chart(r,{},{C:(window.__DY||{}).cur,strong:(X.ratio||0)>=0.5});return {yes:x.yes,km:x.kM,hm:x.hM,lm:x.lM,mm:mName(x.top([2])),bond:x.bond>0,f27:x.f27}};
 Object.assign(window.__READ,{facts,dayFor,kind:kindOf,guard,months,loveMonth,full:mFull,score:matchScore});
@@ -2815,7 +3110,7 @@ const BD=v=>{const [y,m,d]=(v||"").split("-").map(Number),o=(a,z,f,c)=>{let t=""
 function form(){const r=window.__R,L=lib().filter(x=>String(x.id).split("|")[0]===String(r.bnum));
  shell(`<div class="lab">Ask your chart · first 2 parts free</div>
  <h1>What's on your mind, <i>${esc(r.btype)}</i>?</h1>
- <p class="lede">Three quick taps. We read your four pillars against it and write you a 17-part reading.</p>
+ <p class="lede">Three quick taps. We read your four pillars against it. Your first reading has 24 parts, and 2 are free.</p>
  ${L.length?`<div class="lib"><div class="lab" style="color:#6b5f57">Your readings</div>${L.slice(0,3).map(x=>`<button type="button" data-id="${x.id}">${esc(x.q||"My reading")}<br><small>${new Date(x.t).toLocaleDateString(undefined,{month:"short",day:"numeric"})} · ${esc(x.bt)}</small></button>`).join("")}</div>`:""}
  <div class="q"><div class="lab">1 of 3 · Love</div><h3>Where's your heart right now?</h3><div class="chips" data-k="love">${LOVE.map(([k,t])=>`<button type="button" data-v="${k}">${t}</button>`).join("")}</div>
  <div class="tb" id="askTb"${S.love&&S.love!=="single"||S.tb?"":" hidden"}><b>Their birthday</b> <small>optional · we read both charts together</small>${BD(S.tb)}</div></div>
@@ -2848,7 +3143,7 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
  const C=(window.__DY||{}).cur,strong=(GX.ratio||0)>=0.5;
  const id=idOf(r,S);if(!fromLib)saveLib({id,t:Date.now(),bt:r.btype,love:S.love,work:S.work,q:S.q,name:S.name,tb:S.tb});
  const day=DB&&DB.DAY?DB.DAY[di]:"";const big=DB&&DB.GEOK&&GX.gk!=null?DB.GEOK[GX.gk][strong?0:1]:"";
- const p1=[`In Korean saju, the day you were born is the heart of your chart. Yours is ${pil(ds,db)}${S.name?", "+esc(S.name):""}.`,esc(day.replace(/^\w+: (.)/,(z,c)=>c.toUpperCase()))].filter(Boolean);
+ const p1=[`In Korean saju, the day you were born is the heart of your chart. Yours is ${pil(ds,db)}${S.name?", "+esc(S.name):""}.`,esc(day.replace(/^\w+: (.)/,(z,c)=>c.toUpperCase())),__DEEP.picture(P.month[1],ds)].filter(Boolean);
  const p2=[esc(big),`Here's the part people miss: the element that balances your chart is <b>${r.useEl}</b>. When ${r.useEl} shows up in a year, a month or a person, things move. The month it shows up strongest is <b>${kM}</b>.`].filter(Boolean);
  const OPEN=isOpen(id),prev=earlier(r,id),T=__READ(r,S,{C,strong,prev});
  /* locked: titles only, and the first sentence of the answer with the result blurred */
@@ -2856,6 +3151,8 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
  const tease=b=>{const L=((/<p>(.*?)<\/p>/.exec(b)||[])[1]||"").replace(/([.!?])\s+(?=[A-Z<“])/g,"$1\n").split("\n"),n=t=>t.replace(/<b>.*?<\/b>/g,"").split(/\s+/).filter(Boolean).length,k=n(L[0])<4&&L[1]?2:1;return hide(L.slice(0,k).join(" "))+(L.length>k?" "+DOT+DOT:"")};
  const lock=(x,i)=>{const c=i===T.length-1?" sec2":"",h=`<div class="lab">${String(i+3).padStart(2,"0")} · ${x.l}</div><h2><em>${x.e}</em>${x.t}</h2>`;
   return OPEN?`<div class="sec op${c}">${h}${x.b}</div>`:`<div class="lk${c}">${h}${i?"":`<p class="tz">${tease(x.b)}</p>`}<div class="bars"><i style="width:96%"></i><i style="width:88%"></i><i style="width:64%"></i></div></div>`};
+ /* locked list: the question's own parts one by one, the rest as one short list, the secret line last */
+ const qn=T.filter(x=>x.l==="Your question").length,rows=T.slice(qn,-1),list=OPEN?T.map(lock).join(""):T.slice(0,qn).map(lock).join("")+`<div class="toc"><div class="lab">Also in this reading</div><h3>${T.some(x=>x.k==="d-road")?"Your whole chart, part by part":"More from your chart"}</h3>${rows.map(x=>`<div class="lk"><em>${x.e}</em><span>${x.t}</span></div>`).join("")}</div>`+lock(T[T.length-1],T.length-1);
  const parts=T.length+2,free2=`<div class="sec"><div class="lab">01 · Who you are <span class="free">FREE</span></div><h2>${esc(r.btype)}, explained</h2>${p1.map(t=>`<p>${t}</p>`).join("")}</div>
  <div class="sec"><div class="lab">02 · The big picture <span class="free">FREE</span></div><h2>${esc(GX.jong||GX.geok||"Your pattern")}</h2>${p2.map(t=>`<p>${t}</p>`).join("")}</div>`;
  shell(`<div class="ahero"><div class="lab">${PRODUCTS.ask.lab}</div><h1>${S.name?esc(S.name)+", the ":"The "}<i>${esc(r.btype.replace(/^the /i,""))}</i></h1>
@@ -2871,7 +3168,7 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
  <p class="note">Real calculation from your birthday. The meaning is in the parts below.</p>
  ${prev.length?`<details class="same"><summary>01 and 02 · Who you are and the big picture <small>Same as last time. Tap to read again.</small></summary>${free2}</details>`:free2}
  <div class="cnt">${OPEN?`All ${parts} parts are open. Yours to keep 🤍`:`${T.length} more parts are ready for ${S.name?esc(S.name):"you"} 👇`}</div>
- ${T.map(lock).join("")}
+ ${list}
  ${OPEN?"":`<div class="price" id="askPrice"><div class="lab">Unlock all ${parts} parts</div><h3>Read the rest of your answer</h3>
   <div class="opt on" data-p="5"><i></i><div><b>5 readings<span class="best">BEST</span></b>$0.99 each · 4 more questions, or one for a friend</div><span class="p">$4.99</span></div>
   <div class="opt" data-p="1"><i></i><div><b>This reading only</b>All ${parts} parts of this answer</div><span class="p">$1.99</span></div>
@@ -2943,7 +3240,7 @@ function extras(){const r=window.__R,s=$("luckS");if(!r||!s)return;const box=s.q
  g.innerHTML=`<div class="gdh"><span class="k">Your good days · next 45 days</span>${all?"":'<span class="pf">Partly free</span>'}</div><div class="gdl">${D.map((d,i)=>`<div><b>${d.toLocaleDateString(undefined,{month:"short",day:"numeric"})}</b><small>${d.toLocaleDateString(undefined,{weekday:"short"})}</small>${all||i<2?`<em>good for ${__READ.dayFor(r,br(d))}</em>`:`<em class="lock">🔒</em>`}</div>`).join("")}</div><p class="gdn">Days when your balancing element, ${r.useEl}, rules the day.${all?"":" Any reading opens what each day is best for."}</p>`;
  g.onclick=()=>{track("gooddays");open("gooddays")}}
 function entry(){const r=window.__R;if(!r)return;
- const mk=(id,after,src)=>{if(!after||$(id))return;const c=document.createElement("div");c.id=id;c.className="askCta";c.innerHTML=`<span class="ai">🔮</span><div>Ask your chart one question<small>A 17-part reading. First 2 parts free.</small></div><span class="ar">→</span>`;c.onclick=()=>open(src);after.after(c)};
+ const mk=(id,after,src)=>{if(!after||$(id))return;const c=document.createElement("div");c.id=id;c.className="askCta";c.innerHTML=`<span class="ai">🔮</span><div>Ask your chart one question<small>Your first reading has 24 parts, 2 of them free.</small></div><span class="ar">→</span>`;c.onclick=()=>open(src);after.after(c)};
  mk("askCta1",$("chatCta")||$("tcard"),"type");
  const ls=$("luckS");if(ls){const w=ls.querySelector(".wrap")||ls;if(!$("askCta2")){const c=document.createElement("div");c.id="askCta2";c.className="askCta";c.style.margin="14px 0 0";c.innerHTML=`<span class="ai">🔮</span><div>Something on your mind today?<small>Ask your chart. First 2 parts free.</small></div><span class="ar">→</span>`;c.onclick=()=>open("today");w.appendChild(c)}}
  todayTal();extras()}
@@ -2951,7 +3248,7 @@ document.addEventListener("saju",()=>setTimeout(entry,60));document.addEventList
 if(document.readyState==="complete")setTimeout(fromLink,500);else addEventListener("load",()=>setTimeout(fromLink,500));setTimeout(backBar,900);
 function shopRow(){const h=$("shop19");if(!h||$("askRow"))return;const first=h.querySelector(".row");if(!first)return;
  const b=document.createElement("button");b.className="row";b.id="askRow";b.type="button";
- b.innerHTML=`<span class="ic">🔮</span><span><b>Ask your chart · 17-part reading</b><small>Your question, read from your four pillars. Partly free.</small></span><span class="pr">From $0.99</span>`;
+ b.innerHTML=`<span class="ic">🔮</span><span><b>Ask your chart · 24-part reading</b><small>Your question, read from your four pillars. Partly free.</small></span><span class="pr">From $0.99</span>`;
  b.onclick=()=>{track("shop-ask");open("shop")};first.before(b)}
 if(document.readyState=="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(shopRow,50));else setTimeout(shopRow,50);
 window.__ASK=open;window.__BD=BD;

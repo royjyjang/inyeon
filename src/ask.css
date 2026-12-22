@@ -60,7 +60,7 @@
 #ask .lk.sec2{background:linear-gradient(135deg,#3e2723,#5b3a2e);color:#fff;border-radius:18px;padding:18px 18px;margin:18px 0 0;border:0}
 #ask .lk.sec2 .lab{color:#ffd27a}
 #ask .lk.sec2 h2{color:#fff}
-#ask .lk.sec2:after{filter:invert(1)}
+#ask .lk.sec2:after{filter:invert(1);right:16px}
 #ask .lk.sec2 .bars i{background:linear-gradient(90deg,#ffffff26,#ffffff12)}
 #ask .cnt{text-align:center;font:600 13px AP,sans-serif;color:var(--sub);margin:22px 0 10px}
 #ask .price{background:#fff;border:1.5px solid #3e2723;border-radius:22px;padding:18px;margin:8px 0 0}
@@ -160,3 +160,31 @@
 #askBack .go2 b{display:block;font-weight:600}
 #askBack .x2{background:none;border:0;color:inherit;font-size:22px;line-height:1;width:44px;height:44px;cursor:pointer;opacity:.8}
 #ask .thanks a{color:#791c25;font-weight:600}
+/* long parts: 12-month chart, three steps, ten-year road */
+#ask .mon12{margin:18px 0 6px;padding:16px 14px 12px;background:#fff;border:1px solid var(--line);border-radius:16px}
+#ask .mon12 .cap{margin:0 0 12px;font-size:13px;font-weight:600;color:#3e2723}
+#ask .mon12 .b,#ask .road{display:flex;gap:5px}
+#ask .mon12 .b span,#ask .road span{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+#ask .mon12 .b span:before,#ask .road span:before{content:"";flex:1}
+#ask .mon12 .b span{height:105px}#ask .road span{height:105px}
+#ask .mon12 .b i,#ask .road i{width:100%;height:calc(var(--h)*.78);border-radius:5px 5px 2px 2px;background:#e3d8ca;flex:none}
+#ask .mon12 small,#ask .road small{font-size:12px;line-height:14px;color:var(--sub);flex:none}
+#ask .mon12 .hi i,#ask .mon12 .key i.hi,#ask .road .hi i{background:#791c25}
+#ask .mon12 .hi small,#ask .road .hi small{color:#791c25;font-weight:700}
+#ask .mon12 .lo i,#ask .mon12 .key i.lo{background:#fff;box-shadow:inset 0 0 0 1.5px #a89a8b}
+#ask .mon12 .key{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:12px 0 0;font-size:13px;line-height:1.4;color:var(--sub)}
+#ask .mon12 .key i{width:11px;height:11px;border-radius:3px;flex:none}#ask .mon12 .key i.lo{margin-left:8px}
+#ask .plan{list-style:none;margin:16px 0;padding:0;border-top:1px solid var(--line)}
+#ask .plan li{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.55}
+#ask .plan b{flex:0 0 92px;font-size:13.5px;line-height:1.75;color:#791c25}
+#ask .plan span{flex:1}
+#ask .road{margin:14px 0}
+#ask .road .now i{background:#3e2723}#ask .road .now small{color:#3e2723;font-weight:700}
+#ask .src{font-size:13.5px;color:var(--sub)}
+/* locked: everything after the question is one short list */
+#ask .toc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 16px 4px;margin:22px 0 0}
+#ask .toc h3{font:500 21px/1.3 AF,serif;margin:4px 0 6px}
+#ask .toc .lk{display:flex;gap:9px;padding:11px 28px 11px 0;font-size:15.5px;line-height:1.45}
+#ask .toc .lk:last-child{border:0}
+#ask .toc .lk em{font-style:normal;flex:0 0 24px}
+#ask .toc .lk:after{top:14px;right:0;width:15px;height:15px}

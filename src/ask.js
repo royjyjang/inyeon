@@ -71,7 +71,7 @@ const BD=v=>{const [y,m,d]=(v||"").split("-").map(Number),o=(a,z,f,c)=>{let t=""
 function form(){const r=window.__R,L=lib().filter(x=>String(x.id).split("|")[0]===String(r.bnum));
  shell(`<div class="lab">Ask your chart · first 2 parts free</div>
  <h1>What's on your mind, <i>${esc(r.btype)}</i>?</h1>
- <p class="lede">Three quick taps. We read your four pillars against it and write you a 17-part reading.</p>
+ <p class="lede">Three quick taps. We read your four pillars against it. Your first reading has 24 parts, and 2 are free.</p>
  ${L.length?`<div class="lib"><div class="lab" style="color:#6b5f57">Your readings</div>${L.slice(0,3).map(x=>`<button type="button" data-id="${x.id}">${esc(x.q||"My reading")}<br><small>${new Date(x.t).toLocaleDateString(undefined,{month:"short",day:"numeric"})} · ${esc(x.bt)}</small></button>`).join("")}</div>`:""}
  <div class="q"><div class="lab">1 of 3 · Love</div><h3>Where's your heart right now?</h3><div class="chips" data-k="love">${LOVE.map(([k,t])=>`<button type="button" data-v="${k}">${t}</button>`).join("")}</div>
  <div class="tb" id="askTb"${S.love&&S.love!=="single"||S.tb?"":" hidden"}><b>Their birthday</b> <small>optional · we read both charts together</small>${BD(S.tb)}</div></div>
@@ -104,7 +104,7 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
  const C=(window.__DY||{}).cur,strong=(GX.ratio||0)>=0.5;
  const id=idOf(r,S);if(!fromLib)saveLib({id,t:Date.now(),bt:r.btype,love:S.love,work:S.work,q:S.q,name:S.name,tb:S.tb});
  const day=DB&&DB.DAY?DB.DAY[di]:"";const big=DB&&DB.GEOK&&GX.gk!=null?DB.GEOK[GX.gk][strong?0:1]:"";
- const p1=[`In Korean saju, the day you were born is the heart of your chart. Yours is ${pil(ds,db)}${S.name?", "+esc(S.name):""}.`,esc(day.replace(/^\w+: (.)/,(z,c)=>c.toUpperCase()))].filter(Boolean);
+ const p1=[`In Korean saju, the day you were born is the heart of your chart. Yours is ${pil(ds,db)}${S.name?", "+esc(S.name):""}.`,esc(day.replace(/^\w+: (.)/,(z,c)=>c.toUpperCase())),__DEEP.picture(P.month[1],ds)].filter(Boolean);
  const p2=[esc(big),`Here's the part people miss: the element that balances your chart is <b>${r.useEl}</b>. When ${r.useEl} shows up in a year, a month or a person, things move. The month it shows up strongest is <b>${kM}</b>.`].filter(Boolean);
  const OPEN=isOpen(id),prev=earlier(r,id),T=__READ(r,S,{C,strong,prev});
  /* locked: titles only, and the first sentence of the answer with the result blurred */
@@ -112,6 +112,8 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
  const tease=b=>{const L=((/<p>(.*?)<\/p>/.exec(b)||[])[1]||"").replace(/([.!?])\s+(?=[A-Z<“])/g,"$1\n").split("\n"),n=t=>t.replace(/<b>.*?<\/b>/g,"").split(/\s+/).filter(Boolean).length,k=n(L[0])<4&&L[1]?2:1;return hide(L.slice(0,k).join(" "))+(L.length>k?" "+DOT+DOT:"")};
  const lock=(x,i)=>{const c=i===T.length-1?" sec2":"",h=`<div class="lab">${String(i+3).padStart(2,"0")} · ${x.l}</div><h2><em>${x.e}</em>${x.t}</h2>`;
   return OPEN?`<div class="sec op${c}">${h}${x.b}</div>`:`<div class="lk${c}">${h}${i?"":`<p class="tz">${tease(x.b)}</p>`}<div class="bars"><i style="width:96%"></i><i style="width:88%"></i><i style="width:64%"></i></div></div>`};
+ /* locked list: the question's own parts one by one, the rest as one short list, the secret line last */
+ const qn=T.filter(x=>x.l==="Your question").length,rows=T.slice(qn,-1),list=OPEN?T.map(lock).join(""):T.slice(0,qn).map(lock).join("")+`<div class="toc"><div class="lab">Also in this reading</div><h3>${T.some(x=>x.k==="d-road")?"Your whole chart, part by part":"More from your chart"}</h3>${rows.map(x=>`<div class="lk"><em>${x.e}</em><span>${x.t}</span></div>`).join("")}</div>`+lock(T[T.length-1],T.length-1);
  const parts=T.length+2,free2=`<div class="sec"><div class="lab">01 · Who you are <span class="free">FREE</span></div><h2>${esc(r.btype)}, explained</h2>${p1.map(t=>`<p>${t}</p>`).join("")}</div>
  <div class="sec"><div class="lab">02 · The big picture <span class="free">FREE</span></div><h2>${esc(GX.jong||GX.geok||"Your pattern")}</h2>${p2.map(t=>`<p>${t}</p>`).join("")}</div>`;
  shell(`<div class="ahero"><div class="lab">${PRODUCTS.ask.lab}</div><h1>${S.name?esc(S.name)+", the ":"The "}<i>${esc(r.btype.replace(/^the /i,""))}</i></h1>
@@ -127,7 +129,7 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
  <p class="note">Real calculation from your birthday. The meaning is in the parts below.</p>
  ${prev.length?`<details class="same"><summary>01 and 02 · Who you are and the big picture <small>Same as last time. Tap to read again.</small></summary>${free2}</details>`:free2}
  <div class="cnt">${OPEN?`All ${parts} parts are open. Yours to keep 🤍`:`${T.length} more parts are ready for ${S.name?esc(S.name):"you"} 👇`}</div>
- ${T.map(lock).join("")}
+ ${list}
  ${OPEN?"":`<div class="price" id="askPrice"><div class="lab">Unlock all ${parts} parts</div><h3>Read the rest of your answer</h3>
   <div class="opt on" data-p="5"><i></i><div><b>5 readings<span class="best">BEST</span></b>$0.99 each · 4 more questions, or one for a friend</div><span class="p">$4.99</span></div>
   <div class="opt" data-p="1"><i></i><div><b>This reading only</b>All ${parts} parts of this answer</div><span class="p">$1.99</span></div>
@@ -199,7 +201,7 @@ function extras(){const r=window.__R,s=$("luckS");if(!r||!s)return;const box=s.q
  g.innerHTML=`<div class="gdh"><span class="k">Your good days · next 45 days</span>${all?"":'<span class="pf">Partly free</span>'}</div><div class="gdl">${D.map((d,i)=>`<div><b>${d.toLocaleDateString(undefined,{month:"short",day:"numeric"})}</b><small>${d.toLocaleDateString(undefined,{weekday:"short"})}</small>${all||i<2?`<em>good for ${__READ.dayFor(r,br(d))}</em>`:`<em class="lock">🔒</em>`}</div>`).join("")}</div><p class="gdn">Days when your balancing element, ${r.useEl}, rules the day.${all?"":" Any reading opens what each day is best for."}</p>`;
  g.onclick=()=>{track("gooddays");open("gooddays")}}
 function entry(){const r=window.__R;if(!r)return;
- const mk=(id,after,src)=>{if(!after||$(id))return;const c=document.createElement("div");c.id=id;c.className="askCta";c.innerHTML=`<span class="ai">🔮</span><div>Ask your chart one question<small>A 17-part reading. First 2 parts free.</small></div><span class="ar">→</span>`;c.onclick=()=>open(src);after.after(c)};
+ const mk=(id,after,src)=>{if(!after||$(id))return;const c=document.createElement("div");c.id=id;c.className="askCta";c.innerHTML=`<span class="ai">🔮</span><div>Ask your chart one question<small>Your first reading has 24 parts, 2 of them free.</small></div><span class="ar">→</span>`;c.onclick=()=>open(src);after.after(c)};
  mk("askCta1",$("chatCta")||$("tcard"),"type");
  const ls=$("luckS");if(ls){const w=ls.querySelector(".wrap")||ls;if(!$("askCta2")){const c=document.createElement("div");c.id="askCta2";c.className="askCta";c.style.margin="14px 0 0";c.innerHTML=`<span class="ai">🔮</span><div>Something on your mind today?<small>Ask your chart. First 2 parts free.</small></div><span class="ar">→</span>`;c.onclick=()=>open("today");w.appendChild(c)}}
  todayTal();extras()}
@@ -207,7 +209,7 @@ document.addEventListener("saju",()=>setTimeout(entry,60));document.addEventList
 if(document.readyState==="complete")setTimeout(fromLink,500);else addEventListener("load",()=>setTimeout(fromLink,500));setTimeout(backBar,900);
 function shopRow(){const h=$("shop19");if(!h||$("askRow"))return;const first=h.querySelector(".row");if(!first)return;
  const b=document.createElement("button");b.className="row";b.id="askRow";b.type="button";
- b.innerHTML=`<span class="ic">🔮</span><span><b>Ask your chart · 17-part reading</b><small>Your question, read from your four pillars. Partly free.</small></span><span class="pr">From $0.99</span>`;
+ b.innerHTML=`<span class="ic">🔮</span><span><b>Ask your chart · 24-part reading</b><small>Your question, read from your four pillars. Partly free.</small></span><span class="pr">From $0.99</span>`;
  b.onclick=()=>{track("shop-ask");open("shop")};first.before(b)}
 if(document.readyState=="loading")document.addEventListener("DOMContentLoaded",()=>setTimeout(shopRow,50));else setTimeout(shopRow,50);
 window.__ASK=open;window.__BD=BD;
