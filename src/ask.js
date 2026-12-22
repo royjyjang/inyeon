@@ -21,8 +21,10 @@ const LIB="inyeon-readings";
 const lib=()=>{try{return JSON.parse(localStorage.getItem(LIB)||"[]")}catch(e){return[]}};
 const saveLib=x=>{try{const L=lib().filter(r=>r.id!==x.id);L.unshift(x);localStorage.setItem(LIB,JSON.stringify(L.slice(0,10)))}catch(e){}};
 let S={love:null,work:null,q:"",name:"",tb:""},root;
-/* v46 · paid unlock. Fill the two Gumroad links when the products exist; codes live on the Gumroad receipt. */
-const PAY={g6:"https://inyeon.gumroad.com/l/readings5?wanted=true",g1:"https://inyeon.gumroad.com/l/reading1?wanted=true",codes:{"0ec3cfc01d3c30c0d5bb90d3a23e3c5ff63c41fa908973541444623cc8e6b859":6,"201dd5c64c80141511ab53be135e5da42c65ed53521cbfd74a1e146af3a49064":1}}; /* codes: {sha256(CODE): credits} */
+/* v46 · paid unlock. v50: every sale has its own code, the license key on the Gumroad receipt, and Gumroad itself tells us if it is good.
+   codes: gift codes we hand out by email, {sha256(CODE): readings}. keys: [Gumroad product id, readings]. devices: how many phones or browsers one key may open. */
+const PAY={g6:"https://inyeon.gumroad.com/l/readings5?wanted=true",g1:"https://inyeon.gumroad.com/l/reading1?wanted=true",codes:{"0ec3cfc01d3c30c0d5bb90d3a23e3c5ff63c41fa908973541444623cc8e6b859":6,"201dd5c64c80141511ab53be135e5da42c65ed53521cbfd74a1e146af3a49064":1},
+ keys:[["c7R8UOdQQkqqE3md9SWOVQ==",1],["ad7wPNFxkFeeAUs7PBVsxQ==",6]],devices:5};
 const CR="inyeon-credits",UL="inyeon-unlocked";
 /* memory fallback: if storage is blocked (some private modes), a paid unlock still works for this visit */
 const MEM={cr:null,ul:null,codes:null};
@@ -38,10 +40,21 @@ const earlier=(r,id)=>{const L=opened().filter(x=>x.split("|")[0]===String(r.bnu
 window.__OPENED=r=>opened().some(x=>x.split("|")[0]===String(r.bnum));
 const usedCodes=()=>{try{const v=localStorage.getItem("inyeon-codes");if(v)return JSON.parse(v)}catch(e){}return MEM.codes||[]};
 async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-/* a code adds its readings once per device: returns how many, 0 = wrong code, -1 = already used here */
-async function redeem(c){let h="";try{h=await sha(c.trim().toUpperCase().replace(/\s+/g,""))}catch(e){}
- const n=PAY.codes[h];if(!n){track("ask-code-bad");return 0}
- const U=usedCodes();if(U.includes(h))return -1;
+/* ask Gumroad about a license key: how many readings it is worth, or why not (see WHY) */
+async function verify(key){
+ for(const [id,n] of PAY.keys){let r,j;const ac=new AbortController(),t=setTimeout(()=>ac.abort(),12000);
+  try{r=await fetch("https://api.gumroad.com/v2/licenses/verify",{method:"POST",body:new URLSearchParams({product_id:id,license_key:key}),signal:ac.signal});j=await r.json()}catch(e){return -2}finally{clearTimeout(t)}
+  if(!j.success){if(r.status>=500||r.status===429)return -2;continue}
+  const p=j.purchase||{};if(p.refunded||p.chargebacked||(p.disputed&&!p.dispute_won))return -4;
+  return j.uses>PAY.devices?-3:n*Math.max(1,+p.quantity||1)}
+ return 0}
+/* a code adds its readings once per device: returns how many, or 0 and below when it doesn't work */
+const MAIL="<b>inyeon.seoul@gmail.com</b>",WHY=n=>({"-1":()=>`This code is already on this device.${cred()?` You have ${cred()} reading${cred()>1?"s":""} left.`:" Every new order comes with a new code."}`,"-2":()=>"We couldn't check your code just now. Please try again in a minute.","-3":()=>`This code has already opened on ${PAY.devices} devices. Email ${MAIL} with your receipt and we'll help.`,"-4":()=>"This order was refunded, so its code is closed."}[n]||(()=>`That code didn't work. Check for typos, or email ${MAIL} with your receipt and we'll fix it fast.`))();
+async function redeem(c){let key=c.trim().toUpperCase().replace(/\s+/g,""),h="";const raw=key.replace(/[^A-Z0-9]/g,"");if(raw.length===32)key=raw.match(/.{8}/g).join("-");
+ try{h=await sha(key)}catch(e){}
+ const U=usedCodes();if(h&&U.includes(h))return -1;
+ let n=PAY.codes[h]||0;if(!n&&/^[A-Z0-9]{8}(-[A-Z0-9]{8}){3}$/.test(key))n=await verify(key);
+ if(n<1){track("ask-code-"+(n?"no"+-n:"bad"));return n}
  U.push(h);MEM.codes=U;try{localStorage.setItem("inyeon-codes",JSON.stringify(U))}catch(e){}setCred(cred()+n);track("ask-code-ok-"+n);return n}
 /* the reading someone went to pay for. TikTok, Instagram and others open links in their own small browser, where a new tab often does nothing: there we pay in the same tab */
 const INAPP=/Instagram|FBAN|FBAV|musical_ly|Bytedance|TikTok|Snapchat|KAKAOTALK|Line\/|Barcelona/i.test(navigator.userAgent),PEND="inyeon-pending";
@@ -57,7 +70,7 @@ async function fromLink(){const m=/[?&]code=([A-Za-z0-9-]{6,40})/.exec(location.
  const n=await redeem(m[1]),id=pend(),say=t=>window.__W&&__W.toast&&__W.toast(t);
  if(cred()>0&&id){recall(id);unlock(id);return}
  if(n>0)say(window.__R?`${n>1?n+" readings are":"Your reading is"} ready. Ask your chart anything.`:`${n>1?n+" readings are":"Your reading is"} ready. Enter your birthday first.`);
- else say(n<0?"This code is already used on this device.":"That code didn't work. Email inyeon.seoul@gmail.com and we'll fix it.")}
+ else say(WHY(n).replace(/<[^>]+>/g,""))}
 const top=()=>`<div class="top"><span class="mk">INYEON <span>SEOUL</span></span><button class="x" aria-label="Close" type="button">×</button></div>`;
 function shell(html){if(!root){root=document.createElement("div");root.id="ask";document.body.appendChild(root)}
  root.hidden=false;document.documentElement.style.overflow="hidden";root.innerHTML=`<div class="w">${top()}${html}</div>`;root.scrollTop=0;
@@ -136,7 +149,7 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
   <p class="plus">Any reading also opens every hidden sign in your chart and all 12 months of 2027.</p>
   <button class="go" id="askBuy" type="button" style="background:#3e2723;color:#fff">Unlock now</button>
   <div id="askThx"></div>
-  <div class="code"><button type="button" id="askHave">I have a code</button><div id="askCodeBox" hidden><input type="text" id="askCode" placeholder="INYEON-…" autocomplete="off" autocapitalize="characters"><button type="button" id="askUse">Unlock</button></div></div>
+  <div class="code"><button type="button" id="askHave">I have a code</button><div id="askCodeBox" hidden><input type="text" id="askCode" placeholder="Paste your code" autocomplete="off" autocapitalize="characters"><button type="button" id="askUse">Unlock</button></div></div>
   <p class="fine" style="margin-top:10px">Paid safely through Gumroad. Unused readings: full refund within 7 days.</p></div>`}
  <button class="go" id="askShare" type="button" style="background:#fff;margin-top:22px">Share my type and question</button>
  <div class="rec"><div class="lab">You might also like</div><h3>Picked for your chart</h3><div id="askRec"></div></div>
@@ -154,11 +167,11 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
   if(cred()>0){track("ask-unlock-credit");return unlock(id)}
   track("ask-buy-"+p);try{localStorage.setItem(PEND,JSON.stringify({id,t:Date.now()}))}catch(e){}
   const u=p==="6"?PAY.g6:PAY.g1;
-  $("askThx").innerHTML=`<div class="thanks"><b>${INAPP?"Opening checkout…":"Checkout opened in a new tab."}</b><br>Your unlock code is on the Gumroad receipt (and in your email). Come back here and tap “I have a code”.<br><a href="${u}">Nothing opened? Pay here.</a></div>`;$("askCodeBox").hidden=false;
+  $("askThx").innerHTML=`<div class="thanks"><b>${INAPP?"Opening checkout…":"Checkout opened in a new tab."}</b><br>Your code is on the Gumroad receipt and in your email, under “License key”. Copy it, come back here and paste it below.<br><a href="${u}">Nothing opened? Pay here.</a></div>`;$("askCodeBox").hidden=false;
   if(INAPP)location.href=u;else window.open(u,"_blank","noopener")};
  $("askHave").onclick=()=>{$("askCodeBox").hidden=false;$("askCode").focus()};
- $("askUse").onclick=async()=>{const c=$("askCode").value.trim();if(!c)return;const n=await redeem(c);
-  if(n<1){$("askThx").innerHTML=`<div class="thanks">${n?"This code was already used on this device.":"That code didn't work. Check for typos, or email <b>inyeon.seoul@gmail.com</b> with your receipt and we'll fix it fast."}</div>`;return}
+ $("askUse").onclick=async()=>{const c=$("askCode").value.trim(),u=$("askUse");if(!c||u.disabled)return;u.disabled=true;u.textContent="Checking…";const n=await redeem(c);u.disabled=false;u.textContent="Unlock";
+  if(n<1){$("askThx").innerHTML=`<div class="thanks">${WHY(n)}</div>`;return}
   unlock(id)};
  $("askShare").onclick=shareFn;
  function shareFn(){return shareIt()}
