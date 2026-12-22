@@ -140,6 +140,7 @@ body.v20 #luckS .box,body.v20 #deepS .box,body.v20 #out2 .box,body.v20 .band .bo
 /* rows of holes between parts of one sheet */
 #lkCards,#todayTal,#goodDays,#pvToday{background-image:radial-gradient(circle at 2.5px 2px,rgba(130,72,66,.6) .9px,transparent 1.35px)!important;background-size:6px 4px!important;background-repeat:repeat-x!important;background-position:0 0!important;border:0!important}
 #todayTal,#goodDays{background-color:transparent!important;border-radius:0!important;padding:24px 0 22px!important;margin:8px 0 0!important}
+#todayTal .buy{padding-left:14px!important;padding-right:14px!important;white-space:nowrap}
 #todayTal{grid-template-columns:92px 1fr;gap:18px}
 #todayTal img{width:92px;border-radius:2px;transform:rotate(-2.2deg);box-shadow:1.5px 2px 0 rgba(91,16,32,.25),4px 7px 12px rgba(91,16,32,.28)}
 #todayTal .k,#goodDays .k,.mt .lab{font:700 11px/1.35 AP,Rubik,sans-serif!important;letter-spacing:.1em!important;color:#9c1f35!important}
