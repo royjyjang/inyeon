@@ -20,7 +20,7 @@ function nameHTML(t){t=String(t||"").replace(/^The /,"");var w=t.split(" ");var 
 window.__PC=function(r,el,o){var ds=r.ds,b=r.P.day[1];el=el||ELS[ds];
  var fo=!(o&&o.plain)&&window.__FOIL?__FOIL(r.P):null,fi=fo&&__FOILINFO[fo];
  var nm=String(r.btype||"").replace(/^The /,""),fz=Math.min(15.5,190/(nm.length+1)).toFixed(2);
- return '<div class="pc pc19 pcA e19-'+el+(fo?' foil foil-'+fo:'')+'" style="--c:'+COL[el]+'"><div class="meta"><i class="sq">'+SEAL+'</i>'+(fi?'<span class="ftag">✦ '+fi[0]+'</span>':'')+'<span class="serial">No. '+String(r.bnum).padStart(3,"0")+' / 060</span></div><div class="win"><div class="ch">'+(window.__CHARF?__CHARF(el,b,false):'')+'</div></div><div class="nm" style="font-size:'+fz+'cqw">'+nameHTML(r.btype)+'</div><div class="kr" lang="ko">'+KN[ds]+AK[b]+'</div><div class="ed"><span>INYEON SEOUL</span><span>'+(ds%2?"Yin":"Yang")+' '+el+'</span></div>'+(fo?'<i class="sheen"></i>':'')+'</div>'};
+ return '<div class="pc pc19 pcA e19-'+el+(fo?' foil foil-'+fo:'')+'" style="--c:'+COL[el]+'"><div class="meta"><i class="sq">'+SEAL+'</i>'+(fi?'<span class="ftag">✦ '+fi[0]+'</span>':'')+'<span class="serial">No. '+String(r.bnum).padStart(3,"0")+' / 060</span></div><div class="win"><div class="ch">'+(window.__CHARF?__CHARF(el,b,false):'')+'</div></div><div class="nm" style="--fz:'+fz+';font-size:'+fz+'cqw">'+nameHTML(r.btype)+'</div><div class="kr" lang="ko">'+KN[ds]+AK[b]+'</div><div class="ed"><span>INYEON SEOUL</span><span>'+(ds%2?"Yin":"Yang")+' '+el+'</span></div>'+(fo?'<i class="sheen"></i>':'')+'</div>'};
 function setMe(el){document.documentElement.style.setProperty("--me",COL[el]||COL.Wood)}
 function ready(fn){document.readyState!="loading"?fn():document.addEventListener("DOMContentLoaded",fn)}
 ready(function(){
@@ -137,3 +137,7 @@ document.addEventListener('click',function(e){if(e.target.closest&&e.target.clos
  document.addEventListener('saju',function(){setTimeout(show,80)});
  window.addEventListener('resize',show);
 })();
+/* v50 · iPhones before iOS 16: tell every card how wide it is (see old_phones in build.py) */
+(function(){if(!window.CSS||!CSS.supports||CSS.supports("width","1cqw"))return;let q=0;
+const fit=()=>{q=0;document.querySelectorAll(".pc19").forEach(e=>{const w=e.clientWidth;if(w)e.style.setProperty("--cq",w/100+"px")})},soon=()=>{if(!q)q=requestAnimationFrame(fit)};
+new MutationObserver(soon).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","hidden"]});addEventListener("resize",soon);soon()})();

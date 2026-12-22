@@ -22,7 +22,7 @@
   .face{color:#3e2723;box-shadow:0 1px 0 #fff inset,0 0 0 1px #3e27231a!important;container-type:inline-size;position:absolute;inset:0;border-radius:18px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--tone);box-shadow:inset 0 0 0 1px #ffffff40,inset 0 -2px 3px #0000001f}
   .front{background:none;box-shadow:none!important}
   .back{transform:rotateY(180deg);background:#fffdf9;display:grid;place-items:center}
-  .back:before{content:'';position:absolute;inset:4%;border:1px solid #cbbfab;border-radius:4cqw}
+  .back:before{content:'';position:absolute;inset:4%;border:1px solid #cbbfab;border-radius:12px;border-radius:4cqw}
   .back .mini{position:absolute;bottom:10%;letter-spacing:.35em}
   .back .emb{width:27%;opacity:.17;filter:grayscale(1)}.back .emb svg{display:block;width:100%;height:auto}
   .grain{position:absolute;inset:0;pointer-events:none;opacity:.45;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .15 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
