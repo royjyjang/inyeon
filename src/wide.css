@@ -11,6 +11,7 @@ body:not(.has)::before{aspect-ratio:auto;height:480px;background-position:50% 10
 body{max-width:none!important;margin:0!important;padding-bottom:0!important}body.has{padding-bottom:64px!important}
 /* ---- top line: logo left, the five places right ---- */
 nav{max-width:none!important;height:84px!important;box-sizing:border-box;padding:0 max(44px,calc(50% - 560px))!important;position:sticky!important;top:0;z-index:30!important}
+#out{scroll-margin-top:84px}/* the menu stays on top: keep the card below it */
 body.has nav{background:var(--p-pk) var(--p-tile) 50% 0/400px 480px!important}
 .wis{font-size:16px}
 .tabs{top:17px!important;bottom:auto!important;left:auto!important;right:max(30px,calc(50% - 574px))!important;transform:none!important;width:auto!important;max-width:none!important;height:50px;display:flex!important;gap:2px;padding:0!important;background:none!important;box-shadow:none!important}
