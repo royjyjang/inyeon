@@ -1,5 +1,5 @@
 /* ---- My Type: what stands under the card ---- */
-#tcard .pc19{width:min(76%,320px)!important}
+#tcard .pc19{width:min(76%,320px)!important;box-shadow:min(6.4vw,25px) min(9.8vw,38px) 1.8px rgba(24,1,8,.6)!important}
 #tcard .pcm{margin-top:24px!important}
 .hook{max-width:350px;margin:13px auto 0;text-align:center}
 .hook .big{margin:0;color:var(--p-on)!important;font:400 31px/1.13 "WM",serif!important;letter-spacing:-.015em;text-wrap:balance;text-shadow:var(--p-onp)}

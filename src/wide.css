@@ -1,7 +1,7 @@
 /* ===== wide screens: the table fills the whole window, nothing sits in a phone-width strip ===== */
-html{background:var(--p-pk) var(--p-tile) 50% 0/400px 480px!important}
+html{background:var(--p-pk) var(--p-tile) 50% 0/240px 240px!important}
 body{box-shadow:none!important;clip-path:none!important}
-/* tablets held upright: one column, and the letters run off both edges like on a phone */
+/* tablets held upright: one column, and the posters run off both edges like on a phone */
 @media(min-width:520px) and (max-width:899px){
 body{max-width:600px!important}
 .tabs{max-width:600px!important}
@@ -9,7 +9,7 @@ body:not(.has){max-width:none!important}
 body:not(.has) nav{padding:0 calc(max(0px,50vw - 300px) + 24px)!important}
 body:not(.has) #top .wrap{max-width:552px!important;margin:0 auto!important}
 .v19stage{height:calc(var(--ch) + 18px)!important}
-body,#top{--fs:62px;--lt:22px;--ch:clamp(132px,min(calc(100vh - 480px),70vw),620px);--kt:calc(var(--ch) + 14px - var(--k))}
+body,#top{--fs:62px;--ch:clamp(132px,min(calc(100vh - 480px),70vw),620px);--k:min(calc(var(--ch) + 20px),60vw)}
 #top h1.bias19 .ey19{font-size:17px!important}
 }
 @supports(height:1svh){@media(min-width:520px) and (max-width:899px){body,#top{--ch:clamp(132px,min(calc(100svh - 480px),70vw),620px)}}}
@@ -18,7 +18,7 @@ body{max-width:none!important;margin:0!important;padding-bottom:0!important}body
 /* ---- top line: logo left, the five places right ---- */
 nav{max-width:none!important;height:84px!important;box-sizing:border-box;padding:0 max(44px,calc(50% - 560px))!important;position:sticky!important;top:0;z-index:30!important}
 #out{scroll-margin-top:84px}/* the menu stays on top: keep the card below it */
-body.has nav{background:var(--p-pk) var(--p-tile) 50% 0/400px 480px!important}
+body.has nav{background:var(--p-pk) var(--p-tile) 50% 0/240px 240px!important}
 .wis{font-size:16px}
 .tabs{top:17px!important;bottom:auto!important;left:auto!important;right:max(30px,calc(50% - 574px))!important;transform:none!important;width:auto!important;max-width:none!important;height:50px;display:flex!important;gap:2px;padding:0!important;background:none!important;box-shadow:none!important}
 .tabs button{display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:9px;height:50px;padding:0 18px!important;color:var(--p-on)!important;font:600 13.5px/1 AP,Rubik,sans-serif!important;letter-spacing:0!important}
@@ -33,10 +33,11 @@ body.has nav{background:var(--p-pk) var(--p-tile) 50% 0/400px 480px!important}
 :root{--wfs:clamp(52px,min(5.3vw,10.8vh),78px)}
 body:not(.has) nav{position:relative!important;padding:0 max(44px,calc(50% - 600px))!important}
 body:not(.has) #top{box-sizing:border-box;min-height:max(556px,calc(100vh - 84px));margin:0!important;padding:0 max(44px,calc(50% - 600px)) 24px!important;display:grid;align-items:center;overflow:clip}
-/* the shop window stands right of the headline: the letters begin where the headline ends, the cards stand in front of their lower half */
-#top{--fs:var(--wfs);--k:max(250px,min(33.3vw,calc((100vh - 206px)/1.4),540px));--lw:calc(.98*var(--k));--lt:0px;--kt:calc(.38*var(--k))}
-.v19stage{height:calc(1.4*var(--k))!important}
-.v19stage::before{margin-left:calc(-.822*var(--k))}
+/* one wide picture of the wall: plain paint for the words on the left, posters from the middle to the right edge, the big card in front of them */
+body:not(.has){background:url(img/ui/posters-w.webp) 0 0/cover no-repeat,var(--p-pk)!important}
+body:not(.has) #top::before{display:none}
+#top{--fs:var(--wfs);--k:max(250px,min(35vw,calc(100vh - 210px),600px));--kt:0px}
+.v19stage{height:var(--k)!important}
 body:not(.has) #top .wrap{max-width:none!important;width:100%;padding:0!important;margin:0!important}
 #top .wrap>div:first-child{display:grid;grid-template-columns:minmax(0,12fr) minmax(0,9fr);column-gap:40px;grid-template-rows:1fr auto auto 1fr}
 #top h1.bias19{grid-column:1;grid-row:2;margin:0 0 26px!important}#top h1.bias19 .ey19{font-size:15px!important;margin-bottom:12px}
@@ -100,11 +101,11 @@ body.v20 footer.band>.wrap{max-width:1000px!important;margin:40px auto 0!importa
 @media(min-width:1600px) and (min-height:820px){
 :root{--wfs:clamp(78px,min(4.8vw,9vh),92px)}
 body:not(.has) nav,body:not(.has) #top{padding-left:max(44px,calc(50% - 740px))!important;padding-right:max(44px,calc(50% - 740px))!important}
-#top{--k:max(250px,min(30vw,calc((100vh - 206px)/1.4),560px))}
+#top{--k:max(250px,min(31vw,calc(100vh - 250px),680px))}
 #top #f{max-width:540px}
 }
 /* small windows: the form gives way to the cards */
 @media(min-width:900px) and (max-width:1099px){
-#top{--k:max(230px,min(30vw,calc((100vh - 206px)/1.4)))}
+#top{--k:max(230px,min(34vw,calc(100vh - 230px)))}
 #top #f{max-width:41vw}
 }

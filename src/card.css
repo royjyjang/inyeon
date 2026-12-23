@@ -2,7 +2,7 @@
    all sizes in cqw (1/100 of the card's own width), so the same card works at 60 px and at 700 px */
 .pc19{position:relative;width:100%;aspect-ratio:.69;border:0;border-radius:4.8cqw;border-radius:clamp(5px,5.4%,24px)/clamp(5px,3.73%,24px);overflow:hidden;isolation:isolate;container-type:inline-size;background:var(--c);color:#4d0d18;text-align:left;font-family:"Instr",AP,sans-serif;box-shadow:0 14px 26px rgba(38,0,8,.34),0 3px 6px rgba(38,0,8,.24)}
 .pc19 *{text-shadow:none}
-.pc19 .gl{position:absolute;left:-1cqw;right:-1cqw;top:43cqw;z-index:0;display:flex;justify-content:space-between;font:400 57cqw/.86 'Inyeon Hangul',sans-serif;color:#fff;opacity:.62;pointer-events:none;-webkit-user-select:none;user-select:none}
+.pc19 .gl{position:absolute;left:-1cqw;right:-1cqw;top:43cqw;z-index:0;display:flex;justify-content:space-between;font:400 57cqw/.86 'Inyeon Hangul',sans-serif;color:#fff;opacity:.4;pointer-events:none;-webkit-user-select:none;user-select:none}
 .pc19 .gl b{font-weight:400}
 .pc19 .ch{position:absolute;left:0;width:100%;bottom:-13cqw;z-index:2;pointer-events:none}
 .pc19 .ch svg{display:block;width:100%!important;height:auto!important;overflow:visible}

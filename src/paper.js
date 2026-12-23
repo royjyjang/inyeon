@@ -26,8 +26,6 @@ ready(function(){
   // where two of one colour still meet, trade places with a card of the same rarity further on
   var hue=function(k){return q[k]==null?"":ES[q[k]%10]},rank=function(k){return (window.__FOIL&&__FOIL(chart(q[k])))||""};
   for(r=1;r<60;r++)if(hue(r)===hue(r-1))for(i=1;i<60;i++)if(Math.abs(i-r)>1&&rank(i)===rank(r)&&hue(i)!==hue(r-1)&&hue(i)!==hue(r+1)&&hue(r)!==hue(i-1)&&hue(r)!==hue(i+1)){e=q[i];q[i]=q[r];q[r]=e;break}
-  // the two at the sides stay: Garden Ox and Rain Pig, both plain. The one in the middle changes
-  [[".sd.a",25],[".sd.b",59]].forEach(function(s){var d=$(".v19stage "+s[0]);if(d)d.innerHTML=face(s[1],1)});
   var k=0,show=function(){who.innerHTML=face(q[k++%q.length])};window.__STAGE&&__STAGE.stop&&__STAGE.stop();show();
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(function(){if(document.body.classList.contains("has")||document.hidden)return;who.classList.add("out");
    setTimeout(function(){show();who.classList.add("in");who.classList.remove("out");who.offsetWidth;who.classList.remove("in")},340)},3400)}

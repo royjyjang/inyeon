@@ -2,49 +2,52 @@
   'use strict';
   const elements = ['Wood','Fire','Earth','Metal','Water'];
   const css=`
-  :host{display:block;--wall:var(--p-pk,#721826);--key:var(--p-onl,#ffb0c6);font:15px AP,Arial,sans-serif;color:#fff}
+  :host{display:block;--wall:var(--p-pk,#781d2c);--key:var(--p-onl,#ffb0c6);font:15px AP,Arial,sans-serif;color:#fff}
   *{box-sizing:border-box}button{color:inherit;background:none;border:0;cursor:pointer;font:inherit;min-height:44px;padding:0}
   button:focus-visible{outline:2px solid;outline-offset:3px;border-radius:6px}
   /* --c width of the card, --s width of one letter on the wall, --rt where the first row of letters begins, --f size of the words above them */
-  .scene{--h:100vh;--c:min(62vw,320px,35vh);--f:min(8.6vw,42px,5.4vh);--rt:calc(66px + 1.88*var(--f) + 14px);--s:min(57.4vw,330px,calc((var(--h) - var(--rt) - 64px)/(var(--rows)*.796)));
-   isolation:isolate;position:relative;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh;min-height:410px;background:var(--wall);padding:max(8px,env(safe-area-inset-top)) 20px max(14px,env(safe-area-inset-bottom))}
-  @supports(height:1dvh){.scene{--h:100dvh;--c:min(62vw,320px,35dvh)}}
+  .scene{--h:100vh;--c:min(70vw,370px,40vh);--f:min(8.6vw,42px,5.4vh);--rt:calc(66px + 1.88*var(--f) + 14px);--s:min(57.4vw,330px,calc((var(--h) - var(--rt) - 64px)/(var(--rows)*.796)));
+   isolation:isolate;position:relative;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh;min-height:410px;background:var(--wall) var(--p-tile,none) 50% 0/240px 240px;padding:max(8px,env(safe-area-inset-top)) 20px max(14px,env(safe-area-inset-bottom))}
+  @supports(height:1dvh){.scene{--h:100dvh;--c:min(70vw,370px,40dvh)}}
+  /* the shadow of a roof falls across the top of the wall. It slides up a little when the card is there: the sun has moved on to it */
+  .scene:before{content:'';position:absolute;z-index:0;left:-20%;width:140%;top:-60vmax;height:60vmax;background:rgba(20,1,7,.56);box-shadow:0 0 2px rgba(20,1,7,.56);transform-origin:50% 100%;transform:translateY(calc(70px + 21vw)) rotate(17deg);transition:transform 1.1s cubic-bezier(.4,0,.2,1)}
+  .go:before{transform:translateY(calc(34px + 21vw)) rotate(17deg)}
   .row{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;width:min(100%,460px);margin:0 auto}
   .logo{display:flex;gap:9px;align-items:center;font:400 19px/1 WL,sans-serif;cursor:pointer;margin-left:-3px}.logo svg{width:38px;height:38px;flex:none}.mk{display:inline-block;font:400 1em/.84 WL,sans-serif;white-space:nowrap;text-align:left}.mk span{display:block;font-size:.46em;margin:.42em 0 0;color:var(--key)}
   .mini{font:700 13.5px/1 AP,Arial,sans-serif;letter-spacing:-.005em}.tools{display:flex;gap:16px}
   .stage{position:relative;z-index:3;display:grid;place-items:start center;padding-top:max(8px,2.4vh);perspective:1000px;touch-action:none;-webkit-user-select:none;user-select:none}
   .lift{position:relative}
   .card{width:var(--c);aspect-ratio:.69;position:relative;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform;cursor:grab}
-  .shadow{position:absolute;inset:0;border-radius:12px;transform:rotate(-3deg);box-shadow:4px 26px 40px rgba(38,0,8,.5),1px 6px 12px rgba(38,0,8,.3)}
+  .shadow{position:absolute;inset:0;border-radius:5.4%/3.73%;background:rgba(24,1,8,.6);filter:blur(1.6px);transform:translate(var(--sx),var(--sy)) rotate(-3deg);--sx:calc(.085*var(--c));--sy:calc(.13*var(--c))}
   .face{position:absolute;inset:0;container-type:inline-size;border-radius:5.4%/3.73%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-  .back{transform:rotateY(180deg);background:#fff var(--p-back,url(img/ui/back-i.webp)) 0 0/100% 100%}
+  .back{transform:rotateY(180deg);background:#ffb0c6 var(--p-back,url(img/ui/back-i.webp)) 0 0/100% 100%}
   .sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,#fff0 30%,#fff5 46%,#fff9 50%,#fff5 54%,#fff0 70%);background-size:320% 100%;background-repeat:no-repeat}
   .dim{position:absolute;inset:0;pointer-events:none;background:#4d0d18;opacity:0}
   .message{position:absolute;left:max(4px,calc(50vw - 246px));bottom:calc(.024*var(--h));font:400 min(11.6vw,6.7vh,60px)/.9 WM,AP,sans-serif;letter-spacing:-.012em;text-align:left;pointer-events:none;opacity:0;transform:translateY(14px)}
   .message.on{opacity:1;transform:none;transition:opacity .3s,transform .5s cubic-bezier(.2,1.5,.4,1)}
   .message.hint{font:700 15px/1.2 AP,Arial,sans-serif;letter-spacing:0}
   .primary{position:relative;isolation:isolate;width:100%;height:58px;color:var(--p-btnt,#4d0d18);font:400 min(20px,5.3vw)/1 WM,AP,sans-serif;letter-spacing:-.012em}
-  .primary:before{content:'';position:absolute;inset:-4px -12px -13px -5px;z-index:-1;border:1px solid transparent;border-image:var(--p-btn,url(img/ui/btn-w.webp)) 0 141 0 120 fill/0 47px 0 40px stretch}
+  .primary:before{content:'';position:absolute;inset:-4px -12px -13px -5px;z-index:-1;border:1px solid transparent;padding:4px 12px 13px 5px;border-radius:37px;background:var(--p-btnc,#ffb0c6) content-box content-box;border-image:var(--p-btn,url(img/ui/btn-w.webp)) 96 141 129 120 fill/32px 47px 43px 40px stretch}
   .primary:active{transform:translateY(1.5px) scale(.994)}
-  /* the wall: a row for everything that was typed. The number stands there for a moment, then it blows up into its two letters. The day is you: its letters turn pink, the others lose their air, and the card comes out between the two */
+  /* the wall: a row for everything that was typed. The number stands there for a moment, then two sheets are pasted over it, one letter each. The day is you: its sheets turn pink and stay in the sun, the others fall into the shadow, and the card comes out of the two */
   .room{position:absolute;inset:0;z-index:1;pointer-events:none}
   .cap{position:absolute;left:max(24px,calc(50vw - 230px));top:66px;display:grid;font:400 var(--f)/.94 WM,AP,sans-serif;letter-spacing:-.018em}
   .cap span{grid-area:1/1}.cap em{font-style:normal;color:var(--key)}.cap span+span{opacity:0}
   .pick .cap span{opacity:0}.pick .cap span+span{opacity:1;animation:pop .42s cubic-bezier(.2,1.4,.4,1) both;transform-origin:0 60%}.go .cap{opacity:0;transition:opacity .2s}
   .wall{position:absolute;left:calc(50vw - .78*var(--s) + 9px);top:var(--rt);width:calc(1.559*var(--s))}
   .rw{position:absolute;left:0;width:100%;top:calc(var(--n)*.796*var(--s));height:calc(.778*var(--s))}
-  .L{position:absolute;left:calc((var(--j)*.806 - .121)*var(--s));top:calc(-.111*var(--s));width:var(--s);height:var(--s);transition:transform .62s cubic-bezier(.5,0,.15,1.06)}
-  .L img{position:absolute;inset:0;width:100%;height:100%;display:block}.L .b{opacity:0}
-  .L i{position:absolute;inset:0;animation:blow .56s cubic-bezier(.25,.8,.35,1) both;animation-delay:calc(var(--n)*.3s + var(--j)*.07s + .62s)}
-  @keyframes blow{0%{opacity:0;transform:scale(.42,.08)}14%{opacity:1}42%{transform:scale(1.1,.93)}64%{transform:scale(.955,1.05)}82%{transform:scale(1.015,.99)}100%{opacity:1;transform:none}}
+  .L{position:absolute;left:calc(var(--j)*.796*var(--s));top:calc(.004*var(--s));width:calc(.764*var(--s));height:calc(.764*var(--s));transform:rotate(calc((var(--j)*2 - 1)*(.5deg + var(--n)*.2deg)))}
+  .L i{position:absolute;inset:0;display:grid;place-items:center;font:400 calc(.6*var(--s))/1 'Inyeon Hangul',AP,sans-serif;font-style:normal;color:#721826;background:#fff;box-shadow:.7px 1.2px 0 #d9c3c8,calc(.014*var(--s)) calc(.021*var(--s)) 1px rgba(24,1,8,.62);transition:background .16s,color .16s;animation:paste .34s both;animation-delay:calc(var(--n)*.3s + var(--j)*.1s + .62s)}
+  @keyframes paste{0%{opacity:0;transform:translate(-6%,-9%) scale(1.34) rotate(-5deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}10%{opacity:1}56%{opacity:1;transform:scale(.982);animation-timing-function:ease-out}100%{opacity:1;transform:none}}
   @keyframes pop{0%{opacity:0;transform:scale(.8)}60%{opacity:1}100%{opacity:1;transform:none}}
   .n{position:absolute;left:50%;top:50%;font:400 calc(var(--z)*var(--s))/1 WM,AP,sans-serif;font-style:normal;letter-spacing:-.02em;white-space:nowrap;animation:num .5s linear both;animation-delay:calc(var(--n)*.3s + .24s)}
-  @keyframes num{0%{opacity:0;transform:translate(-50%,-50%) scale(.72)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}30%,76%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.16,.16)}}
+  @keyframes num{0%{opacity:0;transform:translate(-50%,-50%) scale(.72)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}30%,76%{opacity:1;transform:translate(-50%,-50%)}88%,100%{opacity:0;transform:translate(-50%,-50%)}}
   .k{position:absolute;left:-13px;top:50%;font:400 min(16px,4.1vw)/1 WM,AP,sans-serif;font-style:normal;white-space:nowrap;transform:translate(-50%,-50%) rotate(-90deg);animation:key .3s both;animation-delay:calc(var(--n)*.3s + .92s)}@keyframes key{from{opacity:0}}
-  .pick .rw:not(.day) .L{opacity:.26;transform:scale(.97,.9);transition:opacity .3s,transform .5s cubic-bezier(.3,0,.2,1)}.pick .rw:not(.day) .k{opacity:.4;animation:none}
-  .pick .day .b{opacity:1;transition:opacity .22s}.pick .day .L i{animation:bump .5s cubic-bezier(.3,.7,.3,1) both;animation-delay:calc(var(--j)*.05s)}.pick .day .k{color:var(--key);animation:none}
-  @keyframes bump{0%{transform:none}38%{transform:scale(1.09,1.07)}70%{transform:scale(.98,.985)}100%{transform:none}}
-  .go .rw:not(.day) .L{opacity:0;transform:scale(.72,.2);transition:opacity .26s,transform .3s cubic-bezier(.5,0,.8,.5)}.go .rw.rw .k.k{opacity:0;transition:opacity .16s}
+  .pick .rw:not(.day) .L i{color:#2b0a11;background:#665057;box-shadow:none;transition:background .32s,color .32s}.pick .rw:not(.day) .k{opacity:.4;animation:none}
+  .pick .day .L i{color:#4d0d18;background:#ffb0c6;box-shadow:.7px 1.2px 0 #d98aa1,calc(.03*var(--s)) calc(.046*var(--s)) 1.3px rgba(24,1,8,.62);animation:bump .42s cubic-bezier(.3,.7,.3,1) both;animation-delay:calc(var(--j)*.05s)}.pick .day .k{color:var(--key);animation:none}
+  @keyframes bump{0%{transform:none}40%{transform:scale(1.05) rotate(-1deg)}100%{transform:translate(-1.4%,-2.1%)}}
+  .go .rw:not(.day) .L,.go .rw:not(.day) .k{opacity:0;transition:opacity .24s}.go .rw.rw .k.k{opacity:0;transition:opacity .16s}
+  .go .day .L{opacity:0;transform:translateX(calc((.5 - var(--j))*.796*var(--s))) scale(.86) rotate(-3deg);transition:transform .24s cubic-bezier(.5,0,.8,.5),opacity .1s .15s}
   /* Skip is only a word; the button is there once the card is */
   .scene:not(.open) .primary{color:#fff;font:700 15px/1 AP,Arial,sans-serif;letter-spacing:0}.scene:not(.open) .primary:before,.scene:not(.open) .replay{visibility:hidden}
   .open .primary{animation:pop .5s cubic-bezier(.2,1.5,.4,1) .12s both}
@@ -79,7 +82,7 @@
       if(gain){gain.disconnect();gain=null}
     }
     function cancel(){timers.forEach(clearTimeout);timers=[];quiet();loop++}
-    function destroy(){cancel();removeEventListener('resize',settle);root.replaceChildren();host.replaceChildren();if(current===control)current=null}
+    function destroy(){cancel();root.replaceChildren();host.replaceChildren();if(current===control)current=null}
     function cue(freq,duration,level,noise=false){
       if(muted||!audio)return;
       if(!gain){gain=audio.createGain();gain.connect(audio.destination)}
@@ -103,21 +106,14 @@
         osc.connect(mix).connect(envelope);osc.start(t);osc.stop(t+duration);
       }
     }
-    // a balloon that fills: a short tone that jumps up, and a breath of air
-    function puff(freq,level=.05){
-      if(muted||!audio)return;
-      if(!gain){gain=audio.createGain();gain.connect(audio.destination)}
-      const t=audio.currentTime,osc=audio.createOscillator(),env=audio.createGain();
-      osc.frequency.setValueAtTime(freq*.55,t);osc.frequency.exponentialRampToValueAtTime(freq*1.3,t+.075);osc.frequency.exponentialRampToValueAtTime(freq,t+.16);
-      env.gain.setValueAtTime(.0001,t);env.gain.exponentialRampToValueAtTime(level,t+.012);env.gain.exponentialRampToValueAtTime(.0001,t+.2);
-      osc.connect(env).connect(gain);osc.start(t);osc.stop(t+.22);cue(1500,.09,level*.4,true);
-    }
+    // a sheet of paper slapped on the wall: the flat of the hand, the paper, and one note of the piano under it
+    function slap(freq,level=.05){cue(2300,.055,level*2.6,true);cue(420,.09,level*2,true);cue(freq,.6,level*.7)}
     const control={destroy,replay:render,skip:()=>{timers.forEach(clearTimeout);timers=[];finish(true)}};
     current=control;
     let S=null, loop=0;
     function finish(skip){
       const scene=root.querySelector('.scene');if(!scene)return;
-      if(skip){scene.classList.add('still','loose','pick','go');scene.classList.remove('saju','born');if(S){S.ang=S.target=0;S.vel=0;S.opened=S.settled=S.born=true}settle()}
+      if(skip){scene.classList.add('still','loose','pick','go');scene.classList.remove('saju','born');if(S){S.ang=S.target=0;S.vel=0;S.opened=S.settled=S.born=true}}
       scene.classList.add('open');host.classList.add('open'); // the sticker of a rare card lands on it now (card.css)
       if(info&&!skip)later(330,()=>{cue(196,.16,.09);cue(2400,.05,.05,true)});
       const m=root.querySelector('.message');m.classList.remove('hint','on');m.style.opacity='';m.innerHTML='There <br>you are.';
@@ -125,18 +121,11 @@
       root.querySelector('.primary').textContent='Keep my card';
       root.querySelector('.primary').onclick=()=>{const end=()=>{destroy();options.onKeep?.(result)};if(reduced)return end();scene.classList.add('leave');later(240,end)};
     }
-    // the two letters of the day grow and go behind the card: the first above its left corner, the second below its right one. Sizes and places are shares of the card's width
-    function settle(){
-      const scene=root.querySelector('.scene'),card=root.querySelector('.card');if(!scene||!card||!scene.classList.contains('go'))return;
-      const sc=scene.getBoundingClientRect(),st=root.querySelector('.stage'),li=root.querySelector('.lift'),c=card.offsetWidth,cx=st.offsetLeft+li.offsetLeft+c/2,cy=st.offsetTop+li.offsetTop+card.offsetHeight/2,w=root.querySelector('.wall'),d=root.querySelector('.day');
-      d.querySelectorAll('.L').forEach((e,j)=>{const x=w.offsetLeft+d.offsetLeft+e.offsetLeft+e.offsetWidth/2,y=w.offsetTop+d.offsetTop+e.offsetTop+e.offsetHeight/2,[px,py,k,rot]=[[-.4,-.24,1.42,-8],[.53,.74,1.36,7]][j];
-        e.style.transform=`translate(${(cx+px*c-x).toFixed(1)}px,${(cy+py*c-y).toFixed(1)}px) rotate(${rot}deg) scale(${(k*c/e.offsetWidth).toFixed(3)})`});
-    }
     // stem and branch of each pillar in Hangul, in place of what was typed for it, from top to bottom: year, month, day and, when it is known, the hour. What was typed stays as a small label at the side
-    const keys=['year','month','day'].concat(result.P&&result.P.hour?['hour']:[]),pic=(k,c)=>'img/ui/l/'+k+c.charCodeAt(0).toString(16)+'.webp';
+    const keys=['year','month','day'].concat(result.P&&result.P.hour?['hour']:[]);
     const rows=keys.map((key,i)=>{
       const v=result.P[key],t=options.typed&&options.typed[key]||'',day=key==='day',two=['갑을병정무기경신임계'[v[0]],'자축인묘진사오미신유술해'[v[1]]];
-      return `<div class="rw${day?' day':''}" style="--n:${i}"><b class="n" style="--z:${Math.min(.66,1.46/((t.length||1)*.6)).toFixed(3)}">${t}</b>${two.map((c,j)=>`<div class="L" style="--j:${j}"><i><img src="${pic('w',c)}" alt="">${day?`<img class="b" src="${pic('p',c)}" alt="">`:''}</i></div>`).join('')}<span class="k">${t||key}</span></div>`});
+      return `<div class="rw${day?' day':''}" style="--n:${i}"><b class="n" style="--z:${Math.min(.66,1.46/((t.length||1)*.6)).toFixed(3)}">${t}</b>${two.map((c,j)=>`<div class="L" style="--j:${j}"><i>${c}</i></div>`).join('')}<span class="k">${t||key}</span></div>`});
     function render(){
       cancel();
       host.classList.remove('open');
@@ -191,11 +180,11 @@
         fs.style.backgroundPosition=clamp(50-of*1.9-tilt,-20,120).toFixed(1)+'% 0';fs.style.opacity=clamp(.04+Math.abs(of)/70+Math.abs(st.rx)/55,0,.5).toFixed(3);
         bs.style.backgroundPosition=clamp(50-ob*1.9-tilt,-20,120).toFixed(1)+'% 0';bs.style.opacity=clamp(.06+Math.abs(ob)/70,0,.5).toFixed(3);
         fd.style.opacity=clamp(Math.abs(of)/90*.28,0,.3).toFixed(3);bd.style.opacity=clamp(Math.abs(ob)/90*.28,0,.3).toFixed(3);
-        shadow.style.transform='rotate(-3deg) scaleX('+Math.max(.04,Math.abs(c)).toFixed(3)+')';
+        shadow.style.transform='translate(var(--sx),var(--sy)) rotate(-3deg) scaleX('+Math.max(.04,Math.abs(c)).toFixed(3)+')';
         if(!reduced)requestAnimationFrame(frame);
       }
       // the card comes out between the two letters. A tap before that brings it out at once
-      function birth(){if(st.born)return;st.born=true;scene.classList.add('pick');lift.getBoundingClientRect();scene.classList.add('go','born');scene.classList.remove('saju');settle();
+      function birth(){if(st.born)return;st.born=true;scene.classList.add('pick');lift.getBoundingClientRect();scene.classList.add('go','born');scene.classList.remove('saju');
         cue(174.61,1.8,.05);cue(900,.4,.03,true);later(620,()=>{if(!st.opened)msg.classList.add('on')});later(760,()=>{if(!st.opened&&!st.drag)open(0,160)})}
       stage.onpointerdown=e=>{if(e.target.closest('button'))return;if(!st.born){birth();return}const b=card.getBoundingClientRect();
         st.drag={x:e.clientX,y:e.clientY,a0:st.ang,moved:false,px:e.clientX,pt:performance.now(),cx:b.left+b.width/2,cy:b.top+b.height/2,w:b.width,h:b.height};
@@ -213,15 +202,14 @@
         st.target=st.vel<-220||st.ang<115?0:st.vel>220||st.ang>245?360:180;
         if(st.target===360){st.ang-=360;st.target=0}};
       if(reduced){scene.classList.remove('wait');finish(true);frame(performance.now());return}
-      // the letters have to be there before they can blow up: wait for their pictures, one second at the most
+      // the letters have to be there before they are pasted up: wait for their font, one second at the most
       const start=()=>{if(my!==loop||!scene.classList.contains('wait'))return;scene.classList.remove('wait');
-        const n=keys.length,t=n*300+1180;keys.forEach((k,i)=>[0,70].forEach((d,j)=>later(640+i*300+d,()=>puff([349.23,415.3,523.25,622.25][i]*(j?1.5:1)))));
-        later(t,()=>{if(st.born)return;scene.classList.add('pick');puff(783.99,.06)});
+        const n=keys.length,t=n*300+1180;keys.forEach((k,i)=>[0,100].forEach((d,j)=>later(810+i*300+d,()=>slap([349.23,415.3,523.25,622.25][i]*(j?1.5:1),.045))));
+        later(t,()=>{if(st.born)return;scene.classList.add('pick');cue(783.99,.9,.06)});
         later(t+820,birth)};
-      Promise.all([...root.querySelectorAll('.wall img')].map(i=>i.decode?i.decode().catch(()=>{}):0)).then(start);later(1000,start);
+      (document.fonts&&document.fonts.load?document.fonts.load("40px 'Inyeon Hangul'",'정유').catch(()=>{}):Promise.resolve()).then(start);later(1000,start);
       requestAnimationFrame(frame);
     }
-    addEventListener('resize',settle);
     render();
     return control;
   }

@@ -1,12 +1,12 @@
-/* ===== the site as a pop-up store: one flat burgundy wall, blown-up vinyl in wine and pink, white sheets, heavy grotesque letters. pictures in img/ui, words and fields stay real ===== */
-:root{--p-pk:#721826;--p-sh:#fff0f4;--p-ink:#4d0d18;--p-sub:#6d2233;--p-wine:#8c0f2c;--p-gold:#fff;--p-press:none;
+/* ===== the site as a painted wall in the sun: burgundy paint, the photocards pasted up like posters, hard shadows to the lower right, heavy grotesque letters. pictures in img/ui (made in Blender, tools in the project folder), words and fields stay real ===== */
+:root{--p-pk:#781d2c;--p-sh:#fff0f4;--p-ink:#4d0d18;--p-sub:#6d2233;--p-wine:#8c0f2c;--p-gold:#fff;--p-press:none;
  --p-on:#fff;--p-ons:#ffd3df;--p-onp:none;--p-onl:#ffb0c6;--p-line:rgba(255,255,255,.55);/* ink straight on the table */
- --p-tile:url(img/ui/wine.webp);--p-sign:url(img/ui/inyeon.webp);--p-btn:url(img/ui/btn-w.webp);--p-btnc:#ffb0c6;--p-btnt:#4d0d18;--p-btnd:rgba(77,13,24,.6);--p-btns:none;--p-btnx:brightness(.9) saturate(.8);
+ --p-tile:url(img/ui/paint.webp);--p-sign:url(img/ui/posters.webp);--p-btn:url(img/ui/btn-w.webp);--p-btnc:#ffb0c6;--p-btnt:#4d0d18;--p-btnd:rgba(77,13,24,.6);--p-btns:none;--p-btnx:brightness(.9) saturate(.8);
  --p-hi:url(img/ui/slip-k.webp);--p-hic:#ffb0c6;--p-tk:url(img/ui/ticket.webp);--p-tkc:#fff;--p-tk2:url(img/ui/ticket-w.webp);--p-tk2c:#fff;--p-tab:url(img/ui/lac.webp) 45 60 60 48 fill/15px 20px 20px 16px stretch;--p-tabc:#8c0f2c;--p-tabt:#fff;
  --p-back:url(img/ui/back-i.webp);--p-backc:#ffb0c6;--p-shade:rgba(38,0,8,.5);
  --paper:#fff;--k19:#4d0d18;--mute:#84505c;--hair:rgba(77,13,24,.14)}
 html{background:var(--p-pk)!important}
-body{background:var(--p-pk) var(--p-tile) 50% 0/400px 480px!important;color:var(--p-ink)!important;-webkit-tap-highlight-color:transparent}
+body{background:var(--p-pk) var(--p-tile) 50% 0/240px 240px!important;color:var(--p-ink)!important;-webkit-tap-highlight-color:transparent}
 /* a piece of cut paper with its own edge and shadow: the picture is stretched from its middle, corners keep their shape */
 .pp,#f .bd19{border:0!important}
 /* ---- top line ---- */
@@ -27,14 +27,15 @@ html.still1{overflow:hidden;overscroll-behavior:none;touch-action:pinch-zoom}
 #top .lede{display:none}
 .v19stage .pc19{max-width:none!important}
 @media(max-width:350px){body:not(.has) #top{padding-left:18px!important;padding-right:18px!important}#f .bd19 select{font-size:16px!important;padding-left:17px!important}nav{padding:0 18px!important}}
-/* the shop window: 인연 blown up in pink vinyl, and three cards in front of it. --k is the height of the middle card, --lw the width of one letter, --kt how far down the middle card begins */
+/* the wall behind the first screen: rows of posters whose lowest edge stands a little above the end of the stage, so the rows above run off the top on every phone. The dark band under the logo is the shadow of a roof. --k is the height of the card in front, --kt how far down it begins */
+body:not(.has) #top::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:calc(80px + var(--ch) - 165.13vw);height:169.23vw;background:linear-gradient(rgba(38,3,12,.5),rgba(38,3,12,0)) 0 calc(165.13vw - 80px - var(--ch))/100% 112px no-repeat,var(--p-sign) 0 0/100% 100%;-webkit-mask:linear-gradient(#000 calc(100% - 14px),transparent);mask:linear-gradient(#000 calc(100% - 14px),transparent);pointer-events:none}
 .v19stage{order:-1;height:calc(var(--ch) + 6px)!important;margin:0 0 14px!important;position:relative;display:block!important;perspective:1000px}
 .v19stage .fig,.v19stage .vert{display:none!important}
-.v19stage::before{content:"";position:absolute;left:50%;top:calc(var(--lt,-24px) - .111*var(--lw));width:calc(1.7676*var(--lw));height:calc(1.092*var(--lw));margin-left:calc(-.888*var(--lw));background:var(--p-sign) 0 0/100% 100% no-repeat;pointer-events:none}
-.v19stage :is(.who,.sd){position:absolute!important;left:50%!important;margin:0!important;opacity:1!important}
-.v19stage .sd{top:calc(var(--kt) + .206*var(--k));width:calc(.524*var(--k))}
-.v19stage .sd.a{transform:translateX(calc(-.679*var(--k))) rotate(-13deg)}.v19stage .sd.b{transform:translateX(calc(.16*var(--k))) rotate(12deg)}
+.v19stage .sd{display:none!important}
+.v19stage .who{position:absolute!important;left:50%!important;margin:0!important;opacity:1!important}
 .v19stage .who{top:var(--kt)!important;width:calc(.69*var(--k))!important;transform:translateX(-49.6%) rotate(-3deg)!important;transition:transform .34s cubic-bezier(.3,0,.3,1)!important;animation:ppFloat 5.2s ease-in-out infinite}
+/* the sun stands high on the left: everything that stands off the wall throws a hard shadow to the lower right */
+.v19stage .who{filter:drop-shadow(calc(.06*var(--k)) calc(.092*var(--k)) 1.4px rgba(26,1,8,.6))}.v19stage .who .pc19{box-shadow:none!important}
 .v19stage .who.out{transform:translateX(-49.6%) rotate(-3deg) rotateY(89deg)!important;transition-timing-function:cubic-bezier(.5,0,.8,.5)!important}
 .v19stage .who.in{transform:translateX(-49.6%) rotate(-3deg) rotateY(-89deg)!important;transition:none!important}
 @keyframes ppFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
@@ -144,7 +145,7 @@ body.v20 #luckS .box,body.v20 #deepS .box,body.v20 #out2 .box,body.v20 .band .bo
 #lkCards,#todayTal,#goodDays,#pvToday{background-image:linear-gradient(rgba(140,15,44,.18),rgba(140,15,44,.18))!important;background-size:100% 1.5px!important;background-repeat:no-repeat!important;background-position:0 0!important;border:0!important}
 #todayTal,#goodDays{background-color:transparent!important;border-radius:0!important;padding:24px 0 22px!important;margin:8px 0 0!important}
 /* the story picture on a screen of its own (share.js): --pw is its width, taken from the height that is left */
-#cardOut{outline:0;--ph:min(680px,calc(100vh - 218px));position:fixed;inset:0;z-index:11000;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--p-pk) var(--p-tile) 50% 0/400px 480px;color:var(--p-on);display:grid;text-align:center}
+#cardOut{outline:0;--ph:min(680px,calc(100vh - 218px));position:fixed;inset:0;z-index:11000;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--p-pk) var(--p-tile) 50% 0/240px 240px;color:var(--p-on);display:grid;text-align:center}
 @supports(height:1svh){#cardOut{--ph:min(680px,calc(100svh - 218px))}}
 #cardOut .in{margin:auto;padding:max(16px,env(safe-area-inset-top)) 20px max(14px,env(safe-area-inset-bottom));display:grid;justify-items:center}
 #cardOut .pic{width:min(100%,max(169px,calc(var(--ph)*.5625)));aspect-ratio:9/16;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:rgba(255,250,240,.1);box-shadow:0 1px 0 rgba(255,235,220,.25),0 18px 34px -12px rgba(28,0,8,.7);animation:coIn .32s cubic-bezier(.2,.8,.3,1)}
@@ -285,9 +286,9 @@ body.v20 footer.band>.wrap{margin:26px 24px 0!important;padding:0 0 96px!importa
 /* ===== asking and reading ===== */
 .tabs .li,#iconS .icons .li{color:inherit!important}
 .menu .m b,.menu .m.soon b{color:var(--p-ink)!important}
-#ask{background:var(--p-pk) var(--p-tile) 50% 0/400px 480px!important;color:var(--p-ink)!important;--line:rgba(91,16,32,.2);--sub:#74414d;--red:#9c1f35}
+#ask{background:var(--p-pk) var(--p-tile) 50% 0/240px 240px!important;color:var(--p-ink)!important;--line:rgba(91,16,32,.2);--sub:#74414d;--red:#9c1f35}
 #ask .w{max-width:520px;padding:0 24px 170px}
-#ask .top{height:62px;padding:0!important;margin:0 -24px;padding:0 24px!important;gap:8px;background:var(--p-pk) var(--p-tile) 50% 0/400px 480px!important;color:var(--p-on);z-index:5}
+#ask .top{height:62px;padding:0!important;margin:0 -24px;padding:0 24px!important;gap:8px;background:var(--p-pk) var(--p-tile) 50% 0/240px 240px!important;color:var(--p-on);z-index:5}
 #ask .top .sl{flex:none;width:29px;height:29px;display:block}#ask .top .sl svg{width:100%;height:100%;display:block}
 #ask .top .mk{font-size:19px!important}
 #ask .top .x{margin-left:auto!important;position:relative;width:44px!important;height:44px!important;margin-right:-10px!important;font-size:0!important;color:var(--p-ink)}
@@ -468,7 +469,7 @@ body.v20 footer.band>.wrap{margin:26px 24px 0!important;padding:0 0 96px!importa
 #ws20 .fp small{display:block;font:700 11.6px/1 AP,sans-serif;letter-spacing:0;text-transform:none;color:#8b1a30}#ws20 .fp b{display:block;font:400 27px/1.08 'Inyeon Hangul',sans-serif;color:var(--p-ink);margin-top:9px}
 #ws20 .go{width:100%;margin-top:12px}
 /* ===== the two chats ===== */
-#chat,#duo{background:var(--p-pk) var(--p-tile) 50% 0/400px 480px!important;color:var(--p-ink)!important;font-family:AP,Rubik,sans-serif!important}
+#chat,#duo{background:var(--p-pk) var(--p-tile) 50% 0/240px 240px!important;color:var(--p-ink)!important;font-family:AP,Rubik,sans-serif!important}
 #chat .hd,#duo .hd{position:relative;border:0!important;box-sizing:border-box;min-height:66px;padding:11px 60px 9px 20px!important;gap:12px!important}
 #chat .x,#duo .x{right:12px!important;top:11px!important}
 #chat .hd b,#duo .hd b{font:400 21px/1.15 "WM",serif!important;letter-spacing:-.01em;text-shadow:var(--p-onp)}#chat .hd small,#duo .hd small{font:600 12.6px/1.4 AP,sans-serif;color:var(--p-ons)!important}
