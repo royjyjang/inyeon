@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const elements = ['Wood','Fire','Earth','Metal','Water'];
+  const SEND='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14.8V3.4M7.4 7.8 12 3.3l4.6 4.5M5 11.9v6.4c0 1.3.9 2.2 2.2 2.2h9.6c1.3 0 2.2-.9 2.2-2.2v-6.4"/></svg>';
   const css=`
   :host{display:block;--wall:#721826;--key:#f5b7ca;font:15px AP,Arial,sans-serif;color:#fff}
   *{box-sizing:border-box}button{color:inherit;background:none;border:0;cursor:pointer;font:inherit;min-height:44px;padding:0}
@@ -10,7 +11,7 @@
    isolation:isolate;position:relative;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh;min-height:410px;background:var(--wall);padding:max(8px,env(safe-area-inset-top)) 20px max(14px,env(safe-area-inset-bottom))}
   @supports(height:1dvh){.scene{--h:100dvh;--c:min(68vw,370px,37.6dvh)}}
   /* when the card turns, the dark wall gives way to a very pale tone of the character's own colour (--rp). The words change to ink, the button to burgundy */
-  .lit{position:absolute;z-index:0;inset:0;background:var(--rp,#ffdfec);visibility:hidden;clip-path:polygon(0 100%,100% calc(100% + 30.6vw),100% calc(100% + 32vw),0 calc(100% + 32vw))}
+  .lit{position:absolute;z-index:0;inset:0;background:var(--rp,#ffe3ee);visibility:hidden;clip-path:polygon(0 100%,100% calc(100% + 30.6vw),100% calc(100% + 32vw),0 calc(100% + 32vw))}
   .sun .lit{visibility:visible;clip-path:polygon(0 -32vw,100% -1.4vw,100% calc(100% + 32vw),0 calc(100% + 32vw));transition:clip-path .5s cubic-bezier(.45,.05,.3,1)}
   .leave .lit{clip-path:polygon(0 -32vw,100% -1.4vw,100% 0,0 -30vw);transition-duration:.24s}
   .sun .logo,.sun .tools,.sun .message{color:#211d20;transition:color .12s .2s}.sun .logo{--sb:#721826;--sf:#f5b7ca}.sun .mk span{color:#721826}.sun .shadow{background:rgba(40,8,18,.26)}
@@ -32,7 +33,9 @@
   .message.hint{font:700 15px/1.2 AP,Arial,sans-serif;letter-spacing:0}
   .primary{position:relative;isolation:isolate;width:100%;height:58px;color:#faf7f2;font:600 min(18.5px,5vw)/1 AP,Arial,sans-serif;letter-spacing:-.01em}
   .primary:before{content:'';position:absolute;inset:0;z-index:-1;border-radius:16px;background:#721826}
-  .primary:active{transform:translateY(1.5px) scale(.994)}
+  .primary:active,.send:active{transform:translateY(1.5px) scale(.994)}
+  /* next to it the picture for a story, once the card is open */
+  .send{flex:none;width:58px;height:58px;margin-left:10px;border-radius:16px;background:#fff;color:#721826;display:grid;place-items:center}.send svg{width:23px;height:23px}.scene:not(.open) .send{display:none}.open .send{animation:pop .5s cubic-bezier(.2,1.5,.4,1) .2s both}
   /* the wall: a row for everything that was typed. The number stands there for a moment, then two sheets are pasted over it, one letter each. The day is you: its sheets turn pink and stay in the sun, the others fall into the shadow, and the card comes out of the two */
   .room{position:absolute;inset:0;z-index:1;pointer-events:none}
   .cap{position:absolute;left:max(24px,calc(50vw - 230px));top:66px;display:grid;font:400 var(--f)/.94 WM,AP,sans-serif;letter-spacing:-.018em}
@@ -57,7 +60,7 @@
   .open .primary{animation:pop .5s cubic-bezier(.2,1.5,.4,1) .12s both}
   .saju .lift{opacity:0;transform:translateY(34%) scale(.3) rotate(16deg);pointer-events:none}.born .lift{transition:opacity .12s,transform .62s cubic-bezier(.2,1.25,.35,1)}
   .leave .stage,.leave .row,.leave .room{opacity:0;transition:opacity .22s ease}
-  .still *{transition:none!important}.still .L i,.still .primary{animation:none!important}.still .n{display:none}
+  .still *{transition:none!important}.still .L i,.still .primary,.still .send{animation:none!important}.still .n{display:none}
   .wait .L i,.wait .n,.wait .k{animation-play-state:paused}
   @media(max-height:520px){.message,.k{display:none}.scene{--c:40vh;padding-block:0;min-height:300px}}
   `;
@@ -77,7 +80,7 @@
     const index=Math.floor((number-1)%10/2), foil=window.__FOIL(result.P), info=foil&&window.__FOILINFO[foil];
     current?.destroy();
     // The front is the site's own card, foil included. It stays in the page (styled by v19.css) and shows through a slot.
-    host.style.setProperty('--rp',window.__PALE?window.__PALE(result.ds):'#ffdfec');host.innerHTML='<div slot="card">'+window.__PC(result,elements[index])+'</div>';
+    host.style.setProperty('--rp',window.__PALE?window.__PALE(result.ds):'#ffe3ee');host.innerHTML='<div slot="card">'+window.__PC(result,elements[index])+'</div>';
     const root=host.shadowRoot||host.attachShadow({mode:'open'});
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     let muted=!options.sound||!activateSound(), timers=[], gain;
@@ -125,12 +128,13 @@
       const who=window.__WHO&&window.__WHO(result),say=()=>{m.classList.remove('on');m.classList.add('say');m.innerHTML='<b>'+who[0]+'</b><span>'+who[1]+'</span>';void m.offsetWidth;m.classList.add('on')};
       if(who){if(skip)say();else later(1500,()=>{m.classList.remove('on');later(190,()=>{say();cue(392,.7,.05);cue(2400,.05,.03,true)})})}
       root.querySelector('.primary').textContent='Tell me more';
-      root.querySelector('.primary').onclick=()=>{const end=()=>{destroy();options.onKeep?.(result)};if(reduced)return end();scene.classList.add('leave');later(240,end)};
+      const leave=share=>{const end=()=>{destroy();options.onKeep?.(result,share)};if(reduced)return end();scene.classList.add('leave');later(240,end)};
+      root.querySelector('.primary').onclick=()=>leave(false);root.querySelector('.send').onclick=()=>leave(true);
     }
     // stem and branch of each pillar in Hangul, in place of what was typed for it, from top to bottom: year, month, day and, when it is known, the hour. What was typed stays as a small label at the side
     const keys=['year','month','day'].concat(result.P&&result.P.hour?['hour']:[]);
     const rows=keys.map((key,i)=>{
-      const v=result.P[key],t=options.typed&&options.typed[key]||'',day=key==='day',two=['갑을병정무기경신임계'[v[0]],'자축인묘진사오미신유술해'[v[1]]];
+      const v=result.P[key],t=options.typed&&options.typed[key]||'',day=key==='day',two=[...window.__KO2(v[0],v[1])];
       return `<div class="rw${day?' day':''}" style="--n:${i}"><b class="n" style="--z:${Math.min(.66,1.46/((t.length||1)*.6)).toFixed(3)}">${t}</b>${two.map((c,j)=>`<div class="L" style="--j:${j}"><i>${c}</i></div>`).join('')}<span class="k">${t||key}</span></div>`});
     function render(){
       cancel();
@@ -143,7 +147,7 @@
       <div class="face front">
       <slot name="card"></slot><i class="sheen"></i><i class="dim"></i></div></div></div>
       <div class="message hint" aria-live="polite">Tap to turn</div></div>
-      <div class="row"><button class="primary">Skip</button></div></section>`;
+      <div class="row"><button class="primary">Skip</button><button class="send" aria-label="Share my card">${SEND}</button></div></section>`;
       const svg=host.querySelector('.ch svg');
       const eyes=svg.querySelector('.eyes')?[]:[...svg.children].filter(node=>['ellipse','circle'].includes(node.localName)&&Math.abs(+node.getAttribute('cx'))>=28&&Math.abs(+node.getAttribute('cx'))<=43&&+node.getAttribute('cy')>=10&&+node.getAttribute('cy')<=36);
       if(eyes.length){

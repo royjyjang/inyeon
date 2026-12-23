@@ -1,5 +1,5 @@
 /* ===== the site as a painted wall in the sun: burgundy paint, the photocards pasted up like posters, hard shadows to the lower right, heavy grotesque letters. pictures in img/ui (made in Blender, tools in the project folder), words and fields stay real ===== */
-:root{--pale:#ffdfec;--sheet:#fff7fa;/* v19.js puts the character's own two tones here once a birthday is in */
+:root{--pale:#ffe3ee;--sheet:#fff7fa;/* v19.js puts the character's own two tones here once a birthday is in */
  --p-bg:#721826;/* the ground of the window: burgundy on the first screen, the character's pale tone from the opened card on (v19.js) */
  --p-wall:#721826;--p-won:#faf7f2;--p-wonl:#f5b7ca;/* the burgundy with the cards, and words on it */
  --p-pk:var(--pale);--p-sh:var(--sheet);--p-ink:#211d20;--p-sub:#5c5257;--p-wine:#721826;--p-gold:#faf7f2;--p-press:none;

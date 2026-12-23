@@ -14,7 +14,7 @@ function seal(x,px,py,k){var d=document.querySelector("#seal path");x.save();x.t
 // the card on the page, drawn W pixels wide with its upper left corner at 0,0
 async function card(x,r,el,W){
  var t=document.createElement("div");t.style.cssText="position:fixed;left:-999px;top:0;width:100px;visibility:hidden";t.innerHTML=__PC(r,el);document.body.appendChild(t);
- var c=t.firstElementChild,cs=getComputedStyle(c),col=cs.getPropertyValue("--c").trim(),fl=cs.getPropertyValue("--film").trim(),gl=cs.getPropertyValue("--gl").trim()||".44",ink=cs.getPropertyValue("--ink").trim(),txt=function(q){var e=c.querySelector(q);return e?e.textContent.trim():""};
+ var c=t.firstElementChild,cs=getComputedStyle(c),col=cs.getPropertyValue("--c").trim(),fl=cs.getPropertyValue("--film").trim(),gl=cs.getPropertyValue("--gl").trim()||".44",ink=c.classList.contains("foil")?cs.getPropertyValue("--ink").trim():"",txt=function(q){var e=c.querySelector(q);return e?e.textContent.trim():""};
  var two=Array.from(c.querySelectorAll(".gl b")).map(function(b){return b.textContent}),last=txt(".nm em"),first=txt(".nm").slice(0,-last.length).trim(),kr=txt(".kr"),rare=c.querySelector(".ftag"),tag=txt(".ftag");rare&&rare.remove();var no=txt(".serial"),lines=tag?[no,tag]:[no];t.remove();
  var u=W/100,H=W/.69,R=W*.054;
  x.save();x.shadowColor="rgba(40,8,18,.26)";x.shadowBlur=56;x.shadowOffsetY=26;x.fillStyle=col;x.beginPath();x.roundRect(0,0,W,H,R);x.fill();x.restore();

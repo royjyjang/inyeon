@@ -10,7 +10,7 @@
   return {year:String(+b[0]),month:["January","February","March","April","May","June","July","August","September","October","November","December"][b[1]-1]||"",day:String(+b[2]),hour:t?(h%12||12)+t.slice(2,5)+(h<12?" AM":" PM"):""}}
  function soundPref(){try{return __BOX.get("inyeon-sound")==="on"}catch(e){return false}}
  function close(){if(ctl){try{ctl.destroy()}catch(e){}ctl=null}if(host){host.remove();host=null}muteUntil=0;document.body.style.overflow="";if(oc){window.__confetti=oc;oc=null}}
- function keep(){close();var k=$("rvKeep"),rv=$("reveal");if(k){k.hidden=false;k.click()}else if(rv){rv.hidden=true}}
+ function keep(r,share){close();var k=$("rvKeep"),rv=$("reveal");if(k){k.hidden=false;k.click()}else if(rv){rv.hidden=true}if(share===true)setTimeout(function(){var c=$("card");c&&c.click()},60)}
  document.addEventListener("saju",function(){var rv=$("reveal"),r=window.__R;
   if(window.__REV_SKIP){window.__REV_SKIP=0;window.__doFlip=function(){};muteUntil=Date.now()+6000;if(rv){rv.hidden=true}return}
   if(!rv||rv.hidden||!r||!window.InyeonReveal||!window.__CHARF)return;
