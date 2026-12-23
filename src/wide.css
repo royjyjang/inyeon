@@ -10,7 +10,7 @@ body:not(.has) nav{padding:0 calc(max(0px,50vw - 300px) + 24px)!important}
 body:not(.has) #top .wrap{max-width:552px!important;margin:0 auto!important}
 .v19stage{height:calc(var(--ch) + 18px)!important}
 body,#top{--fs:62px;--ch:clamp(132px,min(calc(100vh - 480px),70vw),620px);--k:min(calc(var(--ch) + 20px),60vw)}
-#top h1.bias19 .ey19{font-size:17px!important}
+
 }
 @supports(height:1svh){@media(min-width:520px) and (max-width:899px){body,#top{--ch:clamp(132px,min(calc(100svh - 480px),70vw),620px)}}}
 @media(min-width:900px){
@@ -34,13 +34,13 @@ body.has nav{background:var(--p-pk) var(--p-tile) 50% 0/240px 240px!important}
 body:not(.has) nav{position:relative!important;padding:0 max(44px,calc(50% - 600px))!important}
 body:not(.has) #top{box-sizing:border-box;min-height:max(556px,calc(100vh - 84px));margin:0!important;padding:0 max(44px,calc(50% - 600px)) 24px!important;display:grid;align-items:center;overflow:clip}
 /* one wide picture of the wall: plain paint for the words on the left, posters from the middle to the right edge, the big card in front of them */
-body:not(.has){background:url(img/ui/posters-w.webp) 0 0/cover no-repeat,var(--p-pk)!important}
+body:not(.has){background:linear-gradient(rgba(38,3,12,.72) 20%,rgba(38,3,12,0)) 100% 0/52% 118px no-repeat,url(img/ui/posters-w.webp) 0 0/cover no-repeat,var(--p-pk)!important}
 body:not(.has) #top::before{display:none}
 #top{--fs:var(--wfs);--k:max(250px,min(35vw,calc(100vh - 210px),600px));--kt:0px}
 .v19stage{height:var(--k)!important}
 body:not(.has) #top .wrap{max-width:none!important;width:100%;padding:0!important;margin:0!important}
 #top .wrap>div:first-child{display:grid;grid-template-columns:minmax(0,12fr) minmax(0,9fr);column-gap:40px;grid-template-rows:1fr auto auto 1fr}
-#top h1.bias19{grid-column:1;grid-row:2;margin:0 0 26px!important}#top h1.bias19 .ey19{font-size:15px!important;margin-bottom:12px}
+#top h1.bias19{grid-column:1;grid-row:2;margin:0 0 26px!important}
 #top #f{grid-column:1;grid-row:3;max-width:480px;width:100%}
 .v19stage{grid-column:2;grid-row:1/-1;align-self:center;margin:0!important}
 .bd19l{font-size:15px;margin-bottom:9px}#f .bd19l small,.bd19t{font-size:15px!important}

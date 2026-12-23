@@ -23,8 +23,8 @@ var SEAL=window.__SEAL='<svg viewBox="0 0 100 100" aria-hidden="true">'+((docume
 function nameHTML(t){t=String(t||"").replace(/^The /,"");var w=t.split(" ");var last=w.pop();return (w.length?w.join(" ")+" ":"")+"<em>"+last+"</em>"}
 window.__PC=function(r,el,o){var ds=r.ds,b=r.P.day[1];el=el||ELS[ds];
  var fo=!(o&&o.plain)&&window.__FOIL?__FOIL(r.P):null,fi=fo&&__FOILINFO[fo];
- // the two letters of the day the person was born on stand behind the character; a rare card carries its odds on a sticker
- return '<div class="pc pc19 pcA e19-'+el+(fo?' foil foil-'+fo:'')+'" style="--c:'+__TONE[ds][0]+'"><div class="gl" lang="ko" aria-hidden="true"><b>'+"갑을병정무기경신임계"[ds]+'</b><b>'+"자축인묘진사오미신유술해"[b]+'</b></div><div class="nm">'+nameHTML(r.btype)+'</div><div class="kr" lang="ko">'+KN[ds]+' '+AK[b]+'</div><span class="serial">'+String(r.bnum).padStart(3,"0")+'/060</span>'+(fi?'<span class="ftag"><small>1 in '+__ODDS(fo,r.P)+'</small> '+fi[0]+'</span>':'')+'<div class="ch">'+(window.__CHARF?__CHARF(ds,b,false):'')+'</div>'+(fo?'<i class="sheen"></i>':'')+'</div>'};
+ // the two letters of the day the person was born on stand behind the character; a rare card says so in small print under its number
+ return '<div class="pc pc19 pcA e19-'+el+(fo?' foil foil-'+fo:'')+'" style="--c:'+__TONE[ds][0]+'"><div class="gl" lang="ko" aria-hidden="true"><b>'+"갑을병정무기경신임계"[ds]+'</b><b>'+"자축인묘진사오미신유술해"[b]+'</b></div><div class="nm">'+nameHTML(r.btype)+'</div><div class="kr" lang="ko">'+KN[ds]+' '+AK[b]+'</div><span class="serial">'+String(r.bnum).padStart(3,"0")+'/060'+(fi?'<span class="ftag">'+fi[0]+' <small>1 in '+__ODDS(fo,r.P)+'</small></span>':'')+'</span><div class="ch">'+(window.__CHARF?__CHARF(ds,b,false):'')+'</div>'+(fo?'<i class="sheen"></i>':'')+'</div>'};
 function setMe(ds){document.documentElement.style.setProperty("--me",(__TONE[ds]||__TONE[0])[0])}
 function ready(fn){document.readyState!="loading"?fn():document.addEventListener("DOMContentLoaded",fn)}
 ready(function(){
@@ -32,7 +32,7 @@ ready(function(){
  // nav tag
  var nav=document.querySelector("nav");if(nav&&!nav.querySelector(".v19tag")){var t=document.createElement("div");t.className="v19tag";t.innerHTML='<span class="cap19">Korean Saju</span><b lang="ko">인연</b>';var bk=nav.querySelector(".bok");nav.insertBefore(t,bk)}
  // hero copy
- var h=document.querySelector("#top h1");if(h){h.classList.add('bias19');h.innerHTML='<b class="ey19">Your Korean birth type</b> <span>60 characters</span> <span>One is <em class="yo19">you</em></span>';}
+ var h=document.querySelector("#top h1");if(h){h.classList.add('bias19');h.innerHTML='<span>What does your</span> <span>birthday say</span> <span>about <em class="yo19">you?</em></span>';}
  var l=document.querySelector("#top .lede");if(l)l.innerHTML="60 types, one is yours<br>Find out which one in 10 seconds, free";
  var sb=document.querySelector("#f button[type=submit]");if(sb&&!document.querySelector(".priv19")){var pv=document.createElement("p");pv.className="priv19";pv.textContent="Your birthday never leaves your device";sb.insertAdjacentElement("afterend",pv)}
  // stage
@@ -54,7 +54,7 @@ ready(function(){
  // clean birthday field (v20)
  (function(){var bd=$("bd"),bt=$("bt"),nt=$("nt"),row=document.querySelector("#f .row");if(!bd||!row||document.querySelector(".bd19"))return;
   var MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
-  var w=document.createElement("div");w.className="bd19w";var o='<div class="bd19l"><small>When were you born?</small></div><div class="bd19"><select id="bdM" aria-label="Month"><option value="">Month</option>'+MN.map(function(m,i){return '<option value="'+(i+1)+'">'+m+'</option>'}).join("")+'</select><select id="bdD" aria-label="Day"><option value="">Day</option>';
+  var w=document.createElement("div");w.className="bd19w";var o='<div class="bd19l"><small>Korea has 60 answers</small></div><div class="bd19"><select id="bdM" aria-label="Month"><option value="">Month</option>'+MN.map(function(m,i){return '<option value="'+(i+1)+'">'+m+'</option>'}).join("")+'</select><select id="bdD" aria-label="Day"><option value="">Day</option>';
   for(var d=1;d<=31;d++)o+='<option>'+d+'</option>';o+='</select><select id="bdY" aria-label="Year"><option value="">Year</option>';
   var Y=new Date().getFullYear();for(var y=Y;y>=1930;y--)o+='<option>'+y+'</option>';o+='</select></div><button type="button" class="bd19t" id="bdT">+ Add birth time <span>optional</span></button>';
   w.innerHTML=o;row.parentNode.insertBefore(w,row);document.body.classList.add("v20");

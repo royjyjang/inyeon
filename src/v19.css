@@ -238,8 +238,8 @@ body.v20t #f details.more label{text-transform:none!important;letter-spacing:0!i
 .tabs button.on .li{stroke:#791c25!important}
 /* v37 type: Fraunces display + readable sizes */
 /* Archivo (Omnibus-Type, SIL Open Font License 1.1), one heavy cut. There is no slanted one: the italic entries point to the same file so that no browser slants it by itself */
-@font-face{font-family:"Instr";src:url(fonts/arc-900.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Instr";font-style:italic;src:url(fonts/arc-900.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instr";src:url(fonts/arc-740.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instr";font-style:italic;src:url(fonts/arc-740.woff2) format("woff2");font-display:swap}
 p:not(.pc p),.box div:not(.pc *),details:not(.pc *) div{font-size:max(16px,1em)}
 p.note:not(.pc *),p.foilnote,#f p,#f small,form small{font-size:14px!important;line-height:1.5!important}
 small:not(.pc small){font-size:13.5px!important}
@@ -251,8 +251,8 @@ summary:not(.pc *){font-size:13px!important}
 .bias19,.bias19 *{font-size:min(41px,10.4vw)!important;letter-spacing:-.025em!important;line-height:1.02!important}
 p.note:not(.pc *),.box p:not(.pc *),.sub{color:#5a514a!important}
 /* v38 wordmark, one primary color, shorter result */
-@font-face{font-family:"WM";src:url(fonts/arc-900.woff2) format("woff2");font-display:block}
-@font-face{font-family:"WM";font-style:italic;src:url(fonts/arc-900.woff2) format("woff2");font-display:block}
+@font-face{font-family:"WM";src:url(fonts/arc-740.woff2) format("woff2");font-display:block}
+@font-face{font-family:"WM";font-style:italic;src:url(fonts/arc-740.woff2) format("woff2");font-display:block}
 @font-face{font-family:"WM";src:url(fonts/gas-saju.woff2) format("woff2");unicode-range:U+AC00-D7A3;font-display:swap}
 @font-face{font-family:WL;src:url(fonts/arc-logo.woff2) format("woff2");font-display:block}
 nav .logo{font:400 19px/1 WL,sans-serif!important;letter-spacing:0!important;color:#fff!important}

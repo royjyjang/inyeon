@@ -22,8 +22,7 @@ nav .logo{gap:9px!important;margin-left:-3px}nav .logo svg{width:38px!important;
 body:not(.has) #top{position:relative;z-index:1;margin-top:-62px!important;padding:62px 24px 8px!important;overflow-x:clip}
 /* first visit: one screen and nothing below it, so it does not move. paper.js puts still1 on only while everything fits */
 @media(max-width:899px){body:not(.has){padding-bottom:0!important}}
-/* the light falls off towards the ground */
-@media(max-width:899px){body:not(.has){background:linear-gradient(rgba(58,0,18,0) 50%,rgba(58,0,18,.62)) 0 0/100% 100% no-repeat,var(--p-pk) var(--p-tile) 50% 0/240px 240px!important}html.still1{background:#53081a!important}/* what is left under the page has the colour the page ends with */}
+@media(max-width:899px){body:not(.has){background:var(--p-pk) var(--p-tile) 50% 0/240px 240px!important}html.still1{background:var(--p-pk)!important}}
 html.still1{overflow:hidden;overscroll-behavior:none;touch-action:pinch-zoom}
 @supports not (overflow:clip){body:not(.has){overflow-x:hidden}}
 #top .wrap>div:first-child{display:flex;flex-direction:column}
@@ -37,18 +36,17 @@ body:not(.has) #top::before{content:"";position:absolute;z-index:-1;left:0;right
 .v19stage .sd{display:none!important}
 .v19stage .who{position:absolute!important;left:50%!important;margin:0!important;opacity:1!important}
 .v19stage .who{top:var(--kt)!important;width:calc(.69*var(--k))!important;transform:translateX(-49.6%) rotate(-3deg)!important;transition:transform .34s cubic-bezier(.3,0,.3,1)!important;animation:ppFloat 5.2s ease-in-out infinite}
-/* the sun stands high on the left: everything that stands off the wall throws a hard shadow to the lower right */
-.v19stage .who{filter:drop-shadow(calc(.06*var(--k)) calc(.092*var(--k)) 1.4px rgba(26,1,8,.6))}.v19stage .who .pc19{box-shadow:none!important}
+/* the wall is in the shade, so the card in front of it throws a soft shadow, a little to the lower right */
+.v19stage .who{filter:drop-shadow(calc(.022*var(--k)) calc(.05*var(--k)) calc(.05*var(--k)) rgba(30,1,9,.55))}.v19stage .who .pc19{box-shadow:none!important}
 .v19stage .who.out{transform:translateX(-49.6%) rotate(-3deg) rotateY(89deg)!important;transition-timing-function:cubic-bezier(.5,0,.8,.5)!important}
 .v19stage .who.in{transform:translateX(-49.6%) rotate(-3deg) rotateY(-89deg)!important;transition:none!important}
 @keyframes ppFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
 #top h1.bias19{position:relative;z-index:1;margin:0 0 15px!important}
-#top h1.bias19,#top h1.bias19 span{font-family:"WM",sans-serif!important;font-style:normal!important;font-weight:400!important;font-size:var(--fs)!important;line-height:.96!important;letter-spacing:-.018em!important;color:var(--p-on)!important}
-#top h1.bias19 .ey19{font:400 min(15.5px,4vw)/1.2 "WM",AP,sans-serif!important;letter-spacing:0!important;color:var(--p-onl)!important}
+#top h1.bias19,#top h1.bias19 span{font-family:"WM",sans-serif!important;font-style:normal!important;font-weight:400!important;font-size:var(--fs)!important;line-height:.98!important;letter-spacing:-.034em!important;color:var(--p-on)!important}
 #top h1.bias19 .yo19{font:inherit!important;letter-spacing:inherit!important;color:var(--p-onl)!important}
 .bd19w{display:block}
 .bd19l{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 7px;font:500 13.5px/1.3 AP,Rubik,sans-serif}
-#f .bd19l small{margin:0!important;white-space:nowrap;font:600 min(13.5px,3.56vw)/1.3 AP,Rubik,sans-serif!important;color:var(--p-ons)!important;opacity:1;text-shadow:var(--p-onp)}
+#f .bd19l small{margin:0!important;white-space:nowrap;font:600 min(15px,3.95vw)/1.3 AP,Rubik,sans-serif!important;letter-spacing:-.003em;color:var(--p-onl)!important;opacity:1;text-shadow:var(--p-onp)}
 .bd19t{all:unset!important;cursor:pointer;font:600 min(13.5px,3.56vw)/1.3 AP,Rubik,sans-serif!important;color:var(--p-on)!important;text-shadow:var(--p-onp);white-space:nowrap!important;padding:6px 0 6px 12px!important;margin:-6px 0!important}
 .bd19t span{display:none}
 /* the birthday ticket */
@@ -221,7 +219,7 @@ body.v20 #out #key div>b{color:#8b1a30!important;opacity:1!important}
 .coll span.have{background:var(--me)!important;color:#3e2723!important;box-shadow:0 0 0 .5px rgba(255,255,255,.6) inset,1px 1.6px 2.5px rgba(91,16,32,.4)!important}
 .coll{padding:1px 2px 4px 1px}
 #collN{color:#9c1f35!important}
-details.full>summary{border:0!important;padding:4px 0!important;font:700 12px/1.4 AP,Rubik,sans-serif!important;color:var(--p-ink)!important;text-align:center}
+details.full>summary{border:0!important;padding:6px 0!important;font:600 16px/1.4 AP,Rubik,sans-serif!important;color:var(--p-ink)!important;text-align:center;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 #fullD[open]>summary{margin-bottom:22px}
 .pillars{gap:9px!important}
 .pl{position:relative;isolation:isolate;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--p-ink)}
