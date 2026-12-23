@@ -1,7 +1,9 @@
 /* ===== the site as a painted wall in the sun: burgundy paint, the photocards pasted up like posters, hard shadows to the lower right, heavy grotesque letters. pictures in img/ui (made in Blender, tools in the project folder), words and fields stay real ===== */
-:root{--p-pk:#7d1528;--p-sh:#fff0f4;--p-ink:#4d0d18;--p-sub:#6d2233;--p-wine:#8c0f2c;--p-gold:#fff;--p-press:none;
- --p-on:#fff;--p-ons:#ffd3df;--p-onp:none;--p-onl:#ffb0c6;--p-line:rgba(255,255,255,.55);/* ink straight on the table */
- --p-tile:url(img/ui/paint.webp);--p-sign:url(img/ui/posters.webp);--p-btn:url(img/ui/btn-w.webp);--p-btnc:#ffb0c6;--p-btnt:#4d0d18;--p-btnd:rgba(77,13,24,.6);--p-btns:none;--p-btnx:brightness(.9) saturate(.8);
+:root{--pale:#ffdfec;--sheet:#fff7fa;/* v19.js puts the character's own two tones here once a birthday is in */
+ --p-wall:#7d1528;--p-wtile:url(img/ui/paint.webp);--p-won:#fff;--p-wonl:#ffb0c6;/* the burgundy wall with the cards, and words on it */
+ --p-pk:var(--pale);--p-sh:var(--sheet);--p-ink:#4d0d18;--p-sub:#6d2233;--p-wine:#8c0f2c;--p-gold:#fff;--p-press:none;
+ --p-on:#721826;--p-ons:#84404f;--p-onp:none;--p-onl:#a3183f;--p-line:rgba(114,24,38,.4);/* words on the pale ground */
+ --p-tile:none;--p-sign:url(img/ui/posters.webp);--p-btn:url(img/ui/btn.webp);--p-btnc:#8c0f2c;--p-btnt:#fff0f4;--p-btnd:rgba(255,255,255,.6);--p-btns:none;--sb:#721826;--sf:#ffd3e2;
  --p-line3:linear-gradient(rgba(140,15,44,.2),rgba(140,15,44,.2)) 0 50%/1.5px 46% no-repeat;--p-down:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%238a4a5a' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E") calc(100% - 13px) 54%/11px 8px no-repeat;--p-bar:url(img/ui/bar.webp) 54 72 72 60 fill/18px 24px 24px 20px stretch;--p-bar2:url(img/ui/bar-w.webp) 54 72 72 60 fill/18px 24px 24px 20px stretch;
  --p-hi:url(img/ui/slip-k.webp);--p-hic:#ffb0c6;--p-tab:url(img/ui/lac.webp) 45 60 60 48 fill/15px 20px 20px 16px stretch;--p-tabc:#8c0f2c;--p-tabt:#fff;
  --p-back:url(img/ui/back-i.webp);--p-backc:#ffb0c6;--p-shade:rgba(38,0,8,.5);
@@ -13,6 +15,8 @@ body{background:var(--p-pk) var(--p-tile) 50% 0/240px 240px!important;color:var(
 /* ---- top line ---- */
 nav{background:none!important;border:0!important;position:relative;z-index:2;max-width:none;height:62px;padding:0 24px!important}
 nav .logo,nav .mk{color:var(--p-on)!important}
+/* on the first screen this line lies on the wall with the cards */
+body:not(.has) nav{--p-on:var(--p-won);--p-onl:var(--p-wonl);--p-line:rgba(255,255,255,.55);--sb:#ffb0c6;--sf:#4d0d18}
 nav .logo{gap:9px!important;margin-left:-3px}nav .logo svg{width:38px!important;height:38px!important}
 .v19tag{gap:0}
 .wis{all:unset;cursor:pointer;font:600 14.5px/1.3 AP,Rubik,sans-serif;letter-spacing:-.005em;color:var(--p-on);border-bottom:1px solid var(--p-line)!important;padding:8px 0 1px;text-shadow:var(--p-onp)}
@@ -22,7 +26,6 @@ nav .logo{gap:9px!important;margin-left:-3px}nav .logo svg{width:38px!important;
 body:not(.has) #top{position:relative;z-index:1;margin-top:-62px!important;padding:62px 24px 8px!important;overflow-x:clip}
 /* first visit: one screen and nothing below it, so it does not move. paper.js puts still1 on only while everything fits */
 @media(max-width:899px){body:not(.has){padding-bottom:0!important}}
-@media(max-width:899px){body:not(.has){background:var(--p-pk) var(--p-tile) 50% 0/240px 240px!important}html.still1{background:var(--p-pk)!important}}
 html.still1{overflow:hidden;overscroll-behavior:none;touch-action:pinch-zoom}
 @supports not (overflow:clip){body:not(.has){overflow-x:hidden}}
 #top .wrap>div:first-child{display:flex;flex-direction:column}
@@ -30,7 +33,9 @@ html.still1{overflow:hidden;overscroll-behavior:none;touch-action:pinch-zoom}
 .v19stage .pc19{max-width:none!important}
 @media(max-width:350px){body:not(.has) #top{padding-left:18px!important;padding-right:18px!important}#f .bd19 select{font-size:16px!important;padding-left:17px!important}nav{padding:0 18px!important}}
 /* the wall behind the first screen: rows of posters whose lowest edge stands a little above the end of the stage, so the rows above run off the top on every phone. The dark band under the logo is the shadow of a roof. --k is the height of the card in front, --kt how far down it begins */
-body:not(.has) #top::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:calc(80px + var(--ch) - 165.13vw);height:187.18vw;background:linear-gradient(rgba(38,3,12,.74) 30%,rgba(38,3,12,0)) 0 calc(165.13vw - 80px - var(--ch))/100% 104px no-repeat,var(--p-sign) 0 0/100% 100%;-webkit-mask:linear-gradient(#000 calc(100% - 14px),transparent);mask:linear-gradient(#000 calc(100% - 14px),transparent);pointer-events:none}
+body:not(.has) #top::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:calc(80px + var(--ch) - 165.13vw);height:187.18vw;background:linear-gradient(rgba(38,3,12,.74) 30%,rgba(38,3,12,0)) 0 calc(165.13vw - 80px - var(--ch))/100% 104px no-repeat,var(--p-sign) 0 0/100% 100%;pointer-events:none}
+/* below the last row of cards a pale sheet begins, with the words and the birthday on it */
+body:not(.has) #top::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:calc(84px + var(--ch));bottom:0;background:var(--pale);pointer-events:none}
 .v19stage{order:-1;height:calc(var(--ch) + 6px)!important;margin:0 0 14px!important;position:relative;display:block!important;perspective:1000px}
 .v19stage .fig,.v19stage .vert{display:none!important}
 .v19stage .sd{display:none!important}
@@ -45,8 +50,8 @@ body:not(.has) #top::before{content:"";position:absolute;z-index:-1;left:0;right
 #top h1.bias19,#top h1.bias19 span{font-family:"WM",sans-serif!important;font-style:normal!important;font-weight:400!important;font-size:var(--fs)!important;line-height:.98!important;letter-spacing:-.034em!important;color:var(--p-on)!important}
 #top h1.bias19 .yo19{font:inherit!important;letter-spacing:inherit!important;color:var(--p-onl)!important}
 .bd19w{display:block}
-.bd19l{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 7px;font:500 13.5px/1.3 AP,Rubik,sans-serif}
-#f .bd19l small{margin:0!important;white-space:nowrap;font:600 min(15px,3.95vw)/1.3 AP,Rubik,sans-serif!important;letter-spacing:-.003em;color:var(--p-onl)!important;opacity:1;text-shadow:var(--p-onp)}
+.bd19l{display:flex;justify-content:space-between;align-items:flex-end;margin:0 0 9px;font:500 13.5px/1.3 AP,Rubik,sans-serif}
+#f .bd19l small{margin:0!important;white-space:nowrap;font:600 min(15.5px,4.05vw)/1.32 AP,Rubik,sans-serif!important;letter-spacing:-.006em;color:var(--p-on)!important;opacity:1;text-shadow:var(--p-onp)}.bd19l em{font-style:normal;color:var(--p-onl)}
 .bd19t{all:unset!important;cursor:pointer;font:600 min(13.5px,3.56vw)/1.3 AP,Rubik,sans-serif!important;color:var(--p-on)!important;text-shadow:var(--p-onp);white-space:nowrap!important;padding:6px 0 6px 12px!important;margin:-6px 0!important}
 .bd19t span{display:none}
 /* the birthday ticket */
@@ -97,12 +102,11 @@ body.v20t #f details.more summary{display:inline-block;font:600 min(13.5px,3.56v
 /* wine lacquer with gold leaf letters */
 /* a button is always the other colour: ivory straight on the wine table, wine on ivory paper */
 #ask #askUse,#chat .me .b{--p-lac:url(img/ui/slip-k.webp) 39 54 54 42 fill/13px 18px 18px 14px stretch;--p-lacc:#ffb0c6;--p-gold:#5b1020;}
-:is(button.buy,a.buy,#fgo,#dpBtn,#monBtn,#collGo,#whyBtn,.askCta,#chat .go,#duo .f .go,#ps19 .go,#dn19 .go,#ws20 .go,.tview .go):not(#card,#askCta1,#cardSave){--p-btn:url(img/ui/btn.webp);--p-btnc:#8c0f2c;--p-btnt:#fff0f4;--p-btnd:rgba(255,255,255,.55);--p-btns:0 -.6px 0 rgba(40,0,8,.55),0 .6px 0 rgba(255,240,205,.12);--p-btnx:initial}
+:is(button.buy,a.buy,#fgo,#dpBtn,#monBtn,#collGo,#whyBtn,.askCta,#chat .go,#duo .f .go,#ps19 .go,#dn19 .go,#ws20 .go,.tview .go):not(#card,#askCta1,#cardSave){--p-btn:url(img/ui/btn.webp);--p-btnc:#8c0f2c;--p-btnt:#fff0f4;--p-btnd:rgba(255,255,255,.6);--p-btns:none;--p-btnx:initial}
 :is(button.buy.hot,button.buy,a.buy,#card,#fgo,#dpBtn,#monBtn,#collGo,#whyBtn,.askCta,#chat .go,#duo .go:not(.l),#ps19 .go,#dn19 .go,#ws20 .go,.tview .go:first-of-type){position:relative!important;isolation:isolate;background:none!important;border:0!important;box-shadow:none!important;color:var(--p-btnt)!important;font:700 16.5px/1.25 AP,Rubik,sans-serif!important;letter-spacing:-.008em!important;text-shadow:var(--p-btns);min-height:56px!important;padding:12px 26px!important;border-radius:30px!important;transition:transform .12s;-webkit-appearance:none}
 :is(button.buy.hot,button.buy,a.buy,#card,#fgo,#dpBtn,#monBtn,#collGo,#whyBtn,.askCta,#chat .go,#duo .go:not(.l),#ps19 .go,#dn19 .go,#ws20 .go,.tview .go:first-of-type)::before{content:"";position:absolute;inset:-4px -12px -13px -5px;z-index:-1;box-sizing:border-box;border:1px solid transparent;padding:4px 12px 13px 5px;border-radius:37px;background:var(--p-btnc) content-box content-box;border-image:var(--p-btn) 96 141 129 120 fill/32px 47px 43px 40px stretch}
 :is(button.buy.hot,button.buy,a.buy,#card,#fgo,#dpBtn,#monBtn,#collGo,#whyBtn,.askCta,#chat .go,#duo .go:not(.l),#ps19 .go,#dn19 .go,#ws20 .go,.tview .go:first-of-type):active{transform:translateY(1.5px) scale(.994)}
 button.buy.hot *,.askCta *{color:inherit!important}
-#out .askCta,#ask .sticky button{--p-btn:url(img/ui/btn-p.webp)}
 /* a strip of white paper as the quiet button */
 :is(.btn2,a.btn2,button.btn2,#copy,.mt .lns button,#menu .wrap>button,#duo .go.l,.tview .go+.go){position:relative!important;isolation:isolate;background:none!important;border:0!important;box-shadow:none!important;border-radius:4px!important;color:var(--p-ink)!important;font:600 15.5px/1.25 AP,Rubik,sans-serif!important;min-height:52px!important;text-shadow:0 .7px 0 #fff}
 :is(.btn2,a.btn2,button.btn2,#copy,.mt .lns button,#menu .wrap>button,#duo .go.l,.tview .go+.go)::before{content:"";position:absolute;inset:-3px -8px -8px -4px;z-index:-1;box-sizing:border-box;border:1px solid transparent;padding:3px 8px 8px 4px;border-radius:22px;background:#fff content-box content-box;border-image:url(img/ui/slip-w.webp) 39 54 54 42 fill/13px 18px 18px 14px stretch}
@@ -151,7 +155,7 @@ body.v20 #luckS .box,body.v20 #deepS .box,body.v20 #out2 .box,body.v20 .band .bo
 #cardOut{outline:0;--ph:min(680px,calc(100vh - 218px));position:fixed;inset:0;z-index:11000;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--p-pk) var(--p-tile) 50% 0/240px 240px;color:var(--p-on);display:grid;text-align:center}
 @supports(height:1svh){#cardOut{--ph:min(680px,calc(100svh - 218px))}}
 #cardOut .in{margin:auto;padding:max(16px,env(safe-area-inset-top)) 20px max(14px,env(safe-area-inset-bottom));display:grid;justify-items:center}
-#cardOut .pic{width:min(100%,max(169px,calc(var(--ph)*.5625)));aspect-ratio:9/16;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:rgba(255,250,240,.1);box-shadow:0 1px 0 rgba(255,235,220,.25),0 18px 34px -12px rgba(28,0,8,.7);animation:coIn .32s cubic-bezier(.2,.8,.3,1)}
+#cardOut .pic{width:min(100%,max(169px,calc(var(--ph)*.5625)));aspect-ratio:9/16;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:rgba(255,250,240,.1);box-shadow:0 1px 0 rgba(255,235,220,.25),0 16px 34px -14px rgba(60,6,20,.42);animation:coIn .32s cubic-bezier(.2,.8,.3,1)}
 #cardOut .pic img{display:block;width:100%;height:100%;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
 #cardOut .pic span{font:400 21px/1.2 "WM",serif;opacity:.8}
 @keyframes coIn{from{opacity:0;transform:translateY(14px) scale(.97)}}

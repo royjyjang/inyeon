@@ -24,8 +24,14 @@ function nameHTML(t){t=String(t||"").replace(/^The /,"");var w=t.split(" ");var 
 window.__PC=function(r,el,o){var ds=r.ds,b=r.P.day[1];el=el||ELS[ds];
  var fo=!(o&&o.plain)&&window.__FOIL?__FOIL(r.P):null,fi=fo&&__FOILINFO[fo];
  // the two letters of the day the person was born on stand behind the character; a rare card says so in small print under its number
- return '<div class="pc pc19 pcA e19-'+el+(fo?' foil foil-'+fo:'')+'" style="--c:'+__TONE[ds][0]+'"><div class="gl" lang="ko" aria-hidden="true"><b>'+"갑을병정무기경신임계"[ds]+'</b><b>'+"자축인묘진사오미신유술해"[b]+'</b></div><div class="nm">'+nameHTML(r.btype)+'</div><div class="kr" lang="ko">'+KN[ds]+' '+AK[b]+'</div><span class="serial">'+String(r.bnum).padStart(3,"0")+'/060'+(fi?'<span class="ftag">'+fi[0]+' <small>1 in '+__ODDS(fo,r.P)+'</small></span>':'')+'</span><div class="ch">'+(window.__CHARF?__CHARF(ds,b,false):'')+'</div>'+(fo?'<i class="sheen"></i>':'')+'</div>'};
+ return '<div class="pc pc19 pcA e19-'+el+(fo?' foil foil-'+fo:'')+'" style="--c:'+__TONE[ds][0]+'"><div class="gl" lang="ko" aria-hidden="true"><b>'+"갑을병정무기경신임계"[ds]+'</b><b>'+"자축인묘진사오미신유술해"[b]+'</b></div><div class="nm">'+nameHTML(r.btype)+'</div><div class="kr" lang="ko">'+KN[ds]+' '+AK[b]+'</div><span class="serial">'+String(r.bnum).padStart(3,"0")+'/060'+(fi?'<span class="ftag">'+fi[0]+'</span>':'')+'</span><div class="ch">'+(window.__CHARF?__CHARF(ds,b,false):'')+'</div>'+(fo?'<i class="sheen"></i>':'')+'</div>'};
 function setMe(ds){document.documentElement.style.setProperty("--me",(__TONE[ds]||__TONE[0])[0])}
+// the ground of every page after the first is a very pale tone of the character's own colour (k .33), the sheets on it are paler still (k .1)
+window.__PALE=function(ds,k){var h=(__TONE[ds]||__TONE[0])[0];return "rgb("+[1,3,5].map(function(i){return Math.round(255-(255-parseInt(h.substr(i,2),16))*(k||.33))}).join(",")+")"};
+(function(){var H=document.documentElement.style,M=document.querySelector('meta[name="theme-color"]'),was=-1;
+ window.__TINT=function(){var r=document.body.classList.contains("has")&&window.__R,ds=r?r.ds:-1;if(ds===was)return;was=ds;
+  if(r){H.setProperty("--pale",__PALE(ds));H.setProperty("--sheet",__PALE(ds,.1))}else{H.removeProperty("--pale");H.removeProperty("--sheet")}if(M)M.content=r?__PALE(ds):"#7d1528"};
+ new MutationObserver(__TINT).observe(document.body,{attributes:true,attributeFilter:["class"]});document.addEventListener("saju",__TINT)})();
 function ready(fn){document.readyState!="loading"?fn():document.addEventListener("DOMContentLoaded",fn)}
 ready(function(){
  var $=function(i){return document.getElementById(i)};
@@ -54,7 +60,7 @@ ready(function(){
  // clean birthday field (v20)
  (function(){var bd=$("bd"),bt=$("bt"),nt=$("nt"),row=document.querySelector("#f .row");if(!bd||!row||document.querySelector(".bd19"))return;
   var MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
-  var w=document.createElement("div");w.className="bd19w";var o='<div class="bd19l"><small>Korea has 60 answers</small></div><div class="bd19"><select id="bdM" aria-label="Month"><option value="">Month</option>'+MN.map(function(m,i){return '<option value="'+(i+1)+'">'+m+'</option>'}).join("")+'</select><select id="bdD" aria-label="Day"><option value="">Day</option>';
+  var w=document.createElement("div");w.className="bd19w";var o='<div class="bd19l"><small>60 characters from Korean saju<br><em>One is you</em></small></div><div class="bd19"><select id="bdM" aria-label="Month"><option value="">Month</option>'+MN.map(function(m,i){return '<option value="'+(i+1)+'">'+m+'</option>'}).join("")+'</select><select id="bdD" aria-label="Day"><option value="">Day</option>';
   for(var d=1;d<=31;d++)o+='<option>'+d+'</option>';o+='</select><select id="bdY" aria-label="Year"><option value="">Year</option>';
   var Y=new Date().getFullYear();for(var y=Y;y>=1930;y--)o+='<option>'+y+'</option>';o+='</select></div><button type="button" class="bd19t" id="bdT">+ Add birth time <span>optional</span></button>';
   w.innerHTML=o;row.parentNode.insertBefore(w,row);document.body.classList.add("v20");

@@ -7,7 +7,7 @@ ready(function(){
  // top right: what this is, in plain words
  var tag=$(".v19tag");if(tag)tag.innerHTML='<button type="button" class="wis">What is saju?</button>';
  // birthday: which day, and the birth time beside it
- var l=$(".bd19l"),t=$("#bdT");if(l){l.innerHTML="<small>Korea has 60 answers</small>";if(t)l.appendChild(t)}
+ var l=$(".bd19l"),t=$("#bdT");if(l&&t)l.appendChild(t)
  var pv=$(".priv19");if(pv)pv.textContent="Free in 10 seconds · Your birthday stays on this device";
  // the card in the middle: Lantern Rooster first (the rarest, and the one in the films), then all 60. Every character has one rarity here,
  // and the shares are the real ones: 1 Ultra Rare, 5 Super Rare, 5 Rare, 15 Holo, 34 plain. M says how many attraction stars the example chart has beside its day.

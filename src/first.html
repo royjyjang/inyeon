@@ -3,23 +3,24 @@
 @font-face{font-family:WMp;src:url(fonts/arc-740.woff2) format("woff2");font-display:block}
 /* only the letters of INYEON SEOUL, the wide cut of the logo */
 @font-face{font-family:WLp;src:url(data:font/woff2;base64,d09GMgABAAAAAAUAAA8AAAAACZgAAASnAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgXIcWgZgP1NUQVRaAGwRCAqFNIROATYCJAMsCxgABCAFhG4HIBsRCMgeg+NuiVAiIoZYzD8ff725IR7+fy30vv9nN5uZELBidowegD1pQBVFVF3bE1eyKHvm/8+zv0lHcOmhkoyc06Z65Rd2ALgD2P8A6pKvxlZFNOp0u07IJEIlU8odYotppFFNsjcqJTGEZJ68mXwXK+3jt4//g+4mBevq2Qq0AyQhtBUCpWF48IWl1SQEHO51WiBAAfX/AnGItlvAC4FQSFqS0kzYtPikhzhY5z9dCmW9GgIJGQVa9UpWcsNmdh4aQH0vVwd1Eae+UqvQLBKaQtbQ1EZLCKg7iEcjlIVlK65sy49VmaYQO4omfQmlTQIfj1c9jPpNOmxrHQ5RzC7SW9ZFaEN6g18HbqJm4ocpfnGVw4XWrKqtgGMGac2W/wWgWIktAAJSh/QCGIR1wOvN6IaFcfAjA049hnFkn96JgTjg7DVhMXBNXSTAIHobCYQgynwRyJIUfQECJDaFwLu7WQ90EYQlGaREhWp1CJTW+n+arNrv4A7Zb689dtpha8G9dIhaHREq0AMo8YMYCUABCCpKYgHtimbvThHaMJ/syr2jdtpzXLiqAkIyT7pn9vr14b5jx2K5Ksq9G45E+IwZA3Zcv3MHO3f3ru+N27fh7K1bTRPvXt2JxbkdV+74XL91aRs4u/3y7QmERsZG+s4aA+X23/a9sXfv2o2eA3dcMltHMe2gjHMbLvhcP7VuCnF1a2r3COcqnZ0Hd1Pc7OKf9/pTvs3+A/iAOKqz608nnsSifHPLR4HRmNJjxK3KbU83Pm9dtWJV9/uNUHJ/3xaGPh85zPd5l0ggCdc8nw4Te7i9eHW7MEDz8pF3h6l9/vheTb5MoSUIoaWXyclTLpGUFKOWXKImb2BXRXUdzYjKONIpzGzN7TzCOdr1XOBmtWF+mIOnbSvBPfNf2TMPOFPmw+46ZuBlkn/I52qfLm86sCuumptXI1GoCCN/YmR17bgIPVdeL/N7X3R7OIPN+f2r36QtA7piqtl5FSKqj9nAgbfV7f217fMQ/b2tqa27kQiwDH6nUaPVgVrQd2xalrzjuaf/pSOoZYFe+B5cntpWXxjzvdu+B3xBUVR6ToKX26Gk0o4ZBSTT+uz7YY1WWiQvSo8jioZ9X1enZGyqBbEAOPMBAsn8ewGnuroDFf+1WPlP+OX/uO2AP9YRKgiuv+ST6Q3QlEDw21z55wHK5zqCO65KB6Eyq1SGGSrTl4JynUyMHp9JyM1H4Y9YB53zWFgabghU5sFBcOd18AKyKNriEYAoDLIOJR38hLIZ7pQXw6ihT/ihpkGRIetgWpQmBe3iOEShjMvUknkX9RYUC1AffvHE3Bcu/hoWQKyGsmPo6Dkl4eEEoSRkg0qbtUPm/mIxxiBIknp2iAGtnxPyXJxixM4BWZtMc7JykGFj02Gs38qlT4F+iBlbHTMLRh8Xh3ykoaxo7MOqZx/+FxFoZoxCiMmARjQdF5NedjwFODi45OrUqFVBvlxxPqVJe/VGDMQiySpskf6hemZ2TKPaQ1bOAgo2yzcpgNjpHpxeqloz+rtxIWYMcELh5Uf3MyoxhFUviwF0QGDIqXeAykDj12mMh8VVV5vkAQA=) format("woff2")}
-body,#top,#pre{--fs:min(10.4vw,46px);--ch:clamp(132px,calc(100vh - 402px - 2.94*var(--fs)),392px)}
-@supports(height:1svh){body,#top,#pre{--ch:clamp(132px,calc(100svh - 318px - 2.94*var(--fs)),392px)}}
+body,#top,#pre{--fs:min(10.4vw,46px);--ch:clamp(132px,calc(100vh - 423px - 2.94*var(--fs)),392px)}
+@supports(height:1svh){body,#top,#pre{--ch:clamp(132px,calc(100svh - 339px - 2.94*var(--fs)),392px)}}
 @media(max-height:610px) and (max-width:899px){body,#top,#pre{--fs:min(8.6vw,32px)}}
 /* --k height of the card in front of the wall, --kt where it begins (counted from the top of the stage, 88px) */
 body,#top,#pre{--k:min(calc(var(--ch) + 34px),86vw);--kt:calc(var(--ch) + 6px - var(--k))}
-html,body{background:{{--p-pk}}!important}body{clip-path:none!important;box-shadow:none!important}
-#pre{--x:max(24px,calc(50vw - 216px));position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;overflow:hidden;pointer-events:none;background:{{--p-pk}};color:{{--p-on}};transition:opacity .2s linear;animation:preEnd 0s linear 12s forwards}
+html,body{background:#ffdfec!important}body{clip-path:none!important;box-shadow:none!important}
+#pre{--x:max(24px,calc(50vw - 216px));position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;overflow:hidden;pointer-events:none;background:#ffdfec;color:{{--p-on}};transition:opacity .2s linear;animation:preEnd 0s linear 12s forwards}
 #pre.off{opacity:0}@keyframes preEnd{to{visibility:hidden}}
-#pre .t{position:absolute;left:0;right:0;top:calc(80px + var(--ch) - 165.13vw);height:187.18vw;background:linear-gradient(rgba(38,3,12,.74) 30%,rgba(38,3,12,0)) 0 calc(165.13vw - 80px - var(--ch))/100% 104px no-repeat,{{--p-sign}} 0 0/100% 100%;-webkit-mask:linear-gradient(#000 calc(100% - 14px),transparent);mask:linear-gradient(#000 calc(100% - 14px),transparent)}
-#pre .l{position:absolute;left:calc(var(--x) - 3px);top:12px;height:38px;display:flex;align-items:center;gap:9px;font:400 19px/.84 WLp,sans-serif;white-space:nowrap}
-#pre .l svg{width:38px;height:38px;flex:none}#pre .l span{display:block}#pre .l span span{font-size:.46em;margin:.42em 0 0;color:{{--p-onl}}}
+#pre .t{position:absolute;left:0;right:0;top:calc(80px + var(--ch) - 165.13vw);height:187.18vw;background:linear-gradient(rgba(38,3,12,.74) 30%,rgba(38,3,12,0)) 0 calc(165.13vw - 80px - var(--ch))/100% 104px no-repeat,{{--p-sign}} 0 0/100% 100%}
+#pre .p{position:absolute;left:0;right:0;top:calc(84px + var(--ch));bottom:0;background:#ffdfec}
+#pre .l{color:{{--p-won}};--sb:#ffb0c6;--sf:#4d0d18;position:absolute;left:calc(var(--x) - 3px);top:12px;height:38px;display:flex;align-items:center;gap:9px;font:400 19px/.84 WLp,sans-serif;white-space:nowrap}
+#pre .l svg{width:38px;height:38px;flex:none}#pre .l span{display:block}#pre .l span span{font-size:.46em;margin:.42em 0 0;color:{{--p-wonl}}}
 #pre .c{position:absolute;left:50%;top:calc(88px + var(--kt) - .06*var(--k));width:calc(1.4*var(--k));height:calc(1.26*var(--k));margin-left:calc(-.7*var(--k))}
 #pre .h{position:absolute;left:var(--x);top:calc(108px + var(--ch));font:400 var(--fs)/.98 WMp,sans-serif;letter-spacing:-.034em;white-space:nowrap}#pre .h span{display:block}
 .yo19{font:inherit;font-style:normal;color:{{--p-onl}}}
 @media(max-width:350px){#pre{--x:18px}}
-.h0 #pre .t,.h0 #pre .c,.h0 #pre .h{display:none}
-@media(min-width:520px){#pre .t,#pre .c,#pre .h{display:none}#pre{--x:calc(max(0px,50vw - 300px) + 24px)}}
+.h0 #pre :is(.t,.p,.c,.h){display:none}.h0 #pre .l{color:{{--p-on}};--sb:#721826;--sf:#ffd3e2}.h0 #pre .l span span{color:{{--p-onl}}}
+@media(min-width:520px){#pre :is(.t,.p,.c,.h){display:none}#pre .l{color:{{--p-on}};--sb:#721826;--sf:#ffd3e2}#pre .l span span{color:{{--p-onl}}}#pre{--x:calc(max(0px,50vw - 300px) + 24px)}}
 @media(min-width:900px){#pre{--x:max(44px,calc(50vw - 600px))}#pre .l{top:23px}}
 @media(min-width:1600px) and (min-height:820px){#pre{--x:max(44px,calc(50vw - 740px))}}
-</style><div id="pre" aria-hidden="true"><div class="t"></div><img class="c" src="img/ui/first.webp" alt=""><div class="l"><svg><use href="#seal"/></svg><span>INYEON<span>SEOUL</span></span></div><div class="h"><span>What does your</span><span>birthday say</span><span>about <em class="yo19">you?</em></span></div></div><!--/first-->
+</style><div id="pre" aria-hidden="true"><div class="t"></div><div class="p"></div><img class="c" src="img/ui/first.webp" alt=""><div class="l"><svg><use href="#seal"/></svg><span>INYEON<span>SEOUL</span></span></div><div class="h"><span>What does your</span><span>birthday say</span><span>about <em class="yo19">you?</em></span></div></div><!--/first-->

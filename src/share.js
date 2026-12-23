@@ -1,7 +1,5 @@
 (function(){
 var INK="#4d0d18",MAIN="#721826";
-// very pale tone of the character's colour, nothing else behind the card
-function pale(h){return "rgb("+[1,3,5].map(function(i){return Math.round(255-(255-parseInt(h.substr(i,2),16))*.33)}).join(",")+")"}
 // a CSS gradient list as canvas gradients, so that the picture and the card on the page share one description (--film in card.css)
 function split(t){var o=[],d=0,c="";Array.from(t).forEach(function(k){if(k==="(")d++;if(k===")")d--;if(k===","&&!d){o.push(c.trim());c=""}else c+=k});if(c.trim())o.push(c.trim());return o}
 function film(x,css,w,h){return split(css).map(function(g){var a=split(g.slice(g.indexOf("(")+1,g.lastIndexOf(")"))),r=parseFloat(a[0])*Math.PI/180,dx=Math.sin(r),dy=-Math.cos(r),l=(Math.abs(w*dx)+Math.abs(h*dy))/2,q=x.createLinearGradient(w/2-dx*l,h/2-dy*l,w/2+dx*l,h/2+dy*l);
@@ -12,31 +10,31 @@ function base(x,y,size,lh){var m=x.measureText("Hg"),a=m.fontBoundingBoxAscent||
 function halves(x,t,one){var w=t.split(" "),o=[t],m=x.measureText(t).width;if(w.length<2||one&&m<one*.62)return o;
  for(var i=1;i<w.length;i++){var p=[w.slice(0,i).join(" "),w.slice(i).join(" ")],q=Math.max(x.measureText(p[0]).width,x.measureText(p[1]).width);if(one&&q<one&&/[.,?]$/.test(p[0]))q*=.6;if(q<m){m=q;o=p}}return o}
 function pic(u){return new Promise(function(ok){var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){ok(null)};i.src=u})}
-function seal(x,px,py,k){var d=document.querySelector("#seal path");x.save();x.translate(px,py);x.scale(k,k);x.fillStyle="#ffb0c6";x.beginPath();x.roundRect(3,3,94,94,29);x.fill();if(d){x.fillStyle=INK;x.fill(new Path2D(d.getAttribute("d")))}x.restore()}
+function seal(x,px,py,k){var d=document.querySelector("#seal path");x.save();x.translate(px,py);x.scale(k,k);x.fillStyle="#721826";x.beginPath();x.roundRect(3,3,94,94,29);x.fill();if(d){x.fillStyle="#ffd3e2";x.fill(new Path2D(d.getAttribute("d")))}x.restore()}
 // the card on the page, drawn W pixels wide with its upper left corner at 0,0
 async function card(x,r,el,W){
  var t=document.createElement("div");t.style.cssText="position:fixed;left:-999px;top:0;width:100px;visibility:hidden";t.innerHTML=__PC(r,el);document.body.appendChild(t);
  var c=t.firstElementChild,cs=getComputedStyle(c),col=cs.getPropertyValue("--c").trim(),fl=cs.getPropertyValue("--film").trim(),txt=function(q){var e=c.querySelector(q);return e?e.textContent.trim():""};
- var two=Array.from(c.querySelectorAll(".gl b")).map(function(b){return b.textContent}),last=txt(".nm em"),first=txt(".nm").slice(0,-last.length).trim(),kr=txt(".kr"),rare=c.querySelector(".ftag"),odds=txt(".ftag small"),tag=txt(".ftag").slice(0,-odds.length||undefined).trim();rare&&rare.remove();var no=txt(".serial"),lines=[no].concat(tag?[tag,odds]:[]);t.remove();
+ var two=Array.from(c.querySelectorAll(".gl b")).map(function(b){return b.textContent}),last=txt(".nm em"),first=txt(".nm").slice(0,-last.length).trim(),kr=txt(".kr"),rare=c.querySelector(".ftag"),tag=txt(".ftag");rare&&rare.remove();var no=txt(".serial"),lines=tag?[no,tag]:[no];t.remove();
  var u=W/100,H=W/.69,R=W*.054;
  x.save();x.shadowColor="rgba(60,6,20,.30)";x.shadowBlur=70;x.shadowOffsetX=10;x.shadowOffsetY=34;x.fillStyle=col;x.beginPath();x.roundRect(0,0,W,H,R);x.fill();x.shadowColor="rgba(60,6,20,.22)";x.shadowBlur=14;x.shadowOffsetX=2;x.shadowOffsetY=7;x.fill();x.restore();
  x.save();x.beginPath();x.roundRect(0,0,W,H,R);x.clip();x.fillStyle=col;x.fillRect(0,0,W,H);
  if(fl)film(x,fl,W,H).forEach(function(g){x.fillStyle=g;x.fillRect(0,0,W,H)});
  // the two letters of the day
- x.textBaseline="alphabetic";x.fillStyle="rgba(255,255,255,.62)";x.font="400 "+57*u+"px 'Inyeon Hangul', sans-serif";var gy=base(x,43*u,57*u,.86);x.textAlign="left";x.fillText(two[0],-u,gy);x.textAlign="right";x.fillText(two[1],W+u,gy);x.textAlign="left";
+ x.textBaseline="alphabetic";x.fillStyle="rgba(255,255,255,.68)";x.font="400 "+57*u+"px 'Inyeon Hangul', sans-serif";var gy=base(x,43*u,57*u,.86);x.textAlign="left";x.fillText(two[0],-u,gy);x.textAlign="right";x.fillText(two[1],W+u,gy);x.textAlign="left";
  // the character. wider viewBox than the page's: an <img> clips at it, and ears and horns reach past the original
  var k=W/320,cy=H+13*u-300*k,sv=(window.__CHARF?__CHARF(r.ds,r.P.day[1],false):"").replace('width="100%" height="100%"','width="1200" height="1140"').replace('viewBox="-160 -175 320 300"','viewBox="-200 -235 400 380"'),im=await pic("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(sv));
  if(im)x.drawImage(im,-40*k,cy-60*k,400*k,380*k);
  // name, Korean name, number
  x.fillStyle=INK;x.font="400 "+14.6*u+"px Instr, sans-serif";x.letterSpacing=-.032*14.6*u+"px";var ny=base(x,6*u,14.6*u,.89);x.fillText(first,6*u,ny);x.fillText(last,6*u,ny+.89*14.6*u);x.letterSpacing="0px";
  x.font="400 "+6.4*u+"px KNm, sans-serif";x.fillText(kr,6.5*u,base(x,33.6*u,6.4*u,1));
- x.font="600 "+3.9*u+"px AP, sans-serif";x.textAlign="right";lines.forEach(function(l,i){x.fillText(l,94*u,base(x,(6.7+i*5.07)*u,3.9*u,1.3))});
+ x.font="600 "+3.5*u+"px AP, sans-serif";x.textAlign="right";lines.forEach(function(l,i){x.fillText(l,94*u,base(x,(6.7+i*4.69)*u,3.5*u,1.34))});
  x.restore();
 }
 async function draw(r){var el=window.__H.sEl(r.ds);
  var c=document.createElement("canvas");c.width=1080;c.height=1920;var x=c.getContext("2d");
  try{await Promise.all([["400 48px WM","Aa"],["400 48px Instr","Aa"],["48px KNm","닭"],["600 48px AP","Aa"],["48px 'Inyeon Hangul'","정"]].map(function(f){return document.fonts.load(f[0],f[1])}))}catch(e){}
- x.fillStyle=pale(__TONE[r.ds][0]);x.fillRect(0,0,1080,1920);
+ x.fillStyle=__PALE(r.ds);x.fillRect(0,0,1080,1920);
  // everything that has to be read stands between 240 and 1680: above it a story shows the name of whoever posts, below it the reply bar on short phones
  var X=96;x.textBaseline="alphabetic";x.textAlign="left";x.fillStyle=MAIN;seal(x,X-3,232,.66);x.fillStyle=MAIN;x.font="400 35px WM, sans-serif";x.letterSpacing="-.3px";x.fillText("My Korean birth type",X+80,277);
  // the name of the type in two lines as large as the width allows, then the one sentence about the person

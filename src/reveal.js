@@ -2,25 +2,21 @@
   'use strict';
   const elements = ['Wood','Fire','Earth','Metal','Water'];
   const css=`
-  :host{display:block;--wall:var(--p-pk,#7d1528);--key:var(--p-onl,#ffb0c6);font:15px AP,Arial,sans-serif;color:#fff}
+  :host{display:block;--wall:var(--p-wall,#7d1528);--key:#ffb0c6;font:15px AP,Arial,sans-serif;color:#fff}
   *{box-sizing:border-box}button{color:inherit;background:none;border:0;cursor:pointer;font:inherit;min-height:44px;padding:0}
   button:focus-visible{outline:2px solid;outline-offset:3px;border-radius:6px}
   /* --c width of the card, --s width of one letter on the wall, --rt where the first row of letters begins, --f size of the words above them */
   .scene{--h:100vh;--c:min(68vw,370px,37.6vh);--f:min(8.6vw,42px,5.4vh);--rt:calc(66px + 1.88*var(--f) + 14px);--s:min(57.4vw,330px,calc((var(--h) - var(--rt) - 64px)/(var(--rows)*.796)));
-   isolation:isolate;position:relative;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh;min-height:410px;background:var(--wall) var(--p-tile,none) 50% 0/240px 240px;padding:max(8px,env(safe-area-inset-top)) 20px max(14px,env(safe-area-inset-bottom))}
+   isolation:isolate;position:relative;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh;min-height:410px;background:var(--wall) var(--p-wtile,none) 50% 0/240px 240px;padding:max(8px,env(safe-area-inset-top)) 20px max(14px,env(safe-area-inset-bottom))}
   @supports(height:1dvh){.scene{--h:100dvh;--c:min(68vw,370px,37.6dvh)}}
-  /* the shadow of a roof falls across the top of the wall. It slides up a little when the card is there: the sun has moved on to it */
-  .scene:before{content:'';position:absolute;z-index:0;left:-20%;width:140%;top:-60vmax;height:60vmax;background:rgba(20,1,7,.56);box-shadow:0 0 2px rgba(20,1,7,.56);transform-origin:50% 100%;transform:translateY(calc(70px + 21vw)) rotate(17deg);transition:transform 1.1s cubic-bezier(.4,0,.2,1)}
-  .go:before{transform:translateY(calc(34px + 21vw)) rotate(17deg)}
-  /* when the card turns, the sun reaches the whole wall and it is pink: the light comes up from below, along the line of the roof. The words and the button change to burgundy */
-  .lit{position:absolute;z-index:0;inset:0;overflow:hidden;background:var(--p-btnc,#ffb0c6) var(--p-lit,url(img/ui/paint-p.webp)) 50% 0/240px 240px;visibility:hidden;clip-path:polygon(0 100%,100% calc(100% + 30.6vw),100% calc(100% + 32vw),0 calc(100% + 32vw))}
-  .lit:after{content:'';position:absolute;left:-20%;width:140%;top:-60vmax;height:60vmax;background:rgba(190,30,84,.26);box-shadow:0 0 2px rgba(190,30,84,.26);transform-origin:50% 100%;transform:translateY(-31vw) rotate(17deg)}
-  .sun .lit{visibility:visible;clip-path:polygon(0 -32vw,100% -1.4vw,100% calc(100% + 32vw),0 calc(100% + 32vw));transition:clip-path .4s cubic-bezier(.45,.05,.3,1)}.sun .lit:after{transform:translateY(calc(34px + 21vw)) rotate(17deg);transition:transform .7s cubic-bezier(.2,.8,.3,1) .34s}
+  /* when the card turns, the dark wall gives way to a very pale tone of the character's own colour (--rp). The words and the button change to burgundy */
+  .lit{position:absolute;z-index:0;inset:0;background:var(--rp,#ffdfec);visibility:hidden;clip-path:polygon(0 100%,100% calc(100% + 30.6vw),100% calc(100% + 32vw),0 calc(100% + 32vw))}
+  .sun .lit{visibility:visible;clip-path:polygon(0 -32vw,100% -1.4vw,100% calc(100% + 32vw),0 calc(100% + 32vw));transition:clip-path .4s cubic-bezier(.45,.05,.3,1)}
   .leave .lit{clip-path:polygon(0 -32vw,100% -1.4vw,100% 0,0 -30vw);transition-duration:.24s}
-  .sun .logo,.sun .tools,.sun .message{color:#721826;transition:color .12s .2s}.sun .logo{--sb:#721826;--sf:#ffb0c6}.sun .mk span{color:#a61b45}.sun .shadow{background:rgba(150,20,62,.46)}
-  .sun .primary{--p-btn:url(img/ui/btn.webp);--p-btnc:#8c0f2c;--p-btnt:#fff0f4}.sun.scene:not(.open) .primary{color:#721826}
+  .sun .logo,.sun .tools,.sun .message{color:#721826;transition:color .12s .2s}.sun .logo{--sb:#721826;--sf:#ffd3e2}.sun .mk span{color:#a3183f}.sun .shadow{background:rgba(60,6,20,.34)}
+  .sun.scene:not(.open) .primary{color:#721826}
   .row{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;width:min(100%,460px);margin:0 auto}
-  .logo{display:flex;gap:9px;align-items:center;font:400 19px/1 WL,sans-serif;cursor:pointer;margin-left:-3px}.logo svg{width:38px;height:38px;flex:none}.mk{display:inline-block;font:400 1em/.84 WL,sans-serif;white-space:nowrap;text-align:left}.mk span{display:block;font-size:.46em;margin:.42em 0 0;color:var(--key)}
+  .logo{--sb:#ffb0c6;--sf:#4d0d18;display:flex;gap:9px;align-items:center;font:400 19px/1 WL,sans-serif;cursor:pointer;margin-left:-3px}.logo svg{width:38px;height:38px;flex:none}.mk{display:inline-block;font:400 1em/.84 WL,sans-serif;white-space:nowrap;text-align:left}.mk span{display:block;font-size:.46em;margin:.42em 0 0;color:var(--key)}
   .mini{font:700 13.5px/1 AP,Arial,sans-serif;letter-spacing:-.005em}.tools{display:flex;gap:16px}
   .stage{position:relative;z-index:3;display:grid;place-items:start center;padding-top:max(8px,2.4vh);perspective:1000px;touch-action:none;-webkit-user-select:none;user-select:none}
   .lift{position:relative}
@@ -32,7 +28,7 @@
   .dim{position:absolute;inset:0;pointer-events:none;background:#4d0d18;opacity:0}
   .message{position:absolute;left:max(4px,calc(50vw - 246px));bottom:calc(.024*var(--h));font:400 min(11.6vw,6.7vh,60px)/.9 WM,AP,sans-serif;letter-spacing:-.012em;text-align:left;pointer-events:none;opacity:0;transform:translateY(14px)}
   .message.on{opacity:1;transform:none;transition:opacity .3s,transform .5s cubic-bezier(.2,1.5,.4,1)}
-  .message.say{right:max(4px,calc(50vw - 246px));font-size:min(7.1vw,4.2vh,36px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}.message.say b{display:block;font:600 min(15.5px,4.1vw)/1.2 AP,Arial,sans-serif;letter-spacing:-.003em;margin:0 0 7px;color:#a61b45}.message.say span{display:block}
+  .message.say{right:max(4px,calc(50vw - 246px));font-size:min(7.1vw,4.2vh,36px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}.message.say b{display:block;font:600 min(15.5px,4.1vw)/1.2 AP,Arial,sans-serif;letter-spacing:-.003em;margin:0 0 7px;color:#a3183f}.message.say span{display:block}
   .message.hint{font:700 15px/1.2 AP,Arial,sans-serif;letter-spacing:0}
   .primary{position:relative;isolation:isolate;width:100%;height:58px;color:var(--p-btnt,#4d0d18);font:600 min(18.5px,5vw)/1 AP,Arial,sans-serif;letter-spacing:-.01em}
   .primary:before{content:'';position:absolute;inset:-4px -12px -13px -5px;z-index:-1;border:1px solid transparent;padding:4px 12px 13px 5px;border-radius:37px;background:var(--p-btnc,#ffb0c6) content-box content-box;border-image:var(--p-btn,url(img/ui/btn-w.webp)) 96 141 129 120 fill/32px 47px 43px 40px stretch}
@@ -81,7 +77,7 @@
     const index=Math.floor((number-1)%10/2), foil=window.__FOIL(result.P), info=foil&&window.__FOILINFO[foil];
     current?.destroy();
     // The front is the site's own card, foil included. It stays in the page (styled by v19.css) and shows through a slot.
-    host.innerHTML='<div slot="card">'+window.__PC(result,elements[index])+'</div>';
+    host.style.setProperty('--rp',window.__PALE?window.__PALE(result.ds):'#ffdfec');host.innerHTML='<div slot="card">'+window.__PC(result,elements[index])+'</div>';
     const root=host.shadowRoot||host.attachShadow({mode:'open'});
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     let muted=!options.sound||!activateSound(), timers=[], gain;
