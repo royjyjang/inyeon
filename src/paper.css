@@ -168,7 +168,7 @@ body.v20 #luckS .box,body.v20 #deepS .box,body.v20 #out2 .box,body.v20 .band .bo
 #cardOut .x::before,#cardOut .x::after{content:"";position:absolute;left:12px;top:22px;width:22px;height:1.9px;border-radius:1px;background:currentColor;transform:rotate(45deg)}#cardOut .x::after{transform:rotate(-45deg)}
 /* a low, wide window (a laptop, a phone on its side): the picture left, the words beside it */
 @media(min-width:620px) and (min-aspect-ratio:1/1){#cardOut{--ph:min(760px,calc(100vh - 60px))}@supports(height:1svh){#cardOut{--ph:min(760px,calc(100svh - 60px))}}
-#cardOut .in{grid-template-columns:auto auto;align-items:center;column-gap:clamp(34px,5vw,72px);padding:20px 60px}
+#cardOut .in{grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:clamp(34px,5vw,72px);padding:20px 60px}
 #cardOut .tx{width:min(320px,38vw);justify-items:start;text-align:left}#cardOut h3{position:static;width:auto;height:auto;clip-path:none;overflow:visible}#cardOut .txt{margin-left:-8px}#cardOut .x{top:18px;right:22px}}
 @media(prefers-reduced-motion:reduce){#cardOut .pic{animation:none}}
 #todayTal .buy{padding-left:14px!important;padding-right:14px!important;white-space:nowrap}

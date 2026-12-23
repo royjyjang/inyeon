@@ -3,7 +3,7 @@
 /* on a phone the name and the sentence stand above the bar at the bottom without scrolling */
 @media(max-width:899px){#tcard .pc19{width:min(76%,320px,31vh)!important;width:min(76%,320px,31svh)!important}}
 #tcard>:not(.pc19){position:relative;z-index:1}/* the shadow falls on the wall, not on the words */
-#tcard .pcm{margin-top:24px!important}
+#tcard .pcm{margin-top:24px!important}#tcard .n33{margin:10px auto 0!important;max-width:300px;line-height:1.42!important;text-wrap:balance}#tcard .n33 span{font-weight:700;color:var(--p-on)}
 .hook{max-width:350px;margin:13px auto 0;text-align:center}
 .hook .big{margin:0;color:var(--p-on)!important;font:400 31px/1.13 "WM",serif!important;letter-spacing:-.018em;text-wrap:balance;text-shadow:var(--p-onp)}
 @media(max-width:899px){.hook .big{font-size:min(28px,7.2vw)!important}}
