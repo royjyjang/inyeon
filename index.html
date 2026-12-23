@@ -2265,7 +2265,8 @@ body.v20 #fullD .band>.wrap{margin:0!important;padding:0!important;max-width:non
 #tGrid .tc .kn{margin-left:0!important}
 
 /* ---- My Type: what stands under the card ---- */
-#tcard .pc19{width:min(76%,320px)!important;box-shadow:min(6.4vw,25px) min(9.8vw,38px) 1.8px rgba(24,1,8,.6)!important}
+#tcard .pc19{width:min(76%,320px)!important;box-shadow:min(3.7vw,16px) min(5.4vw,23px) 1.8px rgba(24,1,8,.6)!important;margin-bottom:12px!important}
+#tcard>:not(.pc19){position:relative;z-index:1}/* the shadow falls on the wall, not on the words */
 #tcard .pcm{margin-top:24px!important}
 .hook{max-width:350px;margin:13px auto 0;text-align:center}
 .hook .big{margin:0;color:var(--p-on)!important;font:400 31px/1.13 "WM",serif!important;letter-spacing:-.015em;text-wrap:balance;text-shadow:var(--p-onp)}
@@ -2335,7 +2336,7 @@ body.has nav{background:var(--p-pk) var(--p-tile) 50% 0/240px 240px!important}
 #tabs.tabs button svg.li{stroke:currentColor!important}
 /* ---- first screen ---- */
 /* one line of the headline is 6.75 times as wide as its letters are high */
-:root{--wfs:clamp(52px,min(5.3vw,10.8vh),78px)}
+:root{--wfs:clamp(52px,min(5.1vw,10.8vh),76px)}
 body:not(.has) nav{position:relative!important;padding:0 max(44px,calc(50% - 600px))!important}
 body:not(.has) #top{box-sizing:border-box;min-height:max(556px,calc(100vh - 84px));margin:0!important;padding:0 max(44px,calc(50% - 600px)) 24px!important;display:grid;align-items:center;overflow:clip}
 /* one wide picture of the wall: plain paint for the words on the left, posters from the middle to the right edge, the big card in front of them */

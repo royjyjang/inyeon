@@ -30,7 +30,7 @@ body.has nav{background:var(--p-pk) var(--p-tile) 50% 0/240px 240px!important}
 #tabs.tabs button svg.li{stroke:currentColor!important}
 /* ---- first screen ---- */
 /* one line of the headline is 6.75 times as wide as its letters are high */
-:root{--wfs:clamp(52px,min(5.3vw,10.8vh),78px)}
+:root{--wfs:clamp(52px,min(5.1vw,10.8vh),76px)}
 body:not(.has) nav{position:relative!important;padding:0 max(44px,calc(50% - 600px))!important}
 body:not(.has) #top{box-sizing:border-box;min-height:max(556px,calc(100vh - 84px));margin:0!important;padding:0 max(44px,calc(50% - 600px)) 24px!important;display:grid;align-items:center;overflow:clip}
 /* one wide picture of the wall: plain paint for the words on the left, posters from the middle to the right edge, the big card in front of them */

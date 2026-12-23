@@ -1,5 +1,6 @@
 /* ---- My Type: what stands under the card ---- */
-#tcard .pc19{width:min(76%,320px)!important;box-shadow:min(6.4vw,25px) min(9.8vw,38px) 1.8px rgba(24,1,8,.6)!important}
+#tcard .pc19{width:min(76%,320px)!important;box-shadow:min(3.7vw,16px) min(5.4vw,23px) 1.8px rgba(24,1,8,.6)!important;margin-bottom:12px!important}
+#tcard>:not(.pc19){position:relative;z-index:1}/* the shadow falls on the wall, not on the words */
 #tcard .pcm{margin-top:24px!important}
 .hook{max-width:350px;margin:13px auto 0;text-align:center}
 .hook .big{margin:0;color:var(--p-on)!important;font:400 31px/1.13 "WM",serif!important;letter-spacing:-.015em;text-wrap:balance;text-shadow:var(--p-onp)}
