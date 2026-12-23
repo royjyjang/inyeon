@@ -10,7 +10,7 @@ function base(x,y,size,lh){var m=x.measureText("Hg"),a=m.fontBoundingBoxAscent||
 function halves(x,t,one){var w=t.split(" "),o=[t],m=x.measureText(t).width;if(w.length<2||one&&m<one*.62)return o;
  for(var i=1;i<w.length;i++){var p=[w.slice(0,i).join(" "),w.slice(i).join(" ")],q=Math.max(x.measureText(p[0]).width,x.measureText(p[1]).width);if(one&&q<one&&/[.,?]$/.test(p[0]))q*=.6;if(q<m){m=q;o=p}}return o}
 function pic(u){return new Promise(function(ok){var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){ok(null)};i.src=u})}
-function seal(x,px,py,k){var d=document.querySelector("#seal path");x.save();x.translate(px,py);x.scale(k,k);x.fillStyle=WINE;x.beginPath();x.roundRect(3,3,94,94,29);x.fill();if(d){x.fillStyle="#f5b7ca";x.fill(new Path2D(d.getAttribute("d")))}x.restore()}
+function seal(x,px,py,k){var d=document.querySelector("#seal path");x.save();x.translate(px,py);x.scale(k,k);x.fillStyle=WINE;x.beginPath();x.roundRect(3,3,94,94,15);x.fill();x.strokeStyle="#faf7f2";x.lineWidth=1.9;x.beginPath();x.roundRect(8.5,8.5,83,83,9.5);x.stroke();if(d){var p=new Path2D(d.getAttribute("d"));x.fillStyle="#faf7f2";x.lineWidth=1.5;x.lineJoin="round";x.fill(p);x.stroke(p)}x.restore()}
 // the card on the page, drawn W pixels wide with its upper left corner at 0,0
 async function card(x,r,el,W){
  var t=document.createElement("div");t.style.cssText="position:fixed;left:-999px;top:0;width:100px;visibility:hidden";t.innerHTML=__PC(r,el);document.body.appendChild(t);

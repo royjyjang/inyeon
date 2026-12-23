@@ -4,7 +4,7 @@
  --p-wall:#721826;--p-won:#faf7f2;--p-wonl:#f5b7ca;/* the burgundy with the cards, and words on it */
  --p-pk:var(--pale);--p-sh:var(--sheet);--p-ink:#211d20;--p-sub:#5c5257;--p-wine:#721826;--p-gold:#faf7f2;--p-press:none;
  --p-on:#211d20;--p-ons:#5c5257;--p-onp:none;--p-onl:#721826;--p-line:rgba(33,29,32,.34);/* words on the pale ground */
- --p-tile:none;--p-sign:url(img/ui/posters.webp);--p-btnc:#721826;--p-btnt:#faf7f2;--p-btnd:rgba(250,247,242,.6);--p-btns:none;--sb:#721826;--sf:#f5b7ca;
+ --p-tile:none;--p-sign:url(img/ui/posters.webp);--p-btnc:#721826;--p-btnt:#faf7f2;--p-btnd:rgba(250,247,242,.6);--p-btns:none;
  --r1:16px;--r2:13px;--chip:var(--pale);/* corners, and the colour of a quiet piece that lies on a sheet */
  --p-line3:linear-gradient(rgba(33,29,32,.14),rgba(33,29,32,.14)) 0 50%/1.5px 46% no-repeat;--p-down:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%235c5257' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E") calc(100% - 13px) 54%/11px 8px no-repeat;
  --p-tabc:#721826;--p-tabt:#faf7f2;
@@ -20,8 +20,8 @@ body{color:var(--p-ink)!important;-webkit-tap-highlight-color:transparent}
 nav{background:none!important;border:0!important;position:relative;z-index:2;max-width:none;height:62px;padding:0 24px!important}
 nav .logo,nav .mk{color:var(--p-on)!important}
 /* the first screen is burgundy: ivory words, one pink */
-body:not(.has) nav,body:not(.has) #top{--p-on:var(--p-won);--p-ons:rgba(250,247,242,.74);--p-onl:var(--p-wonl);--p-line:rgba(250,247,242,.5);--p-btnc:var(--p-wonl);--p-btnt:#4d0d18;--sb:#f5b7ca;--sf:#4d0d18}
-nav .logo{gap:9px!important;margin-left:-3px}nav .logo svg{width:38px!important;height:38px!important}
+body:not(.has) nav,body:not(.has) #top{--p-on:var(--p-won);--p-ons:rgba(250,247,242,.74);--p-onl:var(--p-wonl);--p-line:rgba(250,247,242,.5);--p-btnc:var(--p-wonl);--p-btnt:#4d0d18}
+nav .logo{gap:8px!important}
 .v19tag{gap:0}
 .wis{all:unset;cursor:pointer;font:600 14.5px/1.3 AP,Rubik,sans-serif;letter-spacing:-.005em;color:var(--p-on);border-bottom:1px solid var(--p-line)!important;padding:8px 0 1px;text-shadow:var(--p-onp)}
 .wis:focus-visible{outline:2px solid var(--p-ink);outline-offset:4px;border-radius:2px}
@@ -293,7 +293,7 @@ body.v20 footer.band>.wrap{margin:26px 24px 0!important;padding:0 0 96px!importa
 #ask .w{max-width:520px;padding:0 24px 170px}
 #ask .top{height:62px;padding:0!important;margin:0 -24px;padding:0 24px!important;gap:8px;background:var(--p-pk) var(--p-tile) 50% 0/240px 240px!important;color:var(--p-on);z-index:5}
 #ask .top .sl{flex:none;width:29px;height:29px;display:block}#ask .top .sl svg{width:100%;height:100%;display:block}
-#ask .top .mk{font-size:19px!important}
+#ask .top .mk{font-size:23px!important}
 #ask .top .x{margin-left:auto!important;position:relative;width:44px!important;height:44px!important;margin-right:-10px!important;font-size:0!important;color:var(--p-ink)}
 #ask .top .x::before,#ask .top .x::after{content:"";position:absolute;left:11px;top:21px;width:22px;height:1.8px;border-radius:1px;background:currentColor;transform:rotate(45deg)}#ask .top .x::after{transform:rotate(-45deg)}
 #ask .lab{font:700 12.8px/1.3 AP,sans-serif;letter-spacing:0;color:#721826;text-shadow:none}

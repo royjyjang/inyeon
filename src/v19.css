@@ -254,11 +254,11 @@ p.note:not(.pc *),.box p:not(.pc *),.sub{color:#5c5257!important}
 @font-face{font-family:"WM";src:url(fonts/arc-640.woff2) format("woff2");font-display:block}
 @font-face{font-family:"WM";font-style:italic;src:url(fonts/arc-640.woff2) format("woff2");font-display:block}
 @font-face{font-family:"WM";src:url(fonts/gas-saju.woff2) format("woff2");unicode-range:U+AC00-D7A3;font-display:swap}
-@font-face{font-family:WL;src:url(fonts/arc-logo.woff2) format("woff2");font-display:block}
-nav .logo{font:400 19px/1 WL,sans-serif!important;letter-spacing:0!important;color:#fff!important}
+@font-face{font-family:WL;src:url(fonts/fra-logo.woff2) format("woff2");font-display:block}
+nav .logo{font:400 23px/1 WL,serif!important;letter-spacing:.015em!important;color:#fff!important}
 /* INYEON SEOUL lockup: the city sits under the name, both edges aligned (the letter spacing is measured from the font) */
-.mk{display:inline-block;font:400 1em/.84 WL,sans-serif!important;letter-spacing:0!important;color:inherit!important;margin:0!important;white-space:nowrap;text-align:left}
-.mk span{display:block;font:inherit!important;font-size:.46em!important;letter-spacing:0!important;color:var(--p-onl)!important;margin:.42em 0 0!important}
+.mk{display:inline-block;font:400 1em/.76 WL,serif!important;letter-spacing:.015em!important;color:inherit!important;margin:0!important;white-space:nowrap;text-align:left}
+.mk span{display:block;font:inherit!important;font-size:.4em!important;letter-spacing:1.716em!important;color:inherit!important;margin:.66em -1.716em 0 .085em!important}
 .bias19,.bias19 *,h1:not(.pc *),h2:not(.pc *){color:#211d20!important}
 #f button[type=submit],button.buy.hot,#fgo,#dpBtn{background:#211d20!important;color:#fff!important;border-color:#211d20!important}
 button.buy.hot *{color:#fff!important}
