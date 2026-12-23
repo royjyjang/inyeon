@@ -1,17 +1,17 @@
 (function(){
 var COL={Wood:"#8fd8a7",Fire:"#f7a8c6",Earth:"#ffe45f",Metal:"#c8b6fa",Water:"#91c9f9"};
 var KN=["소나무","담쟁이","햇살","초롱","산속","텃밭","명검","보석","바다","봄비"],AK=["쥐","소","호랑이","토끼","용","뱀","말","양","원숭이","닭","개","돼지"];
-var INK="#3e2723",PAPER="#fffdf9",WINE="#791c25";
+var INK="#3e2723",CT=window.__INKL||"#342325",PAPER="#fffdf9",WINE="#791c25";
 // same colours as the on-site card (.pcA and its .foil-* rules in v19.css)
 var DEEP={Wood:["#1f7a55","#0f4a33"],Fire:["#c2457a","#7a1f49"],Earth:["#b9851a","#6e4a08"],Metal:["#6a4fc0","#3a2477"],Water:["#2b62b8","#14336e"]};
 var GOLDNM=[[0,"#fffbe6"],[.4,"#ffe9a6"],[.54,"#eebf57"],[1,"#fff0bd"]];
 var IRI=[[0,"#ff9fd0"],[.14,"#c9a6ff"],[.28,"#8fc8ff"],[.42,"#8ff2d8"],[.56,"#fff08f"],[.7,"#ffb99a"],[.84,"#ff9fd0"],[1,"#c9a6ff"]];
 var SILVER=[[0,"#fbfcfd"],[.16,"#9aa4af"],[.3,"#f6f8fa"],[.48,"#7f8a96"],[.62,"#eef1f4"],[.8,"#8d97a3"],[1,"#fbfcfd"]];
 var SKIN={
- none:{line:"#ffffff8c",win:"#3e27231f",text:INK,rule:"#3e272340",ray:.22},
- peach:{line:"#ffffff",lw:3.9,win:"#3e27231f",text:INK,rule:"#3e272340",ray:.9,iri:.42,tag:[[0,"#ff9ec4"],[.45,"#ffffff"],[1,"#b7a6ff"]],sheen:[[.2,"#ffffff00"],[.38,"#ffffffbf"],[.46,"#ffaadc8c"],[.54,"#96dcff8c"],[.72,"#ffffff00"]],sa:.55,
+ none:{line:"#ffffff8c",win:"#3e27231f",text:CT,rule:"#3e272340",ray:.22},
+ peach:{line:"#ffffff",lw:3.9,win:"#3e27231f",text:CT,rule:"#3e272340",ray:.9,iri:.42,tag:[[0,"#ff9ec4"],[.45,"#ffffff"],[1,"#b7a6ff"]],sheen:[[.2,"#ffffff00"],[.38,"#ffffffbf"],[.46,"#ffaadc8c"],[.54,"#96dcff8c"],[.72,"#ffffff00"]],sa:.55,
   wash:[[0,"#ffc4e24d"],[.22,"#dcc6ff59"],[.42,"#bfe0ff59"],[.6,"#c4fbea59"],[.78,"#fff6bf59"],[1,"#ffd2e84d"]],washMetal:[[0,"#ffb0da8c"],[.18,"#cfb2ff80"],[.36,"#a4d6ff99"],[.52,"#a6f7e08c"],[.68,"#fff2a88c"],[.84,"#ffc3b08c"],[1,"#ffb0da8c"]]},
- steel:{frame:SILVER,win:"#f7f9fb",text:INK,rule:"#3e272340",ray:.5,name:[[0,"#56626e"],[.48,"#262d35"],[.52,"#434d57"],[1,"#20262c"]],tag:[[0,"#8d949c"],[.45,"#eef1f4"],[1,"#9aa1a8"]],sheen:[[.25,"#ffffff00"],[.45,"#ffffffd9"],[.65,"#ffffff00"]],sa:1},
+ steel:{frame:SILVER,win:"#f7f9fb",text:CT,rule:"#3e272340",ray:.5,name:[[0,"#56626e"],[.48,"#262d35"],[.52,"#434d57"],[1,"#20262c"]],tag:[[0,"#8d949c"],[.45,"#eef1f4"],[1,"#9aa1a8"]],sheen:[[.25,"#ffffff00"],[.45,"#ffffffd9"],[.65,"#ffffff00"]],sa:1},
  gold:{deep:1,line:"#d9b866",line2:"#d9b86699",win:"#d9b866",text:"#f3e2ad",rule:"#d9b86666",name:GOLDNM,tag:[[0,"#d9b866"],[1,"#d9b866"]],sheen:[[.22,"#ffeca000"],[.42,"#ffeca0e6"],[.5,"#ffffffcc"],[.7,"#ffffff00"]],sa:1},
  double:{deep:1,line:"#f0b9a8",line2:"#f0b9a899",win:"#f0b9a8",text:"#f6d2c6",rule:"#f0b9a866",name:[[0,"#ffe6dc"],[.48,"#f0b9a8"],[.52,"#c9846f"],[1,"#f7d0c2"]],tag:[[0,"#f0b9a8"],[1,"#f0b9a8"]],sheen:[[.2,"#ffffff00"],[.38,"#ffffffbf"],[.46,"#ffaadc8c"],[.54,"#96dcff8c"],[.72,"#ffffff00"]],sa:1},
  ultra:{deep:1,line:"#f0d690",line2:"#d9b86699",win:"#d9b866",text:"#f3e2ad",rule:"#d9b86666",ray:.62,iri:.5,fade:1,pill:1,name:GOLDNM,tag:[[0,"#f6e3a6"],[.35,"#f7c6dc"],[.6,"#c6dcff"],[1,"#f6e3a6"]],sheen:[[.15,"#ffeca000"],[.32,"#ffeca0e6"],[.44,"#ffaadcb3"],[.56,"#96dcffb3"],[.68,"#ffeca0e6"],[.85,"#ffeca000"]],sa:.6}};
@@ -37,7 +37,7 @@ async function draw(r){var H=window.__H,el=H.sEl(r.ds),b=r.P.day[1],C=COL[el];
  var sd=7,rn=function(){sd=(sd*16807)%2147483647;return sd/2147483647};x.save();x.lineCap="round";for(var fb=0;fb<400;fb++){var fx=rn()*1080,fy=rn()*1920,fa=rn()*6.283,fl=30+rn()*rn()*190,fbn=(rn()-.5)*fl*.7,ex=fx+Math.cos(fa)*fl,ey=fy+Math.sin(fa)*fl,li=rn()<.62;x.strokeStyle=li?"#ffffff":ink;x.globalAlpha=(li?.34:.03)*(.5+rn()*.5);x.lineWidth=.8+rn()*1.1;x.beginPath();x.moveTo(fx,fy);x.quadraticCurveTo((fx+ex)/2-Math.sin(fa)*fbn,(fy+ey)/2+Math.cos(fa)*fbn,ex,ey);x.stroke()}x.restore();
  // what this is, then the headline on one line
  x.textBaseline="alphabetic";x.fillStyle=ink;x.font="700 26px AP, sans-serif";label(x,"MY KOREAN BIRTH TYPE",540,264,5.4,"center");
- var h1="My birthday has a ",h2="face.",hs=93,hy=352;x.textAlign="left";x.letterSpacing="-2.4px";x.font="400 "+hs+"px WM, serif";var wa=x.measureText(h1).width;x.font="italic 400 "+hs+"px AF, serif";var wb=x.measureText(h2).width,hx0=540-(wa+wb)/2;x.fillText(h2,hx0+wa,hy);x.strokeStyle=ink;x.lineWidth=1.8;x.lineJoin="round";x.strokeText(h2,hx0+wa,hy);x.font="400 "+hs+"px WM, serif";x.fillText(h1,hx0,hy);x.letterSpacing="0px";
+ var h1="My birthday has a ",h2="face",hs=93,hy=352;x.textAlign="left";x.letterSpacing="-2.4px";x.font="400 "+hs+"px WM, serif";var wa=x.measureText(h1).width;x.font="italic 400 "+hs+"px AF, serif";var wb=x.measureText(h2).width,hx0=540-(wa+wb)/2;x.fillText(h2,hx0+wa,hy);x.strokeStyle=ink;x.lineWidth=1.8;x.lineJoin="round";x.strokeText(h2,hx0+wa,hy);x.font="400 "+hs+"px WM, serif";x.fillText(h1,hx0,hy);x.letterSpacing="0px";
  // card: the on-site card redrawn at 700 px wide (origin = card centre)
  var CW=700,CH=1014,L=-CW/2,T=-CH/2,R=47,S=SKIN[fo]||SKIN.none,D=fo==="double"&&el==="Earth"?["#9c6b10","#573a05"]:DEEP[el];x.save();x.translate(540,915);x.rotate(-0.035);
  var bg=S.deep?(fo==="ultra"?[[0,mix(D[0],"#ffffff",.74)],[.38,D[0]],[1,D[1]]]:[[0,mix(D[0],"#ffffff",.72)],[.42,D[0]],[1,D[1]]]):fo==="steel"?[[0,mix(C,"#ffffff",.34)],[.4,mix(C,"#dfe4e9",.58)],[1,mix(C,"#98a2ad",.52)]]:fo==="peach"?[[0,mix(C,"#ffffff",.55)],[.5,mix(C,"#ffffff",.88)],[1,C]]:[[0,mix(C,"#ffffff",.7)],[.45,C],[1,mix(C,INK,.82)]];
@@ -49,19 +49,17 @@ async function draw(r){var H=window.__H,el=H.sEl(r.ds),b=r.P.day[1],C=COL[el];
  x.save();if(S.iri){x.globalAlpha=S.ray;x.drawImage(rainbow(el,CW,CH,CW/2,314,1.68,[CW/2,304,1120,1217],S.fade&&[280,596]),L,T)}
  else{x.translate(0,T+314);x.scale(1.68,1.68);x.fillStyle="#fff";if(S.deep){x.globalCompositeOperation="soft-light";x.globalAlpha=.16}else x.globalAlpha=S.ray;x.fill(new Path2D(RAY[el]),"evenodd")}x.restore();
  // window
- var WL=L+136.5,WT=T+136,WW=427,WH=494,AR=WW/2;function arch(){x.beginPath();x.moveTo(WL,WT+WH-10);x.lineTo(WL,WT+AR);x.arc(WL+AR,WT+AR,AR,Math.PI,0);x.lineTo(WL+WW,WT+WH-10);x.quadraticCurveTo(WL+WW,WT+WH,WL+WW-10,WT+WH);x.lineTo(WL+10,WT+WH);x.quadraticCurveTo(WL,WT+WH,WL,WT+WH-10);x.closePath()}
+ var WL=L+105,WT=T+123.7,WW=490,WH=566.8,AR=WW/2;function arch(){x.beginPath();x.moveTo(WL,WT+WH-10);x.lineTo(WL,WT+AR);x.arc(WL+AR,WT+AR,AR,Math.PI,0);x.lineTo(WL+WW,WT+WH-10);x.quadraticCurveTo(WL+WW,WT+WH,WL+WW-10,WT+WH);x.lineTo(WL+10,WT+WH);x.quadraticCurveTo(WL,WT+WH,WL,WT+WH-10);x.closePath()}
  x.save();arch();x.clip();x.fillStyle=lin(x,180,0,WT+WH/2,WW,WH,[[0,mix(C,"#ffffff",.22)],[1,mix(C,"#ffffff",.42)]]);x.fillRect(WL,WT,WW,WH);
- if(S.iri){x.globalAlpha=S.iri;x.drawImage(rainbow(el,WW,WH,WW/2,WH/2,.96,[WW/2,WH/2,769,889]),WL,WT);x.globalAlpha=1}else{
- var oc=document.createElement("canvas");oc.width=WW;oc.height=WH;var ox=oc.getContext("2d");ox.translate(WW/2,WH/2);ox.scale(.96,.96);ox.fillStyle="#fff";ox.fill(new Path2D(RAY[el]),"evenodd");ox.setTransform(1,0,0,1,0,0);ox.globalCompositeOperation="destination-in";
- var rg=ox.createRadialGradient(WW/2,WH/2,0,WW/2,WH/2,588);rg.addColorStop(.18,"#000");rg.addColorStop(.62,"rgba(0,0,0,0)");ox.fillStyle=rg;ox.fillRect(0,0,WW,WH);x.globalAlpha=.62;x.drawImage(oc,WL,WT);x.globalAlpha=1;}
- // wider viewBox than the page's: an <img> clips at it, and ears and horns reach past the original
- var sv=(window.__CHARF?__CHARF(el,b,false):"").replace('width="100%" height="100%"','width="1196" height="1136"').replace('viewBox="-160 -175 320 300"','viewBox="-200 -235 400 380"'),im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(sv);try{await im.decode();x.drawImage(im,L+51.2,T+125.3,597.9,568)}catch(e){}
- x.restore();arch();x.strokeStyle=S.win;x.lineWidth=S.frame?9.2:S.win.length>7?2.6:3.9;x.save();if(S.frame)x.clip();x.stroke();x.restore();
+ if(S.iri){x.fillStyle="#fff";x.fillRect(WL,WT,WW,WH);x.globalAlpha=.333;x.fillStyle=lin(x,115,0,WT+WH/2,WW,WH,IRI);x.fillRect(WL,WT,WW,WH);x.globalAlpha=1}
+ // soft light behind the character, no pattern
+ var lg=x.createRadialGradient(0,0,0,0,0,1);[[0,.86],[1,0]].forEach(function(k){lg.addColorStop(k[0],"rgba(255,255,255,"+k[1]+")")});x.save();x.translate(0,WT+WH*.522);x.scale(WW*.62,WH*.518);x.fillStyle=lg;x.fillRect(-2,-2,4,4);x.restore();
+ x.restore();
  // name
- var nm=String(r.btype||"").replace(/^The /,"").split(" "),last=nm.pop(),first=nm.join(" "),fz=Math.min(100.4,1230/((first?first.length+1:0)+last.length+1)),F1="400 "+fz+"px Instr, serif",F2="italic "+F1,gap=first?fz*.22:0,ny=T+730+fz*.36;
+ var nm=String(r.btype||"").replace(/^The /,"").split(" "),last=nm.pop(),first=nm.join(" "),fz=Math.min(100.4,1230/((first?first.length+1:0)+last.length+1)),F1="400 "+fz+"px Instr, serif",F2="italic "+F1,gap=first?fz*.22:0,ny=T+769.6+fz*.36;
  x.textAlign="left";x.letterSpacing=(-fz*.05)+"px";x.font=F1;var fw=first?x.measureText(first).width:0;x.font=F2;var lw=x.measureText(last).width,sx=-(fw+gap+lw)/2;
- x.fillStyle=S.name?lin(x,180,0,T+730,CW,fz*1.1,S.name):INK;x.font=F1;if(first)x.fillText(first,sx,ny);x.font=F2;x.fillText(last,sx+fw+gap,ny);x.letterSpacing="0px";
- x.fillStyle=S.text;x.globalAlpha=.75;x.globalAlpha=.86;x.font="400 27px KNm, serif";label(x,KN[r.ds]+"  "+AK[b],0,T+828,6,"center");x.globalAlpha=1;
+ x.fillStyle=S.name?lin(x,180,0,T+769.6,CW,fz*1.1,S.name):CT;x.font=F1;if(first)x.fillText(first,sx,ny);x.font=F2;x.fillText(last,sx+fw+gap,ny);x.letterSpacing="0px";
+ x.fillStyle=S.text;x.globalAlpha=.75;x.globalAlpha=.86;x.font="400 27px KNm, serif";label(x,KN[r.ds]+"  "+AK[b],0,T+859.4,6,"center");x.globalAlpha=1;
  // footer
  x.fillStyle=S.rule;x.fillRect(L+50,T+930,CW-100,2.6);x.fillStyle=S.text;x.font="600 17.5px Rubik, sans-serif";label(x,"INYEON SEOUL",L+50,T+967,3.5);label(x,((r.ds%2)?"YIN ":"YANG ")+el.toUpperCase(),L+650,T+967,3.5,"right");
  // hairline frame and foil light
@@ -69,6 +67,11 @@ async function draw(r){var H=window.__H,el=H.sEl(r.ds),b=r.P.day[1],C=COL[el];
  else{x.strokeStyle=S.line;x.lineWidth=S.lw||(S.line2?3.9:2.6);x.beginPath();x.roundRect(L+24,T+34,CW-48,CH-68,27);x.stroke()}
  if(S.line2){x.strokeStyle=S.line2;x.lineWidth=2.6;x.beginPath();x.roundRect(L+13,T+22,CW-26,CH-44,35);x.stroke()}
  if(S.sheen){x.save();x.globalCompositeOperation=S.sb||"soft-light";x.globalAlpha=S.sa;x.fillStyle=lin(x,115,0,0,CW*2.6,CH*2.6,S.sheen);x.fillRect(L,T,CW,CH);x.restore()}
+ // the character goes on after the gloss, as on the page, so its lines stay dark
+ x.save();arch();x.clip();
+ // wider viewBox than the page's: an <img> clips at it, and ears and horns reach past the original
+ var sv=(window.__CHARF?__CHARF(el,b,false):"").replace('width="100%" height="100%"','width="1196" height="1136"').replace('viewBox="-160 -175 320 300"','viewBox="-200 -235 400 380"'),im=new Image();im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(sv);try{await im.decode();x.drawImage(im,L+7,T+111.5,686,651.7)}catch(e){}
+ x.restore();arch();x.strokeStyle=S.win;x.lineWidth=S.frame?9.2:S.win.length>7?2.6:3.9;x.save();if(S.frame)x.clip();x.stroke();x.restore();
  // top row
  seal(x,L+50.4,T+46.5,.48);
  if(fi){x.font="700 18.8px Rubik, sans-serif";var tg="✦ "+fi[0].toUpperCase(),tw=Array.from(tg).reduce(function(a,k){return a+x.measureText(k).width+2.3},0)+34;x.fillStyle=lin(x,110,L+118+tw/2,T+70.5,tw,40,S.tag);x.beginPath();x.roundRect(L+118,T+50.8,tw,39.5,20);x.fill();x.fillStyle=S.deep?"#2a1b18":"#141411";label(x,tg,L+118+17,T+77.2,2.3)}
@@ -76,7 +79,7 @@ async function draw(r){var H=window.__H,el=H.sEl(r.ds),b=r.P.day[1],C=COL[el];
  x.fillStyle=S.text;label(x,"NO. "+String(r.bnum).padStart(3,"0")+" / 060",L+650,T+76.8,3.5,"right");
  x.restore();x.restore();
  // what it is, and where to find yours. everything that has to be read stands between 240 and 1680: above it a story shows the name of whoever posts, below it the reply bar on short phones
- x.fillStyle=ink;x.textAlign="center";x.font="400 56px WM, serif";x.fillText(fi?(__ODDS(fo,r.P)<10?"About":"Only about")+" 1 in "+__ODDS(fo,r.P)+" people pull this.":"There are 60. This one’s mine.",540,1520);
+ x.fillStyle=ink;x.textAlign="center";x.font="400 56px WM, serif";x.fillText(fi?(__ODDS(fo,r.P)<10?"About":"Only about")+" 1 in "+__ODDS(fo,r.P)+" people pull this":"There are 60 and this one’s mine",540,1520);
  // a paper ticket: notches at both ends, a dotted line, burgundy letters
  var tx=205,ty=1572,tw2=670,th=96,nr=12,tk=new Path2D();tk.moveTo(tx+9,ty);tk.lineTo(tx+tw2-9,ty);tk.quadraticCurveTo(tx+tw2,ty,tx+tw2,ty+9);tk.lineTo(tx+tw2,ty+th/2-nr);tk.arc(tx+tw2,ty+th/2,nr,-Math.PI/2,Math.PI/2,true);tk.lineTo(tx+tw2,ty+th-9);tk.quadraticCurveTo(tx+tw2,ty+th,tx+tw2-9,ty+th);tk.lineTo(tx+9,ty+th);tk.quadraticCurveTo(tx,ty+th,tx,ty+th-9);tk.lineTo(tx,ty+th/2+nr);tk.arc(tx,ty+th/2,nr,Math.PI/2,-Math.PI/2,true);tk.lineTo(tx,ty+9);tk.quadraticCurveTo(tx,ty,tx+9,ty);tk.closePath();
  x.save();x.shadowColor="rgba(53,35,33,.28)";x.shadowBlur=18;x.shadowOffsetY=7;x.fillStyle="#fffcf4";x.fill(tk);x.restore();
@@ -84,10 +87,19 @@ async function draw(r){var H=window.__H,el=H.sEl(r.ds),b=r.P.day[1],C=COL[el];
  x.fillStyle="#721826";x.font="700 39px AP, sans-serif";x.textAlign="right";x.fillText("inyeonseoul.com",tx+tw2-30,ty+61.5);x.textAlign="center";
  return c}
 window.__SHARE19=draw;
-document.addEventListener("click",async function(ev){var b=ev.target.closest&&ev.target.closest("#card");if(!b)return;ev.stopImmediatePropagation();ev.preventDefault();var r=window.__R;if(!r)return;
- var c=await draw(r);var o=document.getElementById("cardOut");if(!o){o=document.createElement("div");o.id="cardOut";b.closest(".ctas").after(o)}
- o.innerHTML='<p class="note">Long-press (or right-click) the card to save it, then post it to your story.</p><img alt="My Korean Birth Type card" style="width:min(100%,320px);display:block;margin:12px auto 0;border-radius:8px" src="'+c.toDataURL("image/png")+'"><button type="button" id="cardSave" class="buy" style="display:block;margin:14px auto 0">Save picture</button>';
- document.getElementById("cardSave").onclick=function(){c.toBlob(async function(bl){var f=new File([bl],"inyeon-"+String(r.btype||"card").toLowerCase().replace(/[^a-z0-9]+/g,"-")+".png",{type:"image/png"});
+/* the finished picture gets a screen of its own: nothing lies over it, the whole of it is in sight, and what to do with it stands right below */
+document.addEventListener("click",async function(ev){var b=ev.target.closest&&ev.target.closest("#card");if(!b)return;ev.stopImmediatePropagation();ev.preventDefault();var r=window.__R;if(!r||document.getElementById("cardOut"))return;
+ var B=document.body,back=document.activeElement,file=function(bl){return new File([bl],"inyeon-"+String(r.btype||"card").toLowerCase().replace(/[^a-z0-9]+/g,"-")+".png",{type:"image/png"})},can=false,touch=matchMedia("(pointer:coarse)").matches;
+ try{can=!!(navigator.canShare&&navigator.canShare({files:[file(new Blob(["x"],{type:"image/png"}))]}))}catch(e){}
+ var o=document.createElement("div");o.id="cardOut";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby","cardOutH");
+ o.innerHTML='<button type="button" class="x" aria-label="Close"></button><div class="in"><div class="pic"><span>One moment</span></div><div class="tx"><h3 id="cardOutH">Your story card</h3><button type="button" id="cardSave" class="buy" disabled>'+(can&&touch?"Share or save":"Save picture")+'</button><p class="note">'+(touch?"Or long-press the picture to save it":"Then post it to your story")+'</p><button type="button" class="txt">Copy my result as text</button></div></div>';
+ var shut=function(){o.remove();B.style.overflow="";document.removeEventListener("keydown",esc);back&&back.focus&&back.focus({preventScroll:true})},close=function(){shut();window.__BACK&&__BACK.close()},esc=function(e){if(e.key==="Escape")close()};
+ B.appendChild(o);B.style.overflow="hidden";document.addEventListener("keydown",esc);window.__BACK&&__BACK.open(shut);o.querySelector(".x").onclick=close;o.tabIndex=-1;o.focus({preventScroll:true});
+ o.querySelector(".txt").onclick=function(){var t=this,c=document.getElementById("copy"),n=document.getElementById("copied");if(!c)return;if(n)n.textContent="";c.click();setTimeout(function(){t.textContent=n&&/^Copied/.test(n.textContent)?"Copied":(n&&n.textContent)||"Copy my result as text"},180)};
+ var c=await draw(r);if(!o.isConnected)return;
+ var im=new Image();im.alt="My Korean birth type card: "+String(r.btype||"");im.src=c.toDataURL("image/png");try{await im.decode()}catch(e){}
+ o.querySelector(".pic").replaceChildren(im);var sv=document.getElementById("cardSave");if(!sv)return;sv.disabled=false;
+ sv.onclick=function(){c.toBlob(async function(bl){var f=file(bl);
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:"My Korean birth type"});return}}catch(e){if(e&&e.name=="AbortError")return}
   var a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)},"image/png")}},true);
 })();

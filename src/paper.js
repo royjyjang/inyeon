@@ -7,8 +7,8 @@ ready(function(){
  // top right: what this is, in plain words
  var tag=$(".v19tag");if(tag)tag.innerHTML='<button type="button" class="wis">What is saju?</button>';
  // birthday: which day, and the birth time beside it
- var l=$(".bd19l"),t=$("#bdT");if(l){l.innerHTML="<small>The day you were actually born</small>";if(t)l.appendChild(t)}
- var pv=$(".priv19");if(pv)pv.textContent="Free in 10 seconds. Your birthday stays on this device.";
+ var l=$(".bd19l"),t=$("#bdT");if(l){l.innerHTML="<small>When were you born?</small>";if(t)l.appendChild(t)}
+ var pv=$(".priv19");if(pv)pv.textContent="Free in 10 seconds · Your birthday stays on this device";
  // the card held above the table: Rain Snake first, then all 60. Every character has one rarity here, the same as on the table picture (img/ui/table…, made by tiers.py),
  // and the shares are the real ones: 1 Ultra Rare, 5 Super Rare, 5 Rare, 15 Holo, 34 plain. M says how many attraction stars the example chart has beside its day
  var who=$(".v19stage .who");if(who&&window.__PC){
@@ -70,7 +70,7 @@ if(again)L.push(new Promise(function(r){var n=0,t=setInterval(function(){if(B.co
 else if(innerWidth<520)L.push(pic("ticket"),pic("btn-w"));
 Promise.all(L).then(function(){requestAnimationFrame(function(){requestAnimationFrame(off)})},off);setTimeout(off,again?2200:900)})();
 // pictures the next screens need, fetched once the first screen is quiet
-function warm(){["back-i","btn-w","slip-c","slip-w","lac","torn-t","cream"].forEach(function(n){var i=new Image();i.src="img/ui/"+n+".webp"})}
+function warm(){["back-i","btn-w","slip-c","slip-w","lac","torn-t","cream"].forEach(function(n){var i=new Image();i.src="img/ui/"+n+".webp"});try{document.fonts.load("40px 'Song Myung'","갑자");document.fonts.load("40px 'Inyeon Hangul'","갑자")}catch(e){}}
 addEventListener("load",function(){setTimeout(warm,900)});
 })();
 /* first visit: one screen with nothing below it, so it stays where it is. It moves again as soon as something no longer fits:
