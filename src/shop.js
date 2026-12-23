@@ -1,15 +1,16 @@
 /* v21 shop: chat · readings · personal talisman (drawn for one person) */
 (function(){
 const $=i=>document.getElementById(i),B=document.body;
+const PRICE=50;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 /* ---------- talisman data (v23: six personal editions) ---------- */
 const TAL={
- pass:["The Opening Gate","합격부","May I pass the exam","시험에 꼭 붙기를","For the day you see your name on the list","life"],
- money:["The Old Coin","재물부","May I have room to breathe","여유가 생기기를","For a little more room in your life","money"],
- ticket:["The Front Row","티켓팅부","May I see you from the front row","앞자리에서 보기를","For the moment the lights go down","fan"],
- peace:["The Long Pine","평안부","May peace stay with me for years","오래 평안하기를","For many quiet mornings to come","life"],
- reunion:["The Retied Knot","재회부","May we meet again when the time is right","때가 되면 다시 만나기를","For the words you might say next time","love"],
- bloom:["Two in Bloom","인연부","May we grow together in trust","믿음으로 함께 피어나기를","For the life you’re growing together","love"]};
+ pass:["The Opening Gate","합격부","May I pass the exam.","시험에 꼭 붙기를","For the day you see your name on the list.","life"],
+ money:["The Old Coin","재물부","May I have room to breathe.","여유가 생기기를","For a little more room in your life.","money"],
+ ticket:["The Front Row","티켓팅부","May I see you from the front row.","앞자리에서 보기를","For the moment the lights go down.","fan"],
+ peace:["The Long Pine","평안부","May peace stay with me for years.","오래 평안하기를","For many quiet mornings to come.","life"],
+ reunion:["The Retied Knot","재회부","May we meet again when the time is right.","때가 되면 다시 만나기를","For the words you might say next time.","love"],
+ bloom:["Two in Bloom","인연부","May we grow together in trust.","믿음으로 함께 피어나기를","For the life you’re growing together.","love"]};
 const IDS=Object.keys(TAL);
 /* ---------- chart helpers ---------- */
 const SK=["갑","을","병","정","무","기","경","신","임","계"],BK=["자","축","인","묘","진","사","오","미","신","유","술","해"];
@@ -66,54 +67,52 @@ window.__TOHANGUL=toHangul;
 /* ---------- UI ---------- */
 const track=n=>window.__HIT&&__HIT(n);
 function goTab(g){const b=document.querySelector('#tabs [data-g='+g+']');b&&b.click()}
-/* made to order, one price. Not open yet: the click on the button is counted, and the answer says so at once */
-const PRICE=window.__SELL===false?"":"$19.99";
-function needChart(){if(window.__R)return false;window.__W&&__W.toast("Find your birth type first, it takes 10 seconds");B.classList.remove("has");goTab("today");setTimeout(()=>{const f=$("f");f&&f.scrollIntoView({behavior:"smooth",block:"center"});const b=document.querySelector("#bdM")||$("bd");b&&b.focus()},200);return true}
+function needChart(){if(window.__R)return false;window.__W&&__W.toast("Find your birth type first. It takes 10 seconds.");B.classList.remove("has");goTab("today");setTimeout(()=>{const f=$("f");f&&f.scrollIntoView({behavior:"smooth",block:"center"});const b=document.querySelector("#bdM")||$("bd");b&&b.focus()},200);return true}
 const HOW=`<div class="how19"><h4>What you get</h4><ol>
- <li><b>Your talisman</b>The symbol you chose, your name brushed in Hangul with the Inyeon seal, and marks drawn from your four pillars, with its own edition number</li>
- <li><b>Your certificate</b>Your wish in Korean, what the symbol means, your day pillar and birth year, explained in English</li>
- <li><b>Your talisman page</b>A private link where you open the envelope and watch your name being written and sealed</li>
- <li><b>Files to keep</b>Lock screen, a wallet-size print sheet with a fold guide, the certificate and a share card</li></ol>
- <h4>How it arrives</h4><p>By email within 24 hours, nothing is shipped</p></div>`;
+ <li><b>Your talisman</b>The symbol you chose, your name brushed in Hangul with the Inyeon seal, and marks drawn from your four pillars. Its own edition number.</li>
+ <li><b>Your certificate</b>Your wish in Korean, what the symbol means, your day pillar and birth year, explained in English.</li>
+ <li><b>Your talisman page</b>A private link. Open the envelope and watch your name being written and sealed.</li>
+ <li><b>Files to keep</b>Lock screen, a wallet-size print sheet with a fold guide, the certificate and a share card.</li></ol>
+ <h4>How it arrives</h4><p>By email, within 24 hours. Digital only, nothing is shipped.</p></div>`;
 function sheet(id){track("talisman-open");if(needChart())return;id=TAL[id]?id:"pass";
  const v=document.createElement("div");v.id="ps19";v.innerHTML=`<div class="in">
  <button class="x" aria-label="Close">×</button>
- <small class="eb">Made for you${PRICE?" · "+PRICE:""}</small>
- <h3>Your wish and name,<br><i>in Hangul</i></h3>
+ <small class="eb">Made for you · Opening soon</small>
+ <h3>Your wish. Your name.<br><i>Written in Hangul.</i></h3>
  <div class="pick">${IDS.map(k=>`<button data-id="${k}" class="${k==id?"on":""}"><img src="img/n/${k}_s.webp" alt=""><span>${TAL[k][0]}</span></button>`).join("")}</div>
  <div class="wish19"><b id="psW"></b><span id="psWk"></span></div>
  <label for="psN">The name to write on it</label>
  <input id="psN" maxlength="24" autocomplete="off" placeholder="Your name or nickname, in English">
  <div class="ko"><span>In Hangul</span><b id="psK">—</b></div>
- <p class="hint">Keep it short, like the name friends call you</p>
+ <p class="hint">Keep it short. Most people use the name friends call them.</p>
  <div class="pv19"><img id="psI" alt="Sample preview"><span>Sample preview · part of the design</span></div>
  ${HOW}
- <button class="go" id="psGo">Get mine${PRICE?" · "+PRICE:""}</button>
- <p class="fine">Korean-inspired art for personal use, for fun and reflection</p></div>`;
+ <button class="go" id="psGo">Notify me when it opens</button>
+ <p class="fine">Korean-inspired art for personal use. For fun &amp; reflection.</p></div>`;
  B.appendChild(v);B.style.overflow="hidden";
  const close=()=>{v.remove();B.style.overflow=""};v.querySelector(".x").onclick=close;v.onclick=e=>{if(e.target==v)close()};
  const N=$("psN"),K=$("psK");let cur=id;
  const upd=()=>{K.textContent=toHangul(N.value.trim())||"—";const t=TAL[cur];$("psW").textContent=t[2];$("psWk").textContent=t[3];$("psI").src=`img/n/${cur}.webp`};
  N.oninput=upd;
  v.querySelectorAll(".pick button").forEach(b=>b.onclick=()=>{v.querySelectorAll(".pick button").forEach(x=>x.classList.toggle("on",x==b));cur=b.dataset.id;track("talisman-pick-"+cur);upd()});
- $("psGo").onclick=()=>{track("talisman-get");try{const a=JSON.parse(__BOX.get("inyeon-wait")||"[]");a.push({id:cur,t:Date.now()});__BOX.set("inyeon-wait",JSON.stringify(a))}catch(e){}
-  $("psGo").outerHTML=`<p class="done19"><b>Not open yet, and nothing was charged</b>Personal talismans open here soon</p>`};
+ $("psGo").onclick=()=>{track("talisman-notify");try{const a=JSON.parse(__BOX.get("inyeon-wait")||"[]");a.push({id:cur,t:Date.now()});__BOX.set("inyeon-wait",JSON.stringify(a))}catch(e){}
+  $("psGo").outerHTML=`<p class="done19">Thank you. Personal talismans open very soon. Keep this page, we’ll show it here first.</p>`};
  upd()}
 /* ---------- build shop ---------- */
 function grid(){const g=$("tGrid");if(!g||g.dataset.v23)return;g.dataset.v23=1;
- g.innerHTML=IDS.map(k=>{const t=TAL[k];return `<button class="tc" data-c="${t[5]}" data-id="${k}"><span class="smp">Sample</span><img src="img/n/${k}.webp" alt="${t[0]} talisman preview" loading="lazy"><h4>${t[0]}</h4><span class="kn">${t[1]} · Made for you</span><p>${t[4]}</p><span class="pr">${PRICE||"Opening soon"}</span></button>`}).join("");
+ g.innerHTML=IDS.map(k=>{const t=TAL[k];return `<button class="tc" data-c="${t[5]}" data-id="${k}"><span class="smp">Sample</span><img src="img/n/${k}.webp" alt="${t[0]} talisman preview" loading="lazy"><h4>${t[0]}</h4><span class="kn">${t[1]} · Made for you</span><p>${t[4]}</p><span class="pr">Opening soon</span></button>`}).join("");
  g.addEventListener("click",e=>{const c=e.target.closest(".tc");if(!c)return;e.stopImmediatePropagation();e.preventDefault();sheet(c.dataset.id)},true)}
 function build(){const s=$("talS");if(!s||$("shop19"))return;const wrap=s.querySelector(".wrap");
  const tb=document.querySelector('#tabs [data-g=tal]');if(tb){const n=[...tb.childNodes].find(n=>n.nodeType==3&&/Talismans/.test(n.textContent));if(n)n.textContent="Shop"}
  const h=document.createElement("div");h.id="shop19";h.innerHTML=`
- <h2>Shop</h2><p class="lede">Read your chart a little deeper,<br>then keep something made just for you</p>
+ <h2>Shop</h2><p class="lede">Read your chart a little deeper. Then keep something made just for you.</p>
  <button class="hero" id="shHero"><div class="art"><img src="img/n/pass.webp" alt="" loading="lazy"><span class="smp">Sample</span></div>
-  <div class="tx"><small class="eb">Made for you</small><h3>Your wish,<br>your name,<br><i>in Hangul</i></h3><p>A Korean bujeok with your name in Hangul brush, marks from your four pillars and a certificate that explains it all</p>${PRICE?`<span class="pr">${PRICE}</span>`:""}<span class="cta">See how it works →</span></div></button>
+  <div class="tx"><small class="eb">Made for you · Opening soon</small><h3>Your wish. Your name.<br><i>Written in Hangul.</i></h3><p>A Korean bujeok with your name in Hangul brush, marks from your four pillars and a certificate that explains it all.</p><span class="cta">See how it works →</span></div></button>
  <h3 class="sub">Read your chart</h3>
- <button class="row" data-a="chat"><span class="ic" data-i="chat"></span><span><b>Talk to your type</b><small>A quick chat · one free answer a day</small></span><span class="pr">Free</span></button>
- <button class="row" data-a="y27"><span class="ic" data-i="y27"></span><span><b>2027, month by month</b><small>Love, money and focus for each month</small></span><span class="pr">With a reading</span></button>
- <button class="row" data-a="match"><span class="ic" data-i="match"></span><span><b>Bias Match</b><small>Your chart and theirs, side by side</small></span><span class="pr">Free</span></button>
- <button class="row" data-a="duo"><span class="ic" data-i="duo"></span><span><b>Duo chat</b><small>Your character meets theirs</small></span><span class="pr">Free</span></button>
+ <button class="row" data-a="chat"><span class="ic" data-i="chat"></span><span><b>Talk to your type</b><small>A quick chat. One free answer a day.</small></span><span class="pr">Free</span></button>
+ <button class="row" data-a="y27"><span class="ic" data-i="y27"></span><span><b>2027, month by month</b><small>Love, money and focus for each month.</small></span><span class="pr">With a reading</span></button>
+ <button class="row" data-a="match"><span class="ic" data-i="match"></span><span><b>Bias Match</b><small>Your chart and theirs, side by side.</small></span><span class="pr">Free</span></button>
+ <button class="row" data-a="duo"><span class="ic" data-i="duo"></span><span><b>Duo chat</b><small>Your character meets theirs.</small></span><span class="pr">Free</span></button>
  <h3 class="sub">Six talismans <small>made for one person</small></h3>`;
  wrap.prepend(h);const oh=[...wrap.children].find(e=>e.tagName=="H2"&&e!==h.querySelector("h2"));if(oh){oh.style.display="none";const p=oh.nextElementSibling;if(p&&p.tagName=="P")p.style.display="none"}
  $("shHero").onclick=()=>sheet("pass");

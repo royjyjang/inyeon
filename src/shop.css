@@ -1,18 +1,18 @@
 /* v21 shop */
 #shop19{margin-bottom:8px}
 #shop19 .lede{color:var(--k19)!important;font:400 16px/1.5 Rubik,sans-serif;margin:8px 0 22px}
-#shop19 .eb,#ps19 .eb,#dn19 .eb{display:block;font:600 12.8px Rubik,sans-serif;letter-spacing:0;text-transform:none;color:var(--mute)}
+#shop19 .eb,#ps19 .eb,#dn19 .eb{display:block;font:600 11px Rubik,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 #shop19 .hero{all:unset;box-sizing:border-box;display:grid;grid-template-columns:42% 1fr;gap:18px;align-items:center;width:100%;cursor:pointer;padding:18px 0;border-top:1px solid var(--k19);border-bottom:1px solid var(--hair)}
 #shop19 .hero .art{position:relative}
 #shop19 .hero canvas,#ps19 .pv canvas{width:100%;height:auto;display:block;border-radius:4px}
-#shop19 .smp,#tGrid .tc .smp{position:absolute;left:8px;top:8px;z-index:2;background:#141411;color:#fff0f4;font:600 10.4px Rubik,sans-serif;letter-spacing:0;text-transform:none;padding:4px 7px;border-radius:2px}
+#shop19 .smp,#tGrid .tc .smp{position:absolute;left:8px;top:8px;z-index:2;background:#141411;color:#f8f5ec;font:600 9px Rubik,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:4px 7px;border-radius:2px}
 #tGrid .tc{position:relative}
 #shop19 .hero h3,#ps19 h3,#dn19 h3{font:400 30px/1.02 var(--disp)!important;letter-spacing:-.03em!important;text-transform:none!important;margin:8px 0 10px!important;color:var(--k19)!important}
 #shop19 .hero h3 i,#ps19 h3 i{font-style:italic}
 #shop19 .hero p{font:400 14px/1.5 Rubik,sans-serif;margin:0 0 12px;color:var(--k19)!important}
 #shop19 .hero .cta{font:600 14px Rubik,sans-serif;color:var(--k19);border-bottom:1.5px solid var(--k19);padding-bottom:2px}
 #shop19 .sub{font:400 22px/1.1 var(--disp)!important;letter-spacing:-.02em!important;text-transform:none!important;margin:30px 0 4px;color:var(--k19);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-#shop19 .sub small{font:600 11.6px Rubik,sans-serif;letter-spacing:0;text-transform:none;color:var(--mute)}
+#shop19 .sub small{font:600 10px Rubik,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 #shop19 .row{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--hair);cursor:pointer;color:var(--k19)}
 #shop19 .row .ic{flex:none;font-size:22px;width:28px;text-align:center}
 #shop19 .row b{display:block;font:600 15px Rubik,sans-serif}
@@ -29,25 +29,25 @@
 #ps19 .pick img{width:74px;height:110px;object-fit:cover;object-position:top;border-radius:3px;display:block;outline:2px solid transparent;outline-offset:2px}
 #ps19 .pick button.on img{outline-color:var(--k19)}
 #ps19 .pick span{display:block;font:500 11px/1.2 Rubik,sans-serif;margin-top:6px}
-#ps19 label{display:block;font:600 12.8px Rubik,sans-serif;letter-spacing:0;text-transform:none;color:var(--mute);margin-top:4px}
+#ps19 label{display:block;font:600 11px Rubik,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:4px}
 #ps19 input{width:100%;box-sizing:border-box;border:0!important;border-bottom:1.5px solid var(--k19)!important;background:transparent!important;box-shadow:none!important;font:400 26px var(--disp);padding:8px 0;color:var(--k19);outline:none;border-radius:0}
 #ps19 input.bad{border-bottom-color:#d8331f}
 #ps19 #psKe{font:400 30px Dok19,serif;margin-top:6px}
 #ps19 .ko{display:flex;align-items:center;gap:12px;margin-top:14px}
-#ps19 .ko span{font:600 12.8px Rubik,sans-serif;letter-spacing:0;text-transform:none;color:var(--mute)}
+#ps19 .ko span{font:600 11px Rubik,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 #ps19 .ko b{font:400 40px/1 Dok19,serif;color:#d8331f;font-weight:400}
 #ps19 .ko button{margin-left:auto;background:none!important;border:0!important;color:var(--mute)!important;font:500 13px Rubik!important;text-decoration:underline;min-height:0!important;padding:0!important;width:auto!important}
 #ps19 .hint,#ps19 .fine{font:400 13px/1.45 Rubik,sans-serif;color:var(--mute);margin:8px 0 0}
 #ps19 .fine{text-align:center;margin-top:12px;font-size:12px}
 #ps19 .pv{position:relative;width:58%;margin:20px auto 6px}
-#ps19 .pv span{display:block;text-align:center;font:600 11.6px Rubik,sans-serif;letter-spacing:0;text-transform:none;color:var(--mute);margin-top:8px}
+#ps19 .pv span{display:block;text-align:center;font:600 10px Rubik,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:8px}
 #ps19 .get{list-style:none;padding:0;margin:16px 0 18px;border-top:1px solid var(--hair)}
 #ps19 .get li{font:400 14px/1.4 Rubik,sans-serif;padding:10px 0;border-bottom:1px solid var(--hair)}
-#ps19 .go,#dn19 .go{width:100%;min-height:54px;border:0;border-radius:999px;background:#141411!important;color:#fff0f4!important;font:600 16px Rubik,sans-serif;cursor:pointer}
-.tview .up19{background:#141411!important;color:#fff0f4!important}
-#rt19{background:#141411;align-items:center;flex-direction:column;gap:18px;color:#fff0f4;font-family:Rubik,sans-serif}
+#ps19 .go,#dn19 .go{width:100%;min-height:54px;border:0;border-radius:999px;background:#141411!important;color:#f8f5ec!important;font:600 16px Rubik,sans-serif;cursor:pointer}
+.tview .up19{background:#141411!important;color:#f8f5ec!important}
+#rt19{background:#141411;align-items:center;flex-direction:column;gap:18px;color:#f8f5ec;font-family:Rubik,sans-serif}
 #rt19 .st{text-align:center}
-#rt19 .st small{font:600 12.8px Rubik;letter-spacing:0;text-transform:none;opacity:.6}
+#rt19 .st small{font:600 11px Rubik;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
 #rt19 .st b{display:block;font:400 34px/1.1 var(--disp);margin:4px 0}
 #rt19 .st p{margin:4px 0 0;font-size:14px;opacity:.8;min-height:20px}
 #rt19 .stage{width:min(62vw,300px)}
@@ -59,9 +59,9 @@
 
 #shop19 .hero .art img{width:100%;display:block}
 .pv19{position:relative;margin:14px 0;text-align:center}.pv19 img{width:min(100%,300px)}.pv19 span{display:block;font:500 12px Rubik,sans-serif;color:#8a8174;margin-top:4px}
-.wish19{margin:12px 0 14px;padding:12px 14px;border-radius:14px;background:#fff0f4}.wish19 b{display:block;font:400 22px/1.2 Instr,serif}.wish19 span{font:500 14px sans-serif;color:#74414d}
+.wish19{margin:12px 0 14px;padding:12px 14px;border-radius:14px;background:#fff6dc}.wish19 b{display:block;font:400 22px/1.2 Instr,serif}.wish19 span{font:500 14px sans-serif;color:#8a6a2a}
 .how19{margin:18px 0;padding:16px 16px 6px;border:1px solid #14141118;border-radius:16px;background:#fff}
-.how19 h4{font:700 13px Rubik,sans-serif;letter-spacing:0;text-transform:none;margin:0 0 8px}
+.how19 h4{font:700 13px Rubik,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:0 0 8px}
 .how19 ol{margin:0 0 14px;padding-left:18px}.how19 li{font:400 14px/1.45 Rubik,sans-serif;color:#4a4f5c;margin:0 0 8px}.how19 li b{display:block;color:#141411;font-weight:600}
 .how19 p{font:400 14px/1.45 Rubik,sans-serif;color:#4a4f5c;margin:0 0 10px}
 .done19{text-align:center;font:500 15px/1.5 Rubik,sans-serif;background:#e9f7ee;border-radius:14px;padding:14px;margin:10px 0}
