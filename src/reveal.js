@@ -43,7 +43,7 @@
   .n{position:absolute;left:50%;top:50%;font:400 calc(var(--z)*var(--s))/1 WM,AP,sans-serif;font-style:normal;letter-spacing:-.02em;white-space:nowrap;animation:num .5s linear both;animation-delay:calc(var(--n)*.3s + .24s)}
   @keyframes num{0%{opacity:0;transform:translate(-50%,-50%) scale(.72)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}30%,76%{opacity:1;transform:translate(-50%,-50%)}88%,100%{opacity:0;transform:translate(-50%,-50%)}}
   .k{position:absolute;left:-13px;top:50%;font:400 min(16px,4.1vw)/1 WM,AP,sans-serif;font-style:normal;white-space:nowrap;transform:translate(-50%,-50%) rotate(-90deg);animation:key .3s both;animation-delay:calc(var(--n)*.3s + .92s)}@keyframes key{from{opacity:0}}
-  .pick .rw:not(.day) .L i{color:#2b0a11;background:#665057;box-shadow:none;transition:background .32s,color .32s}.pick .rw:not(.day) .k{opacity:.4;animation:none}
+  .pick .rw:not(.day) .L i{color:#28080f;background:#602e39;box-shadow:none;transition:background .32s,color .32s}.pick .rw:not(.day) .k{opacity:.4;animation:none}
   .pick .day .L i{color:#4d0d18;background:#ffb0c6;box-shadow:.7px 1.2px 0 #d98aa1,calc(.03*var(--s)) calc(.046*var(--s)) 1.3px rgba(24,1,8,.62);animation:bump .42s cubic-bezier(.3,.7,.3,1) both;animation-delay:calc(var(--j)*.05s)}.pick .day .k{color:var(--key);animation:none}
   @keyframes bump{0%{transform:none}40%{transform:scale(1.05) rotate(-1deg)}100%{transform:translate(-1.4%,-2.1%)}}
   .go .rw:not(.day) .L,.go .rw:not(.day) .k{opacity:0;transition:opacity .24s}.go .rw.rw .k.k{opacity:0;transition:opacity .16s}
