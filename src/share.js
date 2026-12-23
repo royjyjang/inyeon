@@ -1,7 +1,7 @@
 (function(){
 var INK="#4d0d18",MAIN="#721826";
 // very pale tone of the character's colour, nothing else behind the card
-var PALE={Wood:"#dff6e6",Fire:"#ffe3ec",Earth:"#fff4c2",Metal:"#ece6ff",Water:"#dcefff"};
+function pale(h){return "rgb("+[1,3,5].map(function(i){return Math.round(255-(255-parseInt(h.substr(i,2),16))*.33)}).join(",")+")"}
 // a CSS gradient list as canvas gradients, so that the picture and the card on the page share one description (--film in card.css)
 function split(t){var o=[],d=0,c="";Array.from(t).forEach(function(k){if(k==="(")d++;if(k===")")d--;if(k===","&&!d){o.push(c.trim());c=""}else c+=k});if(c.trim())o.push(c.trim());return o}
 function film(x,css,w,h){return split(css).map(function(g){var a=split(g.slice(g.indexOf("(")+1,g.lastIndexOf(")"))),r=parseFloat(a[0])*Math.PI/180,dx=Math.sin(r),dy=-Math.cos(r),l=(Math.abs(w*dx)+Math.abs(h*dy))/2,q=x.createLinearGradient(w/2-dx*l,h/2-dy*l,w/2+dx*l,h/2+dy*l);
@@ -9,7 +9,7 @@ function film(x,css,w,h){return split(css).map(function(g){var a=split(g.slice(g
 // first baseline of a line of text whose box begins at y, as CSS places it
 function base(x,y,size,lh){var m=x.measureText("Hg"),a=m.fontBoundingBoxAscent||size*.88,d=m.fontBoundingBoxDescent||size*.21;return y+(size*lh-a-d)/2+a}
 function pic(u){return new Promise(function(ok){var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){ok(null)};i.src=u})}
-function seal(x,px,py,k){var d=document.querySelector("#seal path");x.save();x.translate(px,py);x.scale(k,k);var g=x.createRadialGradient(34,24,0,34,24,92);[[0,"#ffd2df"],[.38,"#ffb4c9"],[.74,"#ffabc2"],[1,"#e98aa6"]].forEach(function(s){g.addColorStop(s[0],s[1])});x.fillStyle=g;x.beginPath();x.roundRect(3,3,94,94,29);x.fill();if(d){x.fillStyle=INK;x.fill(new Path2D(d.getAttribute("d")))}x.restore()}
+function seal(x,px,py,k){var d=document.querySelector("#seal path");x.save();x.translate(px,py);x.scale(k,k);x.fillStyle="#ffb0c6";x.beginPath();x.roundRect(3,3,94,94,29);x.fill();if(d){x.fillStyle=INK;x.fill(new Path2D(d.getAttribute("d")))}x.restore()}
 // the card on the page, drawn W pixels wide with its upper left corner at 0,0
 async function card(x,r,el,W){
  var t=document.createElement("div");t.style.cssText="position:fixed;left:-999px;top:0;width:100px;visibility:hidden";t.innerHTML=__PC(r,el);document.body.appendChild(t);
@@ -22,7 +22,7 @@ async function card(x,r,el,W){
  // the two letters of the day
  x.textBaseline="alphabetic";x.fillStyle="rgba(255,255,255,.62)";x.font="400 "+57*u+"px 'Inyeon Hangul', sans-serif";var gy=base(x,43*u,57*u,.86);x.textAlign="left";x.fillText(two[0],-u,gy);x.textAlign="right";x.fillText(two[1],W+u,gy);x.textAlign="left";
  // the character. wider viewBox than the page's: an <img> clips at it, and ears and horns reach past the original
- var k=W/320,cy=H+13*u-300*k,sv=(window.__CHARF?__CHARF(el,r.P.day[1],false):"").replace('width="100%" height="100%"','width="1200" height="1140"').replace('viewBox="-160 -175 320 300"','viewBox="-200 -235 400 380"'),im=await pic("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(sv));
+ var k=W/320,cy=H+13*u-300*k,sv=(window.__CHARF?__CHARF(r.ds,r.P.day[1],false):"").replace('width="100%" height="100%"','width="1200" height="1140"').replace('viewBox="-160 -175 320 300"','viewBox="-200 -235 400 380"'),im=await pic("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(sv));
  if(im)x.drawImage(im,-40*k,cy-60*k,400*k,380*k);
  // name, Korean name, number
  x.fillStyle=INK;x.font="400 "+14.4*u+"px Instr, sans-serif";x.letterSpacing=-.022*14.4*u+"px";var ny=base(x,6*u,14.4*u,.86);x.fillText(first,6*u,ny);x.fillText(last,6*u,ny+.86*14.4*u);x.letterSpacing="0px";
@@ -39,7 +39,7 @@ async function card(x,r,el,W){
 async function draw(r){var el=window.__H.sEl(r.ds),fo=window.__FOIL?__FOIL(r.P):null,odds=fo?__ODDS(fo,r.P):0;
  var c=document.createElement("canvas");c.width=1080;c.height=1920;var x=c.getContext("2d");
  try{await Promise.all([["400 48px WM","Aa"],["400 48px Instr","Aa"],["48px KNm","닭"],["48px 'Inyeon Hangul'","정"]].map(function(f){return document.fonts.load(f[0],f[1])}))}catch(e){}
- x.fillStyle=PALE[el];x.fillRect(0,0,1080,1920);
+ x.fillStyle=pale(__TONE[r.ds][0]);x.fillRect(0,0,1080,1920);
  // everything that has to be read stands between 240 and 1680: above it a story shows the name of whoever posts, below it the reply bar on short phones
  var X=96;x.textBaseline="alphabetic";x.textAlign="left";x.fillStyle=MAIN;seal(x,X-3,232,.66);x.fillStyle=MAIN;x.font="400 35px WM, sans-serif";x.letterSpacing="-.3px";x.fillText("My Korean birth type",X+80,277);
  x.font="400 128px WM, sans-serif";x.letterSpacing="-2.4px";x.fillText("My birthday",X-6,412);x.fillText("has a face",X-6,533);x.letterSpacing="0px";

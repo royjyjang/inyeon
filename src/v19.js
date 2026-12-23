@@ -1,5 +1,7 @@
 /* the characters' line: inside the face it is thinner than round the hood, ears and paws. MIX is the share of the first cards' line (heavy, navy) in it; the letters on a card take the same colour (--ln) */
-(function(){var raw=window.__CHARF;if(!raw||raw.__v31)return;var MIX=.3,INKL="#"+[[62,29],[39,26],[35,43]].map(function(c){return Math.round(c[0]+(c[1]-c[0])*MIX).toString(16).padStart(2,"0")}).join("");window.__INKL=INKL;document.documentElement.style.setProperty("--ln",INKL);var f=function(el,b,bg,fa){var s=raw(el,b,bg,fa);s=s.replace(/<g fill="#fff" stroke="#1d1a2b" stroke-width="4" stroke-linejoin="round">[\s\S]*?<\/g>/,"");s=s.replace(/stroke-width="([\d.]+)"/g,function(m,w){return 'stroke-width="'+Math.max(2,w*(w>6?.86+.14*MIX:.68+.32*MIX)).toFixed(2)+'"'});s=s.replace(/(<path d="M-92 14 q0 -132[^>]*>)/,'$1<path d="M-92 14 q0 -132 92 -132 q92 0 92 132 q0 96 -92 96 q-92 0 -92 -96z" fill="url(#hl38)"/>').replace(/(<svg[^>]*>)/,'$1<defs><radialGradient id="hl38" cx=".35" cy=".25" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#3e2723" stop-opacity=".06"/></radialGradient></defs>');return s.replace(/#1d1a2b/g,INKL)};f.__v31=1;window.__CHARF=f})();
+/* ten names, ten colours: the two names of an element are two different shades of it (Sun is orange, Lantern is pink). first the colour, then the shade for stripes and spots */
+window.__TONE=[["#7fd3a2","#5fae80"],["#c3e88d","#9cc067"],["#ff9d6c","#dd7844"],["#ff9fc4","#d9779d"],["#f4bd4f","#cc962c"],["#fff083","#d6c256"],["#b7c0f0","#929ccf"],["#d3b0fb","#ad8ad6"],["#74b9f7","#5394cf"],["#a5e4ea","#7bbcc3"]];
+(function(){var raw=window.__CHARF;if(!raw||raw.__v31)return;var E="Wood Fire Earth Metal Water".split(" "),C0={Wood:["#8fd8a7","#75b188"],Fire:["#f7a8c6","#ca89a2"],Earth:["#ffe45f","#d1ba4d"],Metal:["#c8b6fa","#a495cd"],Water:["#91c9f9","#76a4cc"]},MIX=.3,INKL="#"+[[62,29],[39,26],[35,43]].map(function(c){return Math.round(c[0]+(c[1]-c[0])*MIX).toString(16).padStart(2,"0")}).join("");window.__INKL=INKL;document.documentElement.style.setProperty("--ln",INKL);var f=function(el,b,bg,fa){var d=typeof el=="number"?el:-1,e=d<0?el:E[d>>1],s=raw(e,b,bg,fa);if(d>=0)[0,1].forEach(function(i){s=s.split(C0[e][i]).join(__TONE[d][i])});s=s.replace(/<g fill="#fff" stroke="#1d1a2b" stroke-width="4" stroke-linejoin="round">[\s\S]*?<\/g>/,"");s=s.replace(/stroke-width="([\d.]+)"/g,function(m,w){return 'stroke-width="'+Math.max(2,w*(w>6?.86+.14*MIX:.68+.32*MIX)).toFixed(2)+'"'});s=s.replace(/(<path d="M-92 14 q0 -132[^>]*>)/,'$1<path d="M-92 14 q0 -132 92 -132 q92 0 92 132 q0 96 -92 96 q-92 0 -92 -96z" fill="url(#hl38)"/>').replace(/(<svg[^>]*>)/,'$1<defs><radialGradient id="hl38" cx=".35" cy=".25" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#3e2723" stop-opacity=".06"/></radialGradient></defs>');return s.replace(/#1d1a2b/g,INKL)};f.__v31=1;window.__CHARF=f})();
 window.__FOIL=function(P){var TRI=function(b){return b%4},PEACH={0:9,2:3,1:6,3:0},NOBLE=[[1,7],[0,8],[11,9],[11,9],[1,7],[0,8],[1,7],[2,6],[5,3],[5,3]];
  var ds=P.day[0],db=P.day[1],tri=[TRI(P.year[1]),TRI(db)];
  var pc=["year","month","hour"].filter(function(k){return P[k]&&tri.some(function(t){return PEACH[t]===P[k][1]})}).length;
@@ -10,7 +12,6 @@ window.__FOILINFO={ultra:["Ultra Rare","Golden Blossom",45,"Noble Guardian and P
 // how many people share a foil: every birthday from 1970 to 2012 put through the same chart, with every hour of the day (left) and with no birth time (right). a missing hour hides stars, so the odds differ
 window.__ODDS=function(t,P){return {ultra:[45,68],double:[24,80],gold:[22,19],steel:[13,12],peach:[4,6]}[t][P&&P.hour?0:1]};
 (function(){
-var COL={Wood:"#8fd8a7",Fire:"#f7a8c6",Earth:"#ffe45f",Metal:"#c8b6fa",Water:"#91c9f9"};
 var KR={Wood:"목",Fire:"화",Earth:"토",Metal:"금",Water:"수"};
 var KN=["소나무","담쟁이","햇살","초롱","산속","텃밭","명검","보석","바다","봄비"],AK=["쥐","소","호랑이","토끼","용","뱀","말","양","원숭이","닭","개","돼지"];
 var EN=["Pine","Ivy","Sun","Lantern","Mountain","Garden","Sword","Jewel","Ocean","Rain"],AN=["Rat","Ox","Tiger","Rabbit","Dragon","Snake","Horse","Goat","Monkey","Rooster","Dog","Pig"];
@@ -23,8 +24,8 @@ function nameHTML(t){t=String(t||"").replace(/^The /,"");var w=t.split(" ");var 
 window.__PC=function(r,el,o){var ds=r.ds,b=r.P.day[1];el=el||ELS[ds];
  var fo=!(o&&o.plain)&&window.__FOIL?__FOIL(r.P):null,fi=fo&&__FOILINFO[fo];
  // the two letters of the day the person was born on stand behind the character; a rare card carries its odds on a sticker
- return '<div class="pc pc19 pcA e19-'+el+(fo?' foil foil-'+fo:'')+'" style="--c:'+COL[el]+'"><div class="gl" lang="ko" aria-hidden="true"><b>'+"갑을병정무기경신임계"[ds]+'</b><b>'+"자축인묘진사오미신유술해"[b]+'</b></div><div class="nm">'+nameHTML(r.btype)+'</div><div class="kr" lang="ko">'+KN[ds]+' '+AK[b]+'</div><span class="serial">'+String(r.bnum).padStart(3,"0")+'/060</span>'+(fi?'<span class="ftag"><small>1 in '+__ODDS(fo,r.P)+'</small> '+fi[0]+'</span>':'')+'<div class="ch">'+(window.__CHARF?__CHARF(el,b,false):'')+'</div>'+(fo?'<i class="sheen"></i>':'')+'</div>'};
-function setMe(el){document.documentElement.style.setProperty("--me",COL[el]||COL.Wood)}
+ return '<div class="pc pc19 pcA e19-'+el+(fo?' foil foil-'+fo:'')+'" style="--c:'+__TONE[ds][0]+'"><div class="gl" lang="ko" aria-hidden="true"><b>'+"갑을병정무기경신임계"[ds]+'</b><b>'+"자축인묘진사오미신유술해"[b]+'</b></div><div class="nm">'+nameHTML(r.btype)+'</div><div class="kr" lang="ko">'+KN[ds]+' '+AK[b]+'</div><span class="serial">'+String(r.bnum).padStart(3,"0")+'/060</span>'+(fi?'<span class="ftag"><small>1 in '+__ODDS(fo,r.P)+'</small> '+fi[0]+'</span>':'')+'<div class="ch">'+(window.__CHARF?__CHARF(ds,b,false):'')+'</div>'+(fo?'<i class="sheen"></i>':'')+'</div>'};
+function setMe(ds){document.documentElement.style.setProperty("--me",(__TONE[ds]||__TONE[0])[0])}
 function ready(fn){document.readyState!="loading"?fn():document.addEventListener("DOMContentLoaded",fn)}
 ready(function(){
  var $=function(i){return document.getElementById(i)};
@@ -75,16 +76,16 @@ ready(function(){
  // form copy
  var nt=$("nt");if(nt&&nt.parentNode){var lb=nt.parentNode;for(var c=lb.lastChild;c;c=c.previousSibling)if(c.nodeType==3&&c.textContent.trim())c.textContent=" I don’t know my birth time"}
  var sm=document.querySelector("#f details.more summary");if(sm)sm.textContent="More options";
- var sb=document.querySelector('#f button[type=submit]');if(sb)sb.innerHTML='<span>Meet my character</span>';
+ var sb=document.querySelector('#f button[type=submit]');if(sb)sb.innerHTML='<span>Meet my character</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg>';
  var nh=$("nextHint");if(nh)nh.textContent="Next: add your crush’s birthday and watch your two characters talk";
  var rk=$("rvKeep");if(rk)rk.textContent="This one’s mine →";
  // element accent
- document.addEventListener("saju",function(){var r=window.__R;if(!r)return;var el=window.__H&&__H.sEl?__H.sEl(r.ds):ELS[r.ds];setMe(el);
+ document.addEventListener("saju",function(){var r=window.__R;if(!r)return;setMe(r.ds);
   setTimeout(function(){var t=$("rvTop");if(t&&/yours/i.test(t.textContent))t.textContent="There you are.";},0)});
  // keep reveal title editorial
  var rt=$("rvTop");if(rt)new MutationObserver(function(){if(/It's yours!|Your birth portrait/.test(rt.textContent))rt.textContent="There you are."}).observe(rt,{childList:true,characterData:true,subtree:true});
  var rr=$("rvRare");if(rr)new MutationObserver(function(){if(/GOLD CARD/.test(rr.textContent)){rr.textContent=rr.textContent.replace(/✦ GOLD CARD ✦\s*/,"");return}if(/^Only 1 in 60 people are/.test(rr.textContent)){var r=window.__R,fo=r&&__FOIL(r.P),fi=fo&&__FOILINFO[fo];rr.innerHTML=fi?'<span class="rvf">✦ '+fi[0]+' · '+fi[1]+'</span>'+(__ODDS(fo,r.P)<10?"About":"Only about")+' 1 in '+__ODDS(fo,r.P)+' people pull this foil':"There are 60 and this one’s yours"}}).observe(rr,{childList:true,characterData:true,subtree:true});
- if(window.__R){var r=window.__R;setMe(window.__H&&__H.sEl?__H.sEl(r.ds):ELS[r.ds])}
+ if(window.__R){var r=window.__R;setMe(r.ds)}
 });
 })();
 

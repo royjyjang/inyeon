@@ -9,7 +9,7 @@ ready(function(){
  // birthday: which day, and the birth time beside it
  var l=$(".bd19l"),t=$("#bdT");if(l){l.innerHTML="<small>When were you born?</small>";if(t)l.appendChild(t)}
  var pv=$(".priv19");if(pv)pv.textContent="Free in 10 seconds · Your birthday stays on this device";
- // the card in the middle: Rain Snake first, then all 60. Every character has one rarity here,
+ // the card in the middle: Lantern Rooster first (the rarest, and the one in the films), then all 60. Every character has one rarity here,
  // and the shares are the real ones: 1 Ultra Rare, 5 Super Rare, 5 Rare, 15 Holo, 34 plain. M says how many attraction stars the example chart has beside its day.
  // the example charts carry no birth hour, so the stickers show the odds most visitors get (and the same ones as in the film)
  var who=$(".v19stage .who");if(who&&window.__PC){
@@ -17,10 +17,10 @@ ready(function(){
    M="000000010000001100000000111100010100020020110000101110000001";
   var chart=function(n){var b=n%12,no=[-1,-9],star=[0,[9,6,3,0][b%4]];return {year:M[n]>1?star:no,month:M[n]>0?star:no,day:[n%10,b]}};
   var face=function(n,plain){return __PC({ds:n%10,P:chart(n),bnum:n+1,btype:EN[n%10]+" "+AN[n%12]},ES[n%10],{plain:plain})};
-  // five rounds of twelve, each with its share of every rarity; two of one colour hardly ever meet
-  var by={},q=[29],r,i;for(i=0;i<60;i++)if(i!==29){var t=(window.__FOIL&&__FOIL(chart(i)))||"";t=t==="double"||t==="gold"?"super":t;(by[t]=by[t]||[]).push(i)}
-  for(i in by)by[i].sort(function(){return Math.random()-.5});var U=Math.random()*5|0,take=function(a,n){return (a||[]).splice(0,n)};
-  for(r=0;r<5;r++){var box=take(by.peach,3).concat(take(by.steel,1),r?take(by["super"],1):[],r===U?take(by.ultra,1):[]);box=box.concat(take(by[""],12-box.length-(r?0:1)));box.sort(function(){return Math.random()-.5});
+  // the rarest first, then five rounds of twelve, each with its share of the other rarities; two of one colour hardly ever meet
+  var by={},q=[33],r,i;for(i=0;i<60;i++)if(i!==33){var t=(window.__FOIL&&__FOIL(chart(i)))||"";t=t==="double"||t==="gold"?"super":t;(by[t]=by[t]||[]).push(i)}
+  for(i in by)by[i].sort(function(){return Math.random()-.5});var take=function(a,n){return (a||[]).splice(0,n)};
+  for(r=0;r<5;r++){var box=take(by.peach,3).concat(take(by.steel,1),take(by["super"],1));box=box.concat(take(by[""],12-box.length-(r?0:1)));box.sort(function(){return Math.random()-.5});
    while(box.length){var e=ES[q[q.length-1]%10],j=0;while(j<box.length-1&&ES[box[j]%10]===e)j++;q.push(box.splice(j,1)[0])}}
   for(i in by)q=q.concat(by[i]);
   // where two of one colour still meet, trade places with a card of the same rarity further on
@@ -68,7 +68,7 @@ function pic(n){return new Promise(function(r){var i=new Image();i.onload=i.oner
 var f=document.fonts,L=["400 37px WM","600 17px AP","700 19px AP"].map(function(x){return f&&f.load?f.load(x):0});
 var again=document.documentElement.classList.contains("h0"),B=document.body.classList;
 if(again)L.push(new Promise(function(r){var n=0,t=setInterval(function(){if(B.contains("has")||++n>40){clearInterval(t);r()}},40)}));/* their own page has to be in place first */
-else if(innerWidth<520)L.push(pic("ticket"),pic("btn-w"));
+else if(innerWidth<520)L.push(pic("bar"),pic("btn-w"));
 Promise.all(L).then(function(){requestAnimationFrame(function(){requestAnimationFrame(off)})},off);setTimeout(off,again?2200:900)})();
 // pictures the next screens need, fetched once the first screen is quiet
 function warm(){["back-i","btn-w","slip-c","slip-w","lac"].forEach(function(n){var i=new Image();i.src="img/ui/"+n+".webp"});try{document.fonts.load("40px 'Song Myung'","갑자");document.fonts.load("40px 'Inyeon Hangul'","갑자")}catch(e){}}

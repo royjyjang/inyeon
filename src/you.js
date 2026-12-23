@@ -79,7 +79,7 @@ function note(){
  if(!n){n=document.createElement("div");n.id="tdNote";n.innerHTML='<div class="tdc" aria-hidden="true"></div><p class="tdk"></p><p class="tdi"></p><button type="button" class="tdt"></button>';w.prepend(n);
   n.querySelector(".tdk").after($("lkTxt"));n.querySelector(".tdi").after($("lkDate"));
   n.querySelector(".tdt").onclick=function(){window.__HIT&&__HIT("today-talk");window.__CHAT&&__CHAT()}}
- n.dataset.mood=x[0];n.querySelector(".tdc").innerHTML=__CHARF(__H.sEl(r.ds),r.P.day[1],false,FACE[x[0]]());
+ n.dataset.mood=x[0];n.querySelector(".tdc").innerHTML=__CHARF(r.ds,r.P.day[1],false,FACE[x[0]]());
  n.querySelector(".tdk").textContent="A little note from your "+r.btype;$("lkTxt").innerHTML=x[1]+"<small>"+x[2]+"</small>";n.querySelector(".tdi").textContent="“"+x[3]+"”";
  n.querySelector(".tdt").textContent="Talk to your "+r.btype}
 /* a tab left open overnight still showed yesterday */

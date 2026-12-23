@@ -2,7 +2,7 @@
   'use strict';
   const elements = ['Wood','Fire','Earth','Metal','Water'];
   const css=`
-  :host{display:block;--wall:var(--p-pk,#781d2c);--key:var(--p-onl,#ffb0c6);font:15px AP,Arial,sans-serif;color:#fff}
+  :host{display:block;--wall:var(--p-pk,#7d1528);--key:var(--p-onl,#ffb0c6);font:15px AP,Arial,sans-serif;color:#fff}
   *{box-sizing:border-box}button{color:inherit;background:none;border:0;cursor:pointer;font:inherit;min-height:44px;padding:0}
   button:focus-visible{outline:2px solid;outline-offset:3px;border-radius:6px}
   /* --c width of the card, --s width of one letter on the wall, --rt where the first row of letters begins, --f size of the words above them */

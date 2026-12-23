@@ -29,7 +29,7 @@ def first():
 out=re.sub(r'<!--first-->[\s\S]*?<!--/first-->\n?|<!--ahead-->[\s\S]*?<!--/ahead-->\n?','',out)
 F,V=first();k=out.index('</svg>',out.index('<body'))+6;out=out[:k]+F+'\n'+out[k:]
 pic=lambda n:re.search(r'url\(([^)]*)\)',V[n]).group(1)
-AHEAD='<!--ahead--><style>html,body{background:'+V['--p-pk']+'!important}</style><link rel="preload" href="fonts/arc-900.woff2" as="font" type="font/woff2" crossorigin>'+''.join(f'<link rel="preload" as="image" href="{u}" media="(max-width:519px)">' for u in ('img/ui/first.webp',pic('--p-sign'),pic('--p-tk'),pic('--p-btn')))+'<!--/ahead-->\n'
+AHEAD='<!--ahead--><style>html,body{background:'+V['--p-pk']+'!important}</style><link rel="preload" href="fonts/arc-900.woff2" as="font" type="font/woff2" crossorigin>'+''.join(f'<link rel="preload" as="image" href="{u}" media="(max-width:519px)">' for u in ('img/ui/first.webp',pic('--p-sign'),pic('--p-bar'),pic('--p-btn')))+'<!--/ahead-->\n'
 head='<meta charset="utf-8">'
 assert out.count(head)==1
 out=out.replace(head,head+'@CSP@<script id="safejs">'+rd('safe.js')+'</script>\n'+AHEAD)

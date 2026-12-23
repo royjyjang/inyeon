@@ -7,11 +7,11 @@ body,#top,#pre{--fs:min(11.28vw,50px);--ch:clamp(132px,calc(100vh - 420px - 2.12
 @supports(height:1svh){body,#top,#pre{--ch:clamp(132px,calc(100svh - 336px - 2.12*var(--fs)),392px)}}
 @media(max-height:610px) and (max-width:899px){body,#top,#pre{--fs:min(9.9vw,37px)}}
 /* --k height of the card in front of the wall, --kt where it begins (counted from the top of the stage, 88px) */
-body,#top,#pre{--k:min(calc(var(--ch) + 20px),78vw);--kt:calc(var(--ch) + 6px - var(--k))}
+body,#top,#pre{--k:min(calc(var(--ch) + 34px),86vw);--kt:calc(var(--ch) + 6px - var(--k))}
 html,body{background:{{--p-pk}}!important}body{clip-path:none!important;box-shadow:none!important}
-#pre{--x:max(24px,calc(50vw - 216px));position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;overflow:hidden;pointer-events:none;background:{{--p-pk}};color:{{--p-on}};transition:opacity .2s linear;animation:preEnd 0s linear 12s forwards}
+#pre{--x:max(24px,calc(50vw - 216px));position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;overflow:hidden;pointer-events:none;background:linear-gradient(rgba(58,0,18,0) 50%,rgba(58,0,18,.62)) 0 0/100% 100% no-repeat,{{--p-pk}};color:{{--p-on}};transition:opacity .2s linear;animation:preEnd 0s linear 12s forwards}
 #pre.off{opacity:0}@keyframes preEnd{to{visibility:hidden}}
-#pre .t{position:absolute;left:0;right:0;top:calc(80px + var(--ch) - 165.13vw);height:169.23vw;background:linear-gradient(rgba(38,3,12,.5),rgba(38,3,12,0)) 0 calc(165.13vw - 80px - var(--ch))/100% 112px no-repeat,{{--p-sign}} 0 0/100% 100%;-webkit-mask:linear-gradient(#000 calc(100% - 14px),transparent);mask:linear-gradient(#000 calc(100% - 14px),transparent)}
+#pre .t{position:absolute;left:0;right:0;top:calc(80px + var(--ch) - 165.13vw);height:187.18vw;background:linear-gradient(rgba(38,3,12,.74) 30%,rgba(38,3,12,0)) 0 calc(165.13vw - 80px - var(--ch))/100% 104px no-repeat,{{--p-sign}} 0 0/100% 100%;-webkit-mask:linear-gradient(#000 calc(100% - 14px),transparent);mask:linear-gradient(#000 calc(100% - 14px),transparent)}
 #pre .l{position:absolute;left:calc(var(--x) - 3px);top:13px;height:38px;display:flex;align-items:center;gap:9px;font:400 19px/.84 WLp,sans-serif;white-space:nowrap}
 #pre .l svg{width:38px;height:38px;flex:none}#pre .l span{display:block}#pre .l span span{font-size:.46em;margin:.42em 0 0;color:{{--p-onl}}}
 #pre .c{position:absolute;left:50%;top:calc(88px + var(--kt) - .06*var(--k));width:calc(1.68*var(--k));height:calc(1.26*var(--k));margin-left:calc(-.84*var(--k))}
