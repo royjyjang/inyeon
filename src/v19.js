@@ -22,8 +22,8 @@ var SEAL=window.__SEAL='<svg viewBox="0 0 100 100" aria-hidden="true">'+((docume
 function nameHTML(t){t=String(t||"").replace(/^The /,"");var w=t.split(" ");var last=w.pop();return (w.length?w.join(" ")+" ":"")+"<em>"+last+"</em>"}
 window.__PC=function(r,el,o){var ds=r.ds,b=r.P.day[1];el=el||ELS[ds];
  var fo=!(o&&o.plain)&&window.__FOIL?__FOIL(r.P):null,fi=fo&&__FOILINFO[fo];
- var nm=String(r.btype||"").replace(/^The /,""),fz=Math.min(15.5,190/(nm.length+1)).toFixed(2);
- return '<div class="pc pc19 pcA e19-'+el+(fo?' foil foil-'+fo:'')+'" style="--c:'+COL[el]+'"><div class="meta"><i class="sq">'+SEAL+'</i>'+(fi?'<span class="ftag">✦ '+fi[0]+'</span>':'')+'<span class="serial">No. '+String(r.bnum).padStart(3,"0")+' / 060</span></div><div class="win"><div class="ch">'+(window.__CHARF?__CHARF(el,b,false):'')+'</div></div><div class="nm" style="--fz:'+fz+';font-size:'+fz+'cqw">'+nameHTML(r.btype)+'</div><div class="kr" lang="ko">'+KN[ds]+' '+AK[b]+'</div><div class="ed"><span>INYEON SEOUL</span><span>'+(ds%2?"Yin":"Yang")+' '+el+'</span></div>'+(fo?'<i class="sheen"></i>':'')+'</div>'};
+ // the two letters of the day the person was born on stand behind the character; a rare card carries its odds on a sticker
+ return '<div class="pc pc19 pcA e19-'+el+(fo?' foil foil-'+fo:'')+'" style="--c:'+COL[el]+'"><div class="gl" lang="ko" aria-hidden="true"><b>'+"갑을병정무기경신임계"[ds]+'</b><b>'+"자축인묘진사오미신유술해"[b]+'</b></div><div class="nm">'+nameHTML(r.btype)+'</div><div class="kr" lang="ko">'+KN[ds]+' '+AK[b]+'</div><span class="serial">'+String(r.bnum).padStart(3,"0")+'/060</span>'+(fi?'<span class="ftag"><small>1 in '+__ODDS(fo,r.P)+'</small> '+fi[0]+'</span>':'')+'<div class="ch">'+(window.__CHARF?__CHARF(el,b,false):'')+'</div>'+(fo?'<i class="sheen"></i>':'')+'</div>'};
 function setMe(el){document.documentElement.style.setProperty("--me",COL[el]||COL.Wood)}
 function ready(fn){document.readyState!="loading"?fn():document.addEventListener("DOMContentLoaded",fn)}
 ready(function(){
@@ -36,7 +36,7 @@ ready(function(){
  var sb=document.querySelector("#f button[type=submit]");if(sb&&!document.querySelector(".priv19")){var pv=document.createElement("p");pv.className="priv19";pv.textContent="Your birthday never leaves your device";sb.insertAdjacentElement("afterend",pv)}
  // stage
  var f=$("f");if(f&&!document.querySelector(".v19stage")){var st=document.createElement("div");st.className="v19stage";st.setAttribute("aria-hidden","true");
-  st.innerHTML='<div class="who"></div><span class="fig cap19"></span><span class="vert cap19"></span>';
+  st.innerHTML='<div class="sd a"></div><div class="sd b"></div><div class="who"></div><span class="fig cap19"></span><span class="vert cap19"></span>';
   f.parentNode.insertBefore(st,f);
   var who=st.querySelector(".who"),fig=st.querySelector(".fig"),vert=st.querySelector(".vert");
   var order=[];for(var i=0;i<60;i++)order.push(i);order.sort(function(){return Math.random()-.5});
@@ -75,7 +75,7 @@ ready(function(){
  // form copy
  var nt=$("nt");if(nt&&nt.parentNode){var lb=nt.parentNode;for(var c=lb.lastChild;c;c=c.previousSibling)if(c.nodeType==3&&c.textContent.trim())c.textContent=" I don’t know my birth time"}
  var sm=document.querySelector("#f details.more summary");if(sm)sm.textContent="More options";
- var sb=document.querySelector('#f button[type=submit]');if(sb)sb.innerHTML='<span>Meet my character</span><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M0 12h30m-10-10 10 10-10 10"/></svg>';
+ var sb=document.querySelector('#f button[type=submit]');if(sb)sb.innerHTML='<span>Meet my character</span>';
  var nh=$("nextHint");if(nh)nh.textContent="Next: add your crush’s birthday and watch your two characters talk";
  var rk=$("rvKeep");if(rk)rk.textContent="This one’s mine →";
  // element accent
@@ -106,7 +106,7 @@ function open(){var r=window.__R;if(!r||!window.__PC)return;var mine=window.__FO
  var el=(document.querySelector('#tcard .pc19')||{}).className||'';var m=el.match(/e19-(\w+)/);el=m?m[1]:(r.el||'Fire');
  var rows=ORDER.map(function(t){window.__FOIL=function(){return t};var c=__PC(r,el,{});var fi=t&&__FOILINFO[t];
   var name=fi?fi[0]+' · '+fi[1]:'Standard',odds=fi?'About 1 in '+__ODDS(t,r.P)+' people':'About '+(r.P.hour?6:7)+' in 10 people',mean=fi?MEAN[t]:'A clean card with no foil, where most people start';
-  return '<div class="row'+(t===mine?' me':'')+'">'+c+'<div class="tx"><b>'+name+(t===mine?'<span class="yt">YOURS</span>':'')+'</b><div class="od">'+odds+'</div><p>'+mean+'</p></div></div>'}).join('');
+  return '<div class="row'+(t===mine?' me':'')+'">'+c+'<div class="tx"><b>'+name+(t===mine?'<span class="yt">Yours</span>':'')+'</b><div class="od">'+odds+'</div><p>'+mean+'</p></div></div>'}).join('');
  window.__FOIL=orig;
  var o=document.createElement('div');o.id='rar19';o.innerHTML='<div class="sh"><button class="x" aria-label="Close">×</button><h3>Card rarities</h3><p class="sub">Your birth chart decides your card, so every rarity is earned, not bought. Rarer cards come from rarer star patterns in a chart. We counted every birthday from 1970 to 2012'+(r.P.hour?', hour by hour':'')+'.</p>'+rows+'</div>';
  o.addEventListener('click',function(e){if(e.target===o||e.target.closest('.x'))o.remove()});document.body.appendChild(o);window.__HIT&&__HIT('rarity')}

@@ -9,13 +9,14 @@ ready(function(){
  // birthday: which day, and the birth time beside it
  var l=$(".bd19l"),t=$("#bdT");if(l){l.innerHTML="<small>When were you born?</small>";if(t)l.appendChild(t)}
  var pv=$(".priv19");if(pv)pv.textContent="Free in 10 seconds · Your birthday stays on this device";
- // the card held above the table: Rain Snake first, then all 60. Every character has one rarity here, the same as on the table picture (img/ui/table…, made by tiers.py),
- // and the shares are the real ones: 1 Ultra Rare, 5 Super Rare, 5 Rare, 15 Holo, 34 plain. M says how many attraction stars the example chart has beside its day
+ // the card in the middle: Rain Snake first, then all 60. Every character has one rarity here,
+ // and the shares are the real ones: 1 Ultra Rare, 5 Super Rare, 5 Rare, 15 Holo, 34 plain. M says how many attraction stars the example chart has beside its day.
+ // the example charts carry no birth hour, so the stickers show the odds most visitors get (and the same ones as in the film)
  var who=$(".v19stage .who");if(who&&window.__PC){
   var ES="Wood Wood Fire Fire Earth Earth Metal Metal Water Water".split(" "),EN=["Pine","Ivy","Sun","Lantern","Mountain","Garden","Sword","Jewel","Ocean","Rain"],AN="Rat Ox Tiger Rabbit Dragon Snake Horse Goat Monkey Rooster Dog Pig".split(" "),
    M="000000010000001100000000111100010100020020110000101110000001";
-  var chart=function(n){var b=n%12,no=[-1,-9],star=[0,[9,6,3,0][b%4]];return {year:M[n]>1?star:no,month:M[n]>0?star:no,day:[n%10,b],hour:no}};
-  var face=function(n){return __PC({ds:n%10,P:chart(n),bnum:n+1,btype:EN[n%10]+" "+AN[n%12]},ES[n%10])};
+  var chart=function(n){var b=n%12,no=[-1,-9],star=[0,[9,6,3,0][b%4]];return {year:M[n]>1?star:no,month:M[n]>0?star:no,day:[n%10,b]}};
+  var face=function(n,plain){return __PC({ds:n%10,P:chart(n),bnum:n+1,btype:EN[n%10]+" "+AN[n%12]},ES[n%10],{plain:plain})};
   // five rounds of twelve, each with its share of every rarity; two of one colour hardly ever meet
   var by={},q=[29],r,i;for(i=0;i<60;i++)if(i!==29){var t=(window.__FOIL&&__FOIL(chart(i)))||"";t=t==="double"||t==="gold"?"super":t;(by[t]=by[t]||[]).push(i)}
   for(i in by)by[i].sort(function(){return Math.random()-.5});var U=Math.random()*5|0,take=function(a,n){return (a||[]).splice(0,n)};
@@ -25,6 +26,8 @@ ready(function(){
   // where two of one colour still meet, trade places with a card of the same rarity further on
   var hue=function(k){return q[k]==null?"":ES[q[k]%10]},rank=function(k){return (window.__FOIL&&__FOIL(chart(q[k])))||""};
   for(r=1;r<60;r++)if(hue(r)===hue(r-1))for(i=1;i<60;i++)if(Math.abs(i-r)>1&&rank(i)===rank(r)&&hue(i)!==hue(r-1)&&hue(i)!==hue(r+1)&&hue(r)!==hue(i-1)&&hue(r)!==hue(i+1)){e=q[i];q[i]=q[r];q[r]=e;break}
+  // the two at the sides stay: Garden Ox and Rain Pig, both plain. The one in the middle changes
+  [[".sd.a",25],[".sd.b",59]].forEach(function(s){var d=$(".v19stage "+s[0]);if(d)d.innerHTML=face(s[1],1)});
   var k=0,show=function(){who.innerHTML=face(q[k++%q.length])};window.__STAGE&&__STAGE.stop&&__STAGE.stop();show();
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches)setInterval(function(){if(document.body.classList.contains("has")||document.hidden)return;who.classList.add("out");
    setTimeout(function(){show();who.classList.add("in");who.classList.remove("out");who.offsetWidth;who.classList.remove("in")},340)},3400)}
@@ -70,7 +73,7 @@ if(again)L.push(new Promise(function(r){var n=0,t=setInterval(function(){if(B.co
 else if(innerWidth<520)L.push(pic("ticket"),pic("btn-w"));
 Promise.all(L).then(function(){requestAnimationFrame(function(){requestAnimationFrame(off)})},off);setTimeout(off,again?2200:900)})();
 // pictures the next screens need, fetched once the first screen is quiet
-function warm(){["back-i","btn-w","slip-c","slip-w","lac","torn-t","cream"].forEach(function(n){var i=new Image();i.src="img/ui/"+n+".webp"});try{document.fonts.load("40px 'Song Myung'","갑자");document.fonts.load("40px 'Inyeon Hangul'","갑자")}catch(e){}}
+function warm(){["back-i","btn-w","slip-c","slip-w","lac"].forEach(function(n){var i=new Image();i.src="img/ui/"+n+".webp"});try{document.fonts.load("40px 'Song Myung'","갑자");document.fonts.load("40px 'Inyeon Hangul'","갑자")}catch(e){}}
 addEventListener("load",function(){setTimeout(warm,900)});
 })();
 /* first visit: one screen with nothing below it, so it stays where it is. It moves again as soon as something no longer fits:

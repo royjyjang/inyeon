@@ -1,12 +1,18 @@
 /* ===== wide screens: the table fills the whole window, nothing sits in a phone-width strip ===== */
 html{background:var(--p-pk) var(--p-tile) 50% 0/400px 480px!important}
 body{box-shadow:none!important;clip-path:none!important}
-/* tablets held upright: one column, the cards end above the headline */
+/* tablets held upright: one column, and the letters run off both edges like on a phone */
 @media(min-width:520px) and (max-width:899px){
 body{max-width:600px!important}
-body:not(.has)::before{aspect-ratio:auto;height:min(480px,calc(1.131*(98px + var(--ch))));background-position:50% 100%!important;background-size:cover!important;-webkit-mask:linear-gradient(rgba(0,0,0,.1) 44px,#000 150px);mask:linear-gradient(rgba(0,0,0,.1) 44px,#000 150px)}
 .tabs{max-width:600px!important}
+body:not(.has){max-width:none!important}
+body:not(.has) nav{padding:0 calc(max(0px,50vw - 300px) + 24px)!important}
+body:not(.has) #top .wrap{max-width:552px!important;margin:0 auto!important}
+.v19stage{height:calc(var(--ch) + 18px)!important}
+body,#top{--fs:62px;--lt:22px;--ch:clamp(132px,min(calc(100vh - 480px),70vw),620px);--kt:calc(var(--ch) + 14px - var(--k))}
+#top h1.bias19 .ey19{font-size:17px!important}
 }
+@supports(height:1svh){@media(min-width:520px) and (max-width:899px){body,#top{--ch:clamp(132px,min(calc(100svh - 480px),70vw),620px)}}}
 @media(min-width:900px){
 body{max-width:none!important;margin:0!important;padding-bottom:0!important}body.has{padding-bottom:64px!important}
 /* ---- top line: logo left, the five places right ---- */
@@ -15,25 +21,24 @@ nav{max-width:none!important;height:84px!important;box-sizing:border-box;padding
 body.has nav{background:var(--p-pk) var(--p-tile) 50% 0/400px 480px!important}
 .wis{font-size:16px}
 .tabs{top:17px!important;bottom:auto!important;left:auto!important;right:max(30px,calc(50% - 574px))!important;transform:none!important;width:auto!important;max-width:none!important;height:50px;display:flex!important;gap:2px;padding:0!important;background:none!important;box-shadow:none!important}
-.tabs button{display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:9px;height:50px;padding:0 18px!important;color:var(--p-on)!important;font:600 12px/1 AP,Rubik,sans-serif!important;letter-spacing:.075em!important}
+.tabs button{display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:9px;height:50px;padding:0 18px!important;color:var(--p-on)!important;font:600 13.5px/1 AP,Rubik,sans-serif!important;letter-spacing:0!important}
 .tabs button.on{color:var(--p-tabt)!important}
 .tabs button svg{box-sizing:border-box;width:21px!important;height:21px!important;margin:0!important;padding:0!important;flex:none;opacity:1!important;stroke:currentColor!important}
 .tabs button.on::before{inset:3px 2px -3px 2px}
 /* here the menu lies on the wine table itself, so the chosen one is ivory */
-.tabs{--p-tab:url(img/ui/slip-w.webp) 39 54 54 42 fill/13px 18px 18px 14px stretch;--p-tabc:#fbf8f3;--p-tabt:#5b1020}
+.tabs{--p-tab:url(img/ui/slip-w.webp) 39 54 54 42 fill/13px 18px 18px 14px stretch;--p-tabc:#fff;--p-tabt:#5b1020}
 #tabs.tabs button svg.li{stroke:currentColor!important}
 /* ---- first screen ---- */
-/* the cards in the picture begin at 44% of its width: move it so that they begin right after the words */
 /* one line of the headline is 6.75 times as wide as its letters are high */
-:root{--wfs:clamp(52px,min(5.3vw,10.8vh),92px);--wtl:calc(max(44px,50vw - 600px) + max(480px,6.85*var(--wfs)) + 24px - .44*max(100vw,177.8vh))}
-body:not(.has)::before{height:100vh;min-height:640px;aspect-ratio:auto;background:var(--p-tablew) var(--wtl) 0/cover no-repeat;-webkit-mask:linear-gradient(90deg,transparent var(--wtl),#000 calc(var(--wtl) + 15vw));mask:linear-gradient(90deg,transparent var(--wtl),#000 calc(var(--wtl) + 15vw))}
+:root{--wfs:clamp(52px,min(5.3vw,10.8vh),78px)}
 body:not(.has) nav{position:relative!important;padding:0 max(44px,calc(50% - 600px))!important}
 body:not(.has) #top{box-sizing:border-box;min-height:max(556px,calc(100vh - 84px));margin:0!important;padding:0 max(44px,calc(50% - 600px)) 24px!important;display:grid;align-items:center;overflow:clip}
-#top{--fs:var(--wfs);--ch:clamp(360px,calc(100vh - 286px),600px)}
-@supports(height:1svh){#top{--ch:clamp(360px,calc(100vh - 286px),600px)}}
-.v19stage .pc19.pcA{border-radius:calc(var(--ch)*.05)}#tcard .pc19{border-radius:15px!important}#matchS .pc19{border-radius:10px!important}
+/* the shop window stands right of the headline: the letters begin where the headline ends, the cards stand in front of their lower half */
+#top{--fs:var(--wfs);--k:max(250px,min(33.3vw,calc((100vh - 206px)/1.4),540px));--lw:calc(.98*var(--k));--lt:0px;--kt:calc(.38*var(--k))}
+.v19stage{height:calc(1.4*var(--k))!important}
+.v19stage::before{margin-left:calc(-.822*var(--k))}
 body:not(.has) #top .wrap{max-width:none!important;width:100%;padding:0!important;margin:0!important}
-#top .wrap>div:first-child{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,10fr);column-gap:40px;grid-template-rows:1fr auto auto 1fr}
+#top .wrap>div:first-child{display:grid;grid-template-columns:minmax(0,12fr) minmax(0,9fr);column-gap:40px;grid-template-rows:1fr auto auto 1fr}
 #top h1.bias19{grid-column:1;grid-row:2;margin:0 0 26px!important}#top h1.bias19 .ey19{font-size:15px!important;margin-bottom:12px}
 #top #f{grid-column:1;grid-row:3;max-width:480px;width:100%}
 .v19stage{grid-column:2;grid-row:1/-1;align-self:center;margin:0!important}
@@ -44,14 +49,11 @@ body.v20t #f .row>label,body.v20t #f details.more label,body.v20t #f details.mor
 #f .priv19{font-size:14px!important;margin-top:14px;text-align:left!important}
 /* ---- torn sheets as wide as the table allows ---- */
 body.v20 .band>.wrap{max-width:none!important;margin:30px max(54px,calc(50% - 550px)) 0!important;padding:44px 54px 50px!important}
-:is(#luckS,#out,#out2,#out6,#deepS,#matchS,#talS,#menu,.faq)>.wrap::before{background:url(img/ui/torn-tw.webp) 0 0/100% 25px no-repeat border-box border-box,url(img/ui/torn-bw.webp) 0 100%/100% 29px no-repeat border-box border-box,url(img/ui/torn-l.webp) 0 0/25px 480px repeat-y padding-box padding-box,url(img/ui/torn-r.webp) 100% 0/25px 480px repeat-y padding-box padding-box,url(img/ui/cream.webp) 0 0/400px 480px repeat content-box content-box}
-.pp-tn::before{background:url(img/ui/torn-tm.webp) 0 0/100% 25px no-repeat border-box border-box,url(img/ui/torn-bm.webp) 0 100%/100% 29px no-repeat border-box border-box,url(img/ui/torn-l.webp) 0 0/25px 480px repeat-y padding-box padding-box,url(img/ui/torn-r.webp) 100% 0/25px 480px repeat-y padding-box padding-box,url(img/ui/cream.webp) 0 0/400px 480px repeat content-box content-box}
-#out>.wrap::before{background-image:url(img/ui/torn-tm.webp),url(img/ui/torn-bm.webp),url(img/ui/torn-l.webp),url(img/ui/torn-r.webp),url(img/ui/cream.webp)}
 /* ---- today: stamps in one row, the day left, what to do with it right ---- */
 #iconS .icons{max-width:none!important;margin:8px max(50px,calc(50% - 554px)) 0!important;grid-template-columns:repeat(8,1fr)!important;gap:14px!important}
 #iconS .icons button{font-size:10.5px!important}#iconS .icons button svg{width:28px!important;height:28px!important}
 #luckS>.wrap{columns:2;column-gap:84px}
-#luckS>.wrap::after,#menu>.wrap::after{content:"";position:absolute;left:50%;top:52px;bottom:52px;width:4px;margin-left:-2px;background:radial-gradient(circle at 2px 2.5px,rgba(130,72,66,.6) .9px,transparent 1.35px) 0 0/4px 6px repeat-y}
+#luckS>.wrap::after,#menu>.wrap::after{content:"";position:absolute;left:50%;top:52px;bottom:52px;width:4px;margin-left:-2px;background:linear-gradient(rgba(140,15,44,.18),rgba(140,15,44,.18)) 50% 0/1.5px 100% no-repeat}
 body.v20 #luckS .box{break-before:column;break-inside:avoid;margin-top:0!important;padding-top:0!important;background:none!important}/* the note and what goes with it left, the day in numbers right (you.js puts them in this order) */
 #luckS .pvk,#luckS .askCta,#luckS #goodDays,#luckS #todayTal{break-inside:avoid}
 #luckS #goodDays{margin-top:26px!important}#luckS #askCta2{margin-top:32px!important}#luckS #todayTal{margin-top:36px!important;padding-top:28px!important}
@@ -93,4 +95,16 @@ body.v20 footer.band>.wrap{max-width:1000px!important;margin:40px auto 0!importa
 #ask .care{max-width:640px}#ask .care .go{max-width:420px}
 /* ---- sheets that slide in: in the middle ---- */
 #ps19,#dn19,#rar19,#ws20{align-items:center!important}
+}
+/* large monitors: everything of the first screen a size bigger */
+@media(min-width:1600px) and (min-height:820px){
+:root{--wfs:clamp(78px,min(4.8vw,9vh),92px)}
+body:not(.has) nav,body:not(.has) #top{padding-left:max(44px,calc(50% - 740px))!important;padding-right:max(44px,calc(50% - 740px))!important}
+#top{--k:max(250px,min(30vw,calc((100vh - 206px)/1.4),560px))}
+#top #f{max-width:540px}
+}
+/* small windows: the form gives way to the cards */
+@media(min-width:900px) and (max-width:1099px){
+#top{--k:max(230px,min(30vw,calc((100vh - 206px)/1.4)))}
+#top #f{max-width:41vw}
 }
