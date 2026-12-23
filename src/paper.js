@@ -31,7 +31,7 @@ ready(function(){
    setTimeout(function(){show();who.classList.add("in");who.classList.remove("out");who.offsetWidth;who.classList.remove("in")},340)},3400)}
 });
 })();
-/* the five days of Today: one red thread over five pins, at the same heights as the numbers */
+/* the five days of Today: one line over five points, at the same heights as the numbers */
 (function(){
 var svg=document.getElementById("lkSvg");if(!svg)return;
 var box=document.createElement("div");box.id="ppThr";box.setAttribute("aria-hidden","true");svg.insertAdjacentElement("afterend",box);
@@ -40,8 +40,7 @@ function draw(){
  var n=c.length,pad=16,step=(W-pad*2)/n,P=c.map(function(e,i){return[pad+step*(i+.5),14+(+e.getAttribute("cy")-8)*1.02]});
  var A=[[-1,P[0][1]+8]].concat(P,[[W+1,P[n-1][1]-4]]),d="M"+A[0];
  for(var i=0;i<A.length-1;i++){var a=A[i-1]||A[i],b=A[i],e=A[i+1],f=A[i+2]||e,t=.17;d+="C"+[b[0]+(e[0]-a[0])*t,b[1]+(e[1]-a[1])*t,e[0]-(f[0]-b[0])*t,e[1]-(f[1]-b[1])*t,e[0],e[1]].map(function(v){return v.toFixed(1)})}
- var s=function(k){return '<path d="'+d+'" fill="none" stroke-linecap="round" '+k+'/>'};
- box.innerHTML='<svg><g transform="translate(2.6 4.6)">'+s('stroke="#5b1020" stroke-opacity=".10" stroke-width="5.5"')+s('stroke="#5b1020" stroke-opacity=".2" stroke-width="2.6"')+'</g>'+s('stroke="#8b1328" stroke-width="2.7"')+s('stroke="#c8405a" stroke-width="1.5" stroke-dasharray="1.7 2.1"')+s('stroke="#4d0614" stroke-opacity=".5" stroke-width="2.7" stroke-dasharray=".7 3.1" stroke-linecap="butt"')+'</svg>'+P.map(function(p,i){var now=+c[i].getAttribute("r")>5;return '<i'+(now?' class="now"':'')+' style="left:'+p[0].toFixed(1)+'px;top:'+p[1].toFixed(1)+'px"></i>'}).join("")}
+ box.innerHTML='<svg><path d="'+d+'" fill="none" stroke="#721826" stroke-width="2.6" stroke-linecap="round"/></svg>'+P.map(function(p,i){var now=+c[i].getAttribute("r")>5;return '<i'+(now?' class="now"':'')+' style="left:'+p[0].toFixed(1)+'px;top:'+p[1].toFixed(1)+'px"></i>'}).join("")}
 new MutationObserver(draw).observe(svg,{childList:true});addEventListener("resize",draw);
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#tabs,#iconS"))setTimeout(draw,60)});document.addEventListener("saju",function(){setTimeout(draw,60)});draw();
 })();
@@ -64,14 +63,12 @@ document.addEventListener("click",function(e){if(e.target.closest&&e.target.clos
 // the still first screen (first.html) goes when the letters and the pictures of the real one are here, after 0.9 s at the latest
 (function(){var p=document.getElementById("pre"),gone=false;if(!p)return;
 function off(){if(gone)return;gone=true;var w=document.querySelector(".v19stage .who");if(w){w.style.animation="none";void w.offsetWidth;w.style.animation=""}p.className="off";setTimeout(function(){p.remove()},240)}
-function pic(n){return new Promise(function(r){var i=new Image();i.onload=i.onerror=r;i.src="img/ui/"+n+".webp"})}
 var f=document.fonts,L=["400 37px WM","600 17px AP","700 19px AP"].map(function(x){return f&&f.load?f.load(x):0});
 var again=document.documentElement.classList.contains("h0"),B=document.body.classList;
 if(again)L.push(new Promise(function(r){var n=0,t=setInterval(function(){if(B.contains("has")||++n>40){clearInterval(t);r()}},40)}));/* their own page has to be in place first */
-else if(innerWidth<520)L.push(pic("bar"),pic("btn-w"));
 Promise.all(L).then(function(){requestAnimationFrame(function(){requestAnimationFrame(off)})},off);setTimeout(off,again?2200:900)})();
 // pictures the next screens need, fetched once the first screen is quiet
-function warm(){["back-i","btn-w","slip-c","slip-w","lac"].forEach(function(n){var i=new Image();i.src="img/ui/"+n+".webp"});try{document.fonts.load("40px 'Song Myung'","갑자");document.fonts.load("40px 'Inyeon Hangul'","갑자")}catch(e){}}
+function warm(){var i=new Image();i.src="img/ui/back-i.webp";try{document.fonts.load("40px 'Song Myung'","갑자");document.fonts.load("40px 'Inyeon Hangul'","갑자")}catch(e){}}
 addEventListener("load",function(){setTimeout(warm,900)});
 })();
 /* first visit: one screen with nothing below it, so it stays where it is. It moves again as soon as something no longer fits:

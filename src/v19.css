@@ -1,5 +1,5 @@
 /* ===== v19 editorial layer (Seoul editorial x RISD) ===== */
-:root{--paper:#fff0f4;--k19:#141411;--mute:#77726a;--hair:#14141126;--disp:"Instr","Times New Roman",serif;--me:#8fd8a7}
+:root{--paper:#faf7f2;--k19:#211d20;--mute:#5c5257;--hair:#14141126;--disp:"Instr","Times New Roman",serif;--me:#8fd8a7}
 html,body{background:var(--paper)!important;color:var(--k19)!important}
 body{font-family:Rubik,PKR,system-ui,sans-serif!important;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
 .cap19,.v19 .cap{font:600 12.8px/1.25 Rubik,sans-serif!important;letter-spacing:0!important;text-transform:none}
@@ -68,7 +68,7 @@ button.buy,a.buy,.buy.hot,#card,#fgo,#dpBtn,#whyBtn{background:var(--k19)!import
 details.full>summary{background:transparent!important;border:0!important;border-top:1px solid var(--k19)!important;border-bottom:1px solid var(--k19)!important;border-radius:0!important;font:600 12.8px Rubik!important;letter-spacing:0;text-transform:none;padding:18px 0!important;box-shadow:none!important}
 /* tabs */
 .tabs{background:var(--paper)!important;border-top:1px solid var(--k19)!important;box-shadow:none!important}
-.tabs button{font:600 11px/1.2 Rubik,sans-serif!important;letter-spacing:0!important;text-transform:none;color:#9a958a!important}
+.tabs button{font:600 11px/1.2 Rubik,sans-serif!important;letter-spacing:0!important;text-transform:none;color:#5c5257!important}
 .tabs button.on{color:var(--k19)!important}
 .tabs button .li{background:transparent!important;stroke:currentColor!important}
 .tabs button.on .li{background:var(--me)!important}
@@ -133,7 +133,7 @@ h1,h2,h3,p,label,summary{color:inherit}
 .sheep{background:transparent!important;border:0!important;border-top:1px solid var(--k19)!important;border-bottom:1px solid var(--k19)!important;border-radius:0!important;box-shadow:none!important;padding:16px 0!important;margin:16px 0!important}
 .sheep b{font:400 26px/1.1 var(--disp)!important;letter-spacing:-.02em;display:block;margin:4px 0}
 .sheep small{font:600 11.6px Rubik!important;letter-spacing:0;text-transform:none;color:var(--mute)!important}
-.sheep>div:last-child{font:800 30px/1 PKR,Rubik,sans-serif!important;color:#e53122!important}
+.sheep>div:last-child{font:800 30px/1 PKR,Rubik,sans-serif!important;color:#721826!important}
 .tchips{gap:18px!important;border-bottom:1px solid var(--hair);margin-bottom:20px!important;overflow-x:auto}
 .tchips button{background:transparent!important;color:var(--mute)!important;border:0!important;border-radius:0!important;font:600 12.8px Rubik!important;letter-spacing:0;text-transform:none;padding:10px 0!important;border-bottom:2px solid transparent!important;min-height:0!important}
 .tchips button.on{background:transparent!important;color:var(--k19)!important;border-bottom-color:var(--k19)!important}
@@ -162,7 +162,7 @@ footer{background:transparent!important;color:var(--mute)!important;font:400 11p
 #tGrid button.tc{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;font:400 14px Rubik,sans-serif!important}
 #tGrid button.tc img{border-radius:4px!important;height:auto!important;aspect-ratio:1/1.55!important;object-fit:cover;object-position:top}
 .tchips{background:transparent!important}.tc .kn{padding:0!important;background:none!important}
-html{background:#fff0f4!important}body{background:var(--paper)!important}
+html{background:#faf7f2!important}body{background:var(--paper)!important}
 #rvRare .rvf{display:block;font:700 12.8px Rubik,sans-serif;letter-spacing:0;text-transform:none;margin-bottom:10px}
 .foilnote{max-width:340px;margin:16px auto 0!important;text-align:center;font:400 14px/1.5 Rubik,sans-serif;color:var(--k19)}
 .foilnote b{display:block;font:700 12.8px Rubik,sans-serif;letter-spacing:0;text-transform:none;margin-bottom:4px}
@@ -182,7 +182,7 @@ html{background:#fff0f4!important}body{background:var(--paper)!important}
 #f .tk19 input{outline:none!important;box-shadow:none!important}
 #f .tk19 input:focus{color:var(--k19)!important}
 #f .tk19 label:focus-within{background:linear-gradient(90deg,var(--me) 0 4px,transparent 4px)}
-.tk19{border:1.5px solid #141411!important;background:#fff!important}
+.tk19{border:1.5px solid #211d20!important;background:#fff!important}
 #f .tk19 input::-webkit-calendar-picker-indicator{opacity:.3!important;transform:scale(.8)}
 /* ---- v20 clean birthday field ---- */
 body.v20 #f .row>label:first-child{display:none!important}
@@ -192,7 +192,7 @@ body.v20 #nextHint{display:none!important}
 .bd19l{font:600 14px Rubik,sans-serif;letter-spacing:-.01em;margin:0 0 10px;color:var(--k19)}
 .bd19{display:grid;grid-template-columns:1.5fr 1fr 1.15fr;height:60px;background:#fff;border:1px solid #14141122;border-radius:16px;overflow:hidden}
 .bd19:focus-within{border-color:var(--k19)}
-#f .bd19 select{appearance:none;-webkit-appearance:none;background:transparent!important;border:0!important;border-left:1px solid #14141118!important;border-radius:0!important;height:100%!important;margin:0!important;padding:0 16px!important;font:500 17px Rubik,sans-serif!important;letter-spacing:-.01em!important;color:#a39e94!important;text-transform:none;outline:none;width:100%}
+#f .bd19 select{appearance:none;-webkit-appearance:none;background:transparent!important;border:0!important;border-left:1px solid #14141118!important;border-radius:0!important;height:100%!important;margin:0!important;padding:0 16px!important;font:500 17px Rubik,sans-serif!important;letter-spacing:-.01em!important;color:#5c5257!important;text-transform:none;outline:none;width:100%}
 #f .bd19 select:first-child{border-left:0!important}
 #f .bd19 select.set{color:var(--k19)!important}
 .bd19t{display:block;background:none!important;border:0!important;padding:14px 0 0!important;margin:0!important;font:500 14px Rubik,sans-serif!important;color:var(--k19)!important;min-height:0!important;box-shadow:none!important;border-radius:0!important;width:auto!important;text-align:left;cursor:pointer}
@@ -206,14 +206,14 @@ body.v20t #f details.more label{text-transform:none!important;letter-spacing:0!i
 #top h1.bias19{font-size:min(12.4vw,58px)!important;line-height:.98!important;letter-spacing:-.035em!important}
 #top h1.bias19 span+span{padding-left:0}
 #top h1.bias19 em{letter-spacing:-.03em}
-.priv19{font:400 12px/1.4 Rubik,sans-serif;color:#7a7f8c;text-align:center;margin:10px 0 0}
+.priv19{font:400 12px/1.4 Rubik,sans-serif;color:#5c5257;text-align:center;margin:10px 0 0}
 #top .lede{max-width:36ch!important}
 .bt19{display:flex;align-items:center;gap:6px;margin-top:6px}
-.bt19 select{flex:1;min-width:0;height:52px;border:1px solid #14141122;border-radius:14px;background:#fff;padding:0 12px;font:500 17px Rubik,sans-serif;color:var(--k19,#141411);-webkit-appearance:none;appearance:none;text-align:center}
+.bt19 select{flex:1;min-width:0;height:52px;border:1px solid #14141122;border-radius:14px;background:#fff;padding:0 12px;font:500 17px Rubik,sans-serif;color:var(--k19,#211d20);-webkit-appearance:none;appearance:none;text-align:center}
 .bt19 b{font:500 18px Rubik,sans-serif}
 .spk19{position:fixed;left:50%;top:46%;width:0;height:0;z-index:9999;pointer-events:none}
 .spk19 .ring{position:absolute;left:-60px;top:-60px;width:120px;height:120px;border-radius:50%;border:2px solid rgba(201,154,58,.7);box-shadow:0 0 40px rgba(255,236,170,.8);animation:rg19 .9s cubic-bezier(.2,.7,.2,1) forwards}
-.spk19 b{position:absolute;left:0;top:0;font-size:var(--s);line-height:1;color:#b58793;text-shadow:0 0 8px rgba(255,236,170,.9);opacity:0;animation:sp19 1.1s cubic-bezier(.2,.7,.2,1) var(--d) forwards}
+.spk19 b{position:absolute;left:0;top:0;font-size:var(--s);line-height:1;color:#5c5257;text-shadow:0 0 8px rgba(255,236,170,.9);opacity:0;animation:sp19 1.1s cubic-bezier(.2,.7,.2,1) var(--d) forwards}
 @keyframes rg19{0%{transform:scale(.3);opacity:1}100%{transform:scale(3.2);opacity:0}}
 @keyframes sp19{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}25%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1);opacity:0}}
 .burst{display:none!important}
@@ -235,11 +235,11 @@ body.v20t #f details.more label{text-transform:none!important;letter-spacing:0!i
 @keyframes tl19{0%,100%{transform:rotate(0) translateY(0)}50%{transform:rotate(-2.5deg) translateY(-2px)}}
 #tcard .pcn{display:none}
 .spk19{display:none!important}
-.tabs button.on .li{stroke:#791c25!important}
+.tabs button.on .li{stroke:#721826!important}
 /* v37 type: Fraunces display + readable sizes */
 /* Archivo (Omnibus-Type, SIL Open Font License 1.1), one heavy cut. There is no slanted one: the italic entries point to the same file so that no browser slants it by itself */
-@font-face{font-family:"Instr";src:url(fonts/arc-740.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Instr";font-style:italic;src:url(fonts/arc-740.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instr";src:url(fonts/arc-640.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instr";font-style:italic;src:url(fonts/arc-640.woff2) format("woff2");font-display:swap}
 p:not(.pc p),.box div:not(.pc *),details:not(.pc *) div{font-size:max(16px,1em)}
 p.note:not(.pc *),p.foilnote,#f p,#f small,form small{font-size:14px!important;line-height:1.5!important}
 small:not(.pc small){font-size:13.5px!important}
@@ -249,29 +249,32 @@ h3:not(.pc h3){font-size:13.5px!important;letter-spacing:0}
 summary:not(.pc *){font-size:13px!important}
 .pcm,.pcm b{font-size:12.5px!important}.foilnote b{font-size:12.5px!important}
 .bias19,.bias19 *{font-size:min(41px,10.4vw)!important;letter-spacing:-.025em!important;line-height:1.02!important}
-p.note:not(.pc *),.box p:not(.pc *),.sub{color:#5a514a!important}
+p.note:not(.pc *),.box p:not(.pc *),.sub{color:#5c5257!important}
 /* v38 wordmark, one primary color, shorter result */
-@font-face{font-family:"WM";src:url(fonts/arc-740.woff2) format("woff2");font-display:block}
-@font-face{font-family:"WM";font-style:italic;src:url(fonts/arc-740.woff2) format("woff2");font-display:block}
+@font-face{font-family:"WM";src:url(fonts/arc-640.woff2) format("woff2");font-display:block}
+@font-face{font-family:"WM";font-style:italic;src:url(fonts/arc-640.woff2) format("woff2");font-display:block}
 @font-face{font-family:"WM";src:url(fonts/gas-saju.woff2) format("woff2");unicode-range:U+AC00-D7A3;font-display:swap}
 @font-face{font-family:WL;src:url(fonts/arc-logo.woff2) format("woff2");font-display:block}
 nav .logo{font:400 19px/1 WL,sans-serif!important;letter-spacing:0!important;color:#fff!important}
 /* INYEON SEOUL lockup: the city sits under the name, both edges aligned (the letter spacing is measured from the font) */
 .mk{display:inline-block;font:400 1em/.84 WL,sans-serif!important;letter-spacing:0!important;color:inherit!important;margin:0!important;white-space:nowrap;text-align:left}
 .mk span{display:block;font:inherit!important;font-size:.46em!important;letter-spacing:0!important;color:var(--p-onl)!important;margin:.42em 0 0!important}
-.bias19,.bias19 *,h1:not(.pc *),h2:not(.pc *){color:#3e2723!important}
-#f button[type=submit],button.buy.hot,#fgo,#dpBtn{background:#3e2723!important;color:#fff!important;border-color:#3e2723!important}
+.bias19,.bias19 *,h1:not(.pc *),h2:not(.pc *){color:#211d20!important}
+#f button[type=submit],button.buy.hot,#fgo,#dpBtn{background:#211d20!important;color:#fff!important;border-color:#211d20!important}
 button.buy.hot *{color:#fff!important}
 #tcard+.ctas{margin:6px 0 14px!important;display:flex;gap:10px;justify-content:center}
 #tcard+.ctas button{flex:1;margin:0!important}
 .coll19c{max-height:84px;overflow:hidden;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent);cursor:pointer}
 .coll19c.open{max-height:none;-webkit-mask:none;mask:none}
 .dp19h{display:none!important}
-#out #card,#out #card.buy.hot{background:#3e2723!important;background-image:none!important;color:#fff!important;border-color:#3e2723!important;flex:1.45!important;white-space:nowrap;padding-left:12px!important;padding-right:12px!important}
+#out #card,#out #card.buy.hot{background:#211d20!important;background-image:none!important;color:#fff!important;border-color:#211d20!important;flex:1.45!important;white-space:nowrap;padding-left:12px!important;padding-right:12px!important}
 #out #copy{flex:1!important;white-space:nowrap}
 /* the card inside the flip scene (reveal.js) */
 #rev24 .pc19{max-width:none;margin:0;box-shadow:none}
 #rev24 .pc19 .sheen{display:none}
+/* the two letters are as clear as they were on the wall when the card turns over, then they step back behind the character */
+#rev24 .pc19 .gl{opacity:.7;opacity:calc(var(--gl,.44)*1.55)}
+#rev24.open .pc19 .gl{opacity:var(--gl,.44);transition:opacity 1.1s .5s ease-in-out}
 #rev24 .ch{animation:revRise 5s ease-in-out infinite}
 #rev24.open .ch{animation:revHello .9s .15s cubic-bezier(.3,1.6,.5,1),revRise 5s 1.2s ease-in-out infinite}
 #rev24 .eyes{transform-origin:0 var(--eyeline)}
@@ -280,22 +283,22 @@ button.buy.hot *{color:#fff!important}
 @keyframes revHello{0%{transform:translateY(0)}35%{transform:translateY(-5%) rotate(-3deg)}65%{transform:translateY(0) rotate(2deg)}100%{transform:none}}
 @keyframes revBlink{48%,56%{transform:scaleY(.09)}}
 /* v44 rarity guide */
-.rarbtn{display:table;margin:10px auto 0;background:none;border:0;border-bottom:1px solid #3e2723;padding:0 0 1px;font:600 14px Pretendard;color:#3e2723;cursor:pointer}
+.rarbtn{display:table;margin:10px auto 0;background:none;border:0;border-bottom:1px solid #211d20;padding:0 0 1px;font:600 14px Pretendard;color:#211d20;cursor:pointer}
 #rar19{position:fixed;inset:0;z-index:9999;background:rgba(30,20,18,.45);display:flex;align-items:flex-end;justify-content:center;animation:rarIn .25s ease}
 @keyframes rarIn{from{opacity:0}}
-#rar19 .sh{background:#fff0f4;width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px 20px 30px;color:#3e2723;animation:rarUp .32s cubic-bezier(.2,.8,.2,1)}
+#rar19 .sh{background:#faf7f2;width:100%;max-width:480px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:22px 20px 30px;color:#211d20;animation:rarUp .32s cubic-bezier(.2,.8,.2,1)}
 @keyframes rarUp{from{transform:translateY(40px)}}
 #rar19 h3{font:500 28px "Instr",serif!important;letter-spacing:-.01em!important;margin:0 0 4px;text-transform:none!important}
-#rar19 .sub{font-size:14.5px;color:#5a514a;margin:0 0 16px;line-height:1.45}
-#rar19 .row{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid #3e27231a}
+#rar19 .sub{font-size:14.5px;color:#5c5257;margin:0 0 16px;line-height:1.45}
+#rar19 .row{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid rgba(33,29,32,.1)}
 #rar19 .row .pc19{width:78px!important;flex:none;margin:0!important;transform:none!important;pointer-events:none}
 #rar19 .row .pc19 .sheen,#rar19 .row .pc19 .holo{animation:none!important}
 #rar19 .tx b{display:block;font:700 16px Pretendard}
-#rar19 .tx .od{font:600 13.5px Pretendard;letter-spacing:0;text-transform:none;color:#74414d;margin:2px 0 4px}
-#rar19 .tx p{margin:0;font-size:14px!important;line-height:1.4;color:#5a514a}
-#rar19 .row.me{background:#fff;border-radius:14px;padding:12px;margin:4px -12px;border-top-color:transparent;box-shadow:0 0 0 1.5px #3e2723}
-#rar19 .yt{display:inline-block;background:#3e2723;color:#fff;font:700 12.2px Pretendard;letter-spacing:0;padding:3px 7px;border-radius:99px;margin-left:6px;vertical-align:2px}
-#rar19 .x{float:right;background:none;border:0;font:400 26px Pretendard;color:#3e2723;cursor:pointer;line-height:1}
+#rar19 .tx .od{font:600 13.5px Pretendard;letter-spacing:0;text-transform:none;color:#5c5257;margin:2px 0 4px}
+#rar19 .tx p{margin:0;font-size:14px!important;line-height:1.4;color:#5c5257}
+#rar19 .row.me{background:#fff;border-radius:14px;padding:12px;margin:4px -12px;border-top-color:transparent;box-shadow:0 0 0 1.5px #211d20}
+#rar19 .yt{display:inline-block;background:#211d20;color:#fff;font:700 12.2px Pretendard;letter-spacing:0;padding:3px 7px;border-radius:99px;margin-left:6px;vertical-align:2px}
+#rar19 .x{float:right;background:none;border:0;font:400 26px Pretendard;color:#211d20;cursor:pointer;line-height:1}
 /* Full reading: out3/out4/out5 are moved inside #fullSlot (already inside a band), so drop the second band/wrap side padding.
    Otherwise the panels shrink to a narrow column on phones (80px in from each side). */
 #fullSlot>.band{padding-left:0!important;padding-right:0!important}
@@ -303,10 +306,9 @@ button.buy.hot *{color:#fff!important}
 /* Phones: fill the screen. Side gutter 40px -> 20px, grey panels run edge to edge with text inset 20px. */
 @media (max-width:600px){
  .wrap{padding-left:4px!important;padding-right:4px!important}
- #out2 .wrap{padding:16px!important}
  .band .box{margin-left:-20px!important;margin-right:-20px!important;padding-left:20px!important;padding-right:20px!important;border-radius:0!important}
 }
 /* v48 · birthday hint, month tags */
 .bd19l small{font:400 .82em Rubik,sans-serif;letter-spacing:0;text-transform:none;opacity:.7;margin-left:4px}
-.mtag{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:99px;background:#791c25;color:#fff;font:600 11px/1.6 Rubik,sans-serif}
+.mtag{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:99px;background:#721826;color:#fff;font:600 11px/1.6 Rubik,sans-serif}
 #monBtn{width:100%;margin-top:4px}

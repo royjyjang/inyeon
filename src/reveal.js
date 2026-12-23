@@ -2,36 +2,36 @@
   'use strict';
   const elements = ['Wood','Fire','Earth','Metal','Water'];
   const css=`
-  :host{display:block;--wall:var(--p-wall,#7d1528);--key:#ffb0c6;font:15px AP,Arial,sans-serif;color:#fff}
+  :host{display:block;--wall:#721826;--key:#f5b7ca;font:15px AP,Arial,sans-serif;color:#fff}
   *{box-sizing:border-box}button{color:inherit;background:none;border:0;cursor:pointer;font:inherit;min-height:44px;padding:0}
   button:focus-visible{outline:2px solid;outline-offset:3px;border-radius:6px}
   /* --c width of the card, --s width of one letter on the wall, --rt where the first row of letters begins, --f size of the words above them */
   .scene{--h:100vh;--c:min(68vw,370px,37.6vh);--f:min(8.6vw,42px,5.4vh);--rt:calc(66px + 1.88*var(--f) + 14px);--s:min(57.4vw,330px,calc((var(--h) - var(--rt) - 64px)/(var(--rows)*.796)));
-   isolation:isolate;position:relative;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh;min-height:410px;background:var(--wall) var(--p-wtile,none) 50% 0/240px 240px;padding:max(8px,env(safe-area-inset-top)) 20px max(14px,env(safe-area-inset-bottom))}
+   isolation:isolate;position:relative;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;height:100vh;height:100dvh;min-height:410px;background:var(--wall);padding:max(8px,env(safe-area-inset-top)) 20px max(14px,env(safe-area-inset-bottom))}
   @supports(height:1dvh){.scene{--h:100dvh;--c:min(68vw,370px,37.6dvh)}}
-  /* when the card turns, the dark wall gives way to a very pale tone of the character's own colour (--rp). The words and the button change to burgundy */
+  /* when the card turns, the dark wall gives way to a very pale tone of the character's own colour (--rp). The words change to ink, the button to burgundy */
   .lit{position:absolute;z-index:0;inset:0;background:var(--rp,#ffdfec);visibility:hidden;clip-path:polygon(0 100%,100% calc(100% + 30.6vw),100% calc(100% + 32vw),0 calc(100% + 32vw))}
-  .sun .lit{visibility:visible;clip-path:polygon(0 -32vw,100% -1.4vw,100% calc(100% + 32vw),0 calc(100% + 32vw));transition:clip-path .4s cubic-bezier(.45,.05,.3,1)}
+  .sun .lit{visibility:visible;clip-path:polygon(0 -32vw,100% -1.4vw,100% calc(100% + 32vw),0 calc(100% + 32vw));transition:clip-path .5s cubic-bezier(.45,.05,.3,1)}
   .leave .lit{clip-path:polygon(0 -32vw,100% -1.4vw,100% 0,0 -30vw);transition-duration:.24s}
-  .sun .logo,.sun .tools,.sun .message{color:#721826;transition:color .12s .2s}.sun .logo{--sb:#721826;--sf:#ffd3e2}.sun .mk span{color:#a3183f}.sun .shadow{background:rgba(60,6,20,.34)}
-  .sun.scene:not(.open) .primary{color:#721826}
+  .sun .logo,.sun .tools,.sun .message{color:#211d20;transition:color .12s .2s}.sun .logo{--sb:#721826;--sf:#f5b7ca}.sun .mk span{color:#721826}.sun .shadow{background:rgba(40,8,18,.26)}
+  .sun.scene:not(.open) .primary{color:#211d20}
   .row{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;width:min(100%,460px);margin:0 auto}
-  .logo{--sb:#ffb0c6;--sf:#4d0d18;display:flex;gap:9px;align-items:center;font:400 19px/1 WL,sans-serif;cursor:pointer;margin-left:-3px}.logo svg{width:38px;height:38px;flex:none}.mk{display:inline-block;font:400 1em/.84 WL,sans-serif;white-space:nowrap;text-align:left}.mk span{display:block;font-size:.46em;margin:.42em 0 0;color:var(--key)}
+  .logo{--sb:#f5b7ca;--sf:#4d0d18;display:flex;gap:9px;align-items:center;font:400 19px/1 WL,sans-serif;cursor:pointer;margin-left:-3px}.logo svg{width:38px;height:38px;flex:none}.mk{display:inline-block;font:400 1em/.84 WL,sans-serif;white-space:nowrap;text-align:left}.mk span{display:block;font-size:.46em;margin:.42em 0 0;color:var(--key)}
   .mini{font:700 13.5px/1 AP,Arial,sans-serif;letter-spacing:-.005em}.tools{display:flex;gap:16px}
   .stage{position:relative;z-index:3;display:grid;place-items:start center;padding-top:max(8px,2.4vh);perspective:1000px;touch-action:none;-webkit-user-select:none;user-select:none}
   .lift{position:relative}
   .card{width:var(--c);aspect-ratio:.69;position:relative;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform;cursor:grab}
-  .shadow{position:absolute;inset:0;border-radius:5.4%/3.73%;background:rgba(24,1,8,.55);filter:blur(calc(.05*var(--c)));transform:translate(var(--sx),var(--sy)) rotate(-3deg);--sx:calc(.03*var(--c));--sy:calc(.07*var(--c))}
+  .shadow{position:absolute;inset:0;border-radius:5.4%/3.73%;background:rgba(20,1,7,.4);filter:blur(calc(.05*var(--c)));transform:translate(var(--sx),var(--sy)) rotate(-3deg);--sx:0px;--sy:calc(.05*var(--c))}
   .face{position:absolute;inset:0;container-type:inline-size;border-radius:5.4%/3.73%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-  .back{transform:rotateY(180deg);background:#ffb0c6 var(--p-back,url(img/ui/back-i.webp)) 0 0/100% 100%}
+  .back{transform:rotateY(180deg);background:#f5b7ca var(--p-back,url(img/ui/back-i.webp)) 0 0/100% 100%}
   .sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,#fff0 30%,#fff5 46%,#fff9 50%,#fff5 54%,#fff0 70%);background-size:320% 100%;background-repeat:no-repeat}
   .dim{position:absolute;inset:0;pointer-events:none;background:#4d0d18;opacity:0}
   .message{position:absolute;left:max(4px,calc(50vw - 246px));bottom:calc(.024*var(--h));font:400 min(11.6vw,6.7vh,60px)/.9 WM,AP,sans-serif;letter-spacing:-.012em;text-align:left;pointer-events:none;opacity:0;transform:translateY(14px)}
   .message.on{opacity:1;transform:none;transition:opacity .3s,transform .5s cubic-bezier(.2,1.5,.4,1)}
-  .message.say{right:max(4px,calc(50vw - 246px));font-size:min(7.1vw,4.2vh,36px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}.message.say b{display:block;font:600 min(15.5px,4.1vw)/1.2 AP,Arial,sans-serif;letter-spacing:-.003em;margin:0 0 7px;color:#a3183f}.message.say span{display:block}
+  .message.say{right:max(4px,calc(50vw - 246px));font-size:min(7.1vw,4.2vh,36px);line-height:1.05;letter-spacing:-.03em;text-wrap:balance}.message.say b{display:block;font:600 min(15.5px,4.1vw)/1.2 AP,Arial,sans-serif;letter-spacing:-.003em;margin:0 0 7px;color:#721826}.message.say span{display:block}
   .message.hint{font:700 15px/1.2 AP,Arial,sans-serif;letter-spacing:0}
-  .primary{position:relative;isolation:isolate;width:100%;height:58px;color:var(--p-btnt,#4d0d18);font:600 min(18.5px,5vw)/1 AP,Arial,sans-serif;letter-spacing:-.01em}
-  .primary:before{content:'';position:absolute;inset:-4px -12px -13px -5px;z-index:-1;border:1px solid transparent;padding:4px 12px 13px 5px;border-radius:37px;background:var(--p-btnc,#ffb0c6) content-box content-box;border-image:var(--p-btn,url(img/ui/btn-w.webp)) 96 141 129 120 fill/32px 47px 43px 40px stretch}
+  .primary{position:relative;isolation:isolate;width:100%;height:58px;color:#faf7f2;font:600 min(18.5px,5vw)/1 AP,Arial,sans-serif;letter-spacing:-.01em}
+  .primary:before{content:'';position:absolute;inset:0;z-index:-1;border-radius:16px;background:#721826}
   .primary:active{transform:translateY(1.5px) scale(.994)}
   /* the wall: a row for everything that was typed. The number stands there for a moment, then two sheets are pasted over it, one letter each. The day is you: its sheets turn pink and stay in the sun, the others fall into the shadow, and the card comes out of the two */
   .room{position:absolute;inset:0;z-index:1;pointer-events:none}
@@ -41,14 +41,14 @@
   .wall{position:absolute;left:calc(50vw - .78*var(--s) + 9px);top:var(--rt);width:calc(1.559*var(--s))}
   .rw{position:absolute;left:0;width:100%;top:calc(var(--n)*.796*var(--s));height:calc(.778*var(--s))}
   .L{position:absolute;left:calc(var(--j)*.796*var(--s));top:calc(.004*var(--s));width:calc(.764*var(--s));height:calc(.764*var(--s));transform:rotate(calc((var(--j)*2 - 1)*(.5deg + var(--n)*.2deg)))}
-  .L i{position:absolute;inset:0;display:grid;place-items:center;font:400 calc(.6*var(--s))/1 'Inyeon Hangul',AP,sans-serif;font-style:normal;color:#721826;background:#fff;box-shadow:.7px 1.2px 0 #d9c3c8,calc(.014*var(--s)) calc(.021*var(--s)) 1px rgba(24,1,8,.62);transition:background .16s,color .16s;animation:paste .34s both;animation-delay:calc(var(--n)*.3s + var(--j)*.1s + .62s)}
+  .L i{position:absolute;inset:0;display:grid;place-items:center;font:400 calc(.6*var(--s))/1 'Inyeon Hangul',AP,sans-serif;font-style:normal;color:#721826;background:#fff;border-radius:calc(.075*var(--s));box-shadow:0 calc(.02*var(--s)) calc(.05*var(--s)) rgba(20,1,7,.3);transition:background .16s,color .16s;animation:paste .34s both;animation-delay:calc(var(--n)*.3s + var(--j)*.1s + .62s)}
   @keyframes paste{0%{opacity:0;transform:translate(-6%,-9%) scale(1.34) rotate(-5deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}10%{opacity:1}56%{opacity:1;transform:scale(.982);animation-timing-function:ease-out}100%{opacity:1;transform:none}}
   @keyframes pop{0%{opacity:0;transform:scale(.8)}60%{opacity:1}100%{opacity:1;transform:none}}
   .n{position:absolute;left:50%;top:50%;font:400 calc(var(--z)*var(--s))/1 WM,AP,sans-serif;font-style:normal;letter-spacing:-.02em;white-space:nowrap;animation:num .5s linear both;animation-delay:calc(var(--n)*.3s + .24s)}
   @keyframes num{0%{opacity:0;transform:translate(-50%,-50%) scale(.72)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}30%,76%{opacity:1;transform:translate(-50%,-50%)}88%,100%{opacity:0;transform:translate(-50%,-50%)}}
   .k{position:absolute;left:-13px;top:50%;font:400 min(16px,4.1vw)/1 WM,AP,sans-serif;font-style:normal;white-space:nowrap;transform:translate(-50%,-50%) rotate(-90deg);animation:key .3s both;animation-delay:calc(var(--n)*.3s + .92s)}@keyframes key{from{opacity:0}}
   .pick .rw:not(.day) .L i{color:#28080f;background:#602e39;box-shadow:none;transition:background .32s,color .32s}.pick .rw:not(.day) .k{opacity:.4;animation:none}
-  .pick .day .L i{color:#4d0d18;background:#ffb0c6;box-shadow:.7px 1.2px 0 #d98aa1,calc(.03*var(--s)) calc(.046*var(--s)) 1.3px rgba(24,1,8,.62);animation:bump .42s cubic-bezier(.3,.7,.3,1) both;animation-delay:calc(var(--j)*.05s)}.pick .day .k{color:var(--key);animation:none}
+  .pick .day .L i{color:#4d0d18;background:#f5b7ca;box-shadow:0 calc(.035*var(--s)) calc(.08*var(--s)) rgba(20,1,7,.36);animation:bump .42s cubic-bezier(.3,.7,.3,1) both;animation-delay:calc(var(--j)*.05s)}.pick .day .k{color:var(--key);animation:none}
   @keyframes bump{0%{transform:none}40%{transform:scale(1.05) rotate(-1deg)}100%{transform:translate(-1.4%,-2.1%)}}
   .go .rw:not(.day) .L,.go .rw:not(.day) .k{opacity:0;transition:opacity .24s}.go .rw.rw .k.k{opacity:0;transition:opacity .16s}
   .go .day .L{opacity:0;transform:translateX(calc((.5 - var(--j))*.796*var(--s))) scale(.86) rotate(-3deg);transition:transform .24s cubic-bezier(.5,0,.8,.5),opacity .1s .15s}
@@ -160,20 +160,21 @@
       const scene=root.querySelector('.scene'),stage=root.querySelector('.stage'),card=root.querySelector('.card'),
         front=root.querySelector('.front'),back=root.querySelector('.back'),shadow=root.querySelector('.shadow'),lift=root.querySelector('.lift'),
         fs=front.querySelector('.sheen'),bs=back.querySelector('.sheen'),fd=front.querySelector('.dim'),bd=back.querySelector('.dim'),msg=root.querySelector('.message');
-      const st=S={ang:180,vel:0,target:180,rx:0,ry:0,trx:0,try:0,opened:false,settled:false,born:reduced,drag:null};
+      const st=S={ang:180,vel:0,target:180,rx:0,ry:0,trx:0,try:0,k:72,d:11.5,opened:false,settled:false,born:reduced,drag:null};
       const my=++loop;let last=performance.now();
       const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), wrap=d=>((d%360)+540)%360-180;
       function loosen(){if(scene.classList.contains('loose'))return;scene.classList.add('loose');msg.classList.remove('on');msg.style.opacity=0;cue(3200,.5,.035,true)}
-      function open(to,delay){st.opened=true;loosen();later(delay,()=>{st.opened=true;st.target=to;scene.classList.add('sun');cue(1250,.35,.05,true)})}
+      // it turns once all the way round before it shows its face
+      function open(to,delay){st.opened=true;loosen();later(delay,()=>{st.opened=true;if(!to&&st.ang>90){st.ang+=360;st.k=40;st.d=9.6}st.target=to;scene.classList.add('sun');cue(1250,.35,.05,true)})}
       function frame(now){
         if(my!==loop)return;
         const dt=Math.min(.032,Math.max(.001,(now-last)/1000));last=now;
         if(!(st.drag&&st.drag.moved&&!st.settled)){
-          st.vel+=(72*(st.target-st.ang)-11.5*st.vel)*dt;st.ang+=st.vel*dt;
+          st.vel+=(st.k*(st.target-st.ang)-st.d*st.vel)*dt;st.ang+=st.vel*dt;
         }
         if(st.opened&&!st.settled&&!st.drag&&Math.abs(st.ang-st.target)<.7&&Math.abs(st.vel)<5){
           if(st.target===180){st.opened=false}
-          else{st.settled=true;st.ang=st.target=0;st.vel=0;[138.59,349.23,415.3,523.25,622.25].forEach((f,i)=>later(i*45,()=>cue(f,i?2:2.6,i?.045:.08))); // D flat major nine, the chord the film opens on
+          else{st.settled=true;st.ang=st.target=0;st.vel=0;st.k=72;st.d=11.5;[138.59,349.23,415.3,523.25,622.25].forEach((f,i)=>later(i*45,()=>cue(f,i?2:2.6,i?.045:.08))); // D flat major nine, the chord the film opens on
             if(options.haptic&&navigator.vibrate){try{(window.__rawVibrate||navigator.vibrate.bind(navigator))(14)}catch(e){}}
             finish(false)}
         }
@@ -191,7 +192,7 @@
       }
       // the card comes out between the two letters. A tap before that brings it out at once
       function birth(){if(st.born)return;st.born=true;scene.classList.add('pick');lift.getBoundingClientRect();scene.classList.add('go','born');scene.classList.remove('saju');
-        cue(174.61,1.8,.05);cue(900,.4,.03,true);later(620,()=>{if(!st.opened)msg.classList.add('on')});later(760,()=>{if(!st.opened&&!st.drag)open(0,160)})}
+        cue(174.61,1.8,.05);cue(900,.4,.03,true);later(620,()=>{if(!st.opened)msg.classList.add('on')});later(660,()=>{if(!st.opened&&!st.drag)open(0,120)})}
       stage.onpointerdown=e=>{if(e.target.closest('button'))return;if(!st.born){birth();return}const b=card.getBoundingClientRect();
         st.drag={x:e.clientX,y:e.clientY,a0:st.ang,moved:false,px:e.clientX,pt:performance.now(),cx:b.left+b.width/2,cy:b.top+b.height/2,w:b.width,h:b.height};
         try{stage.setPointerCapture(e.pointerId)}catch(_){}

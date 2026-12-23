@@ -30,7 +30,7 @@ function setMe(ds){document.documentElement.style.setProperty("--me",(__TONE[ds]
 window.__PALE=function(ds,k){var h=(__TONE[ds]||__TONE[0])[0];return "rgb("+[1,3,5].map(function(i){return Math.round(255-(255-parseInt(h.substr(i,2),16))*(k||.33))}).join(",")+")"};
 (function(){var H=document.documentElement.style,M=document.querySelector('meta[name="theme-color"]'),was=-1;
  window.__TINT=function(){var r=document.body.classList.contains("has")&&window.__R,ds=r?r.ds:-1;if(ds===was)return;was=ds;
-  if(r){H.setProperty("--pale",__PALE(ds));H.setProperty("--sheet",__PALE(ds,.1))}else{H.removeProperty("--pale");H.removeProperty("--sheet")}if(M)M.content=r?__PALE(ds):"#7d1528"};
+  if(r){H.setProperty("--pale",__PALE(ds));H.setProperty("--sheet",__PALE(ds,.1));H.setProperty("--p-bg",__PALE(ds))}else["--pale","--sheet","--p-bg"].forEach(function(k){H.removeProperty(k)});if(M)M.content=r?__PALE(ds):"#721826"};
  new MutationObserver(__TINT).observe(document.body,{attributes:true,attributeFilter:["class"]});document.addEventListener("saju",__TINT)})();
 function ready(fn){document.readyState!="loading"?fn():document.addEventListener("DOMContentLoaded",fn)}
 ready(function(){

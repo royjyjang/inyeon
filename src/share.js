@@ -1,5 +1,5 @@
 (function(){
-var INK="#4d0d18",MAIN="#721826";
+var INK="#4d0d18",MAIN="#211d20",WINE="#721826";
 // a CSS gradient list as canvas gradients, so that the picture and the card on the page share one description (--film in card.css)
 function split(t){var o=[],d=0,c="";Array.from(t).forEach(function(k){if(k==="(")d++;if(k===")")d--;if(k===","&&!d){o.push(c.trim());c=""}else c+=k});if(c.trim())o.push(c.trim());return o}
 function film(x,css,w,h){return split(css).map(function(g){var a=split(g.slice(g.indexOf("(")+1,g.lastIndexOf(")"))),r=parseFloat(a[0])*Math.PI/180,dx=Math.sin(r),dy=-Math.cos(r),l=(Math.abs(w*dx)+Math.abs(h*dy))/2,q=x.createLinearGradient(w/2-dx*l,h/2-dy*l,w/2+dx*l,h/2+dy*l);
@@ -10,18 +10,19 @@ function base(x,y,size,lh){var m=x.measureText("Hg"),a=m.fontBoundingBoxAscent||
 function halves(x,t,one){var w=t.split(" "),o=[t],m=x.measureText(t).width;if(w.length<2||one&&m<one*.62)return o;
  for(var i=1;i<w.length;i++){var p=[w.slice(0,i).join(" "),w.slice(i).join(" ")],q=Math.max(x.measureText(p[0]).width,x.measureText(p[1]).width);if(one&&q<one&&/[.,?]$/.test(p[0]))q*=.6;if(q<m){m=q;o=p}}return o}
 function pic(u){return new Promise(function(ok){var i=new Image();i.onload=function(){ok(i)};i.onerror=function(){ok(null)};i.src=u})}
-function seal(x,px,py,k){var d=document.querySelector("#seal path");x.save();x.translate(px,py);x.scale(k,k);x.fillStyle="#721826";x.beginPath();x.roundRect(3,3,94,94,29);x.fill();if(d){x.fillStyle="#ffd3e2";x.fill(new Path2D(d.getAttribute("d")))}x.restore()}
+function seal(x,px,py,k){var d=document.querySelector("#seal path");x.save();x.translate(px,py);x.scale(k,k);x.fillStyle=WINE;x.beginPath();x.roundRect(3,3,94,94,29);x.fill();if(d){x.fillStyle="#f5b7ca";x.fill(new Path2D(d.getAttribute("d")))}x.restore()}
 // the card on the page, drawn W pixels wide with its upper left corner at 0,0
 async function card(x,r,el,W){
  var t=document.createElement("div");t.style.cssText="position:fixed;left:-999px;top:0;width:100px;visibility:hidden";t.innerHTML=__PC(r,el);document.body.appendChild(t);
- var c=t.firstElementChild,cs=getComputedStyle(c),col=cs.getPropertyValue("--c").trim(),fl=cs.getPropertyValue("--film").trim(),txt=function(q){var e=c.querySelector(q);return e?e.textContent.trim():""};
+ var c=t.firstElementChild,cs=getComputedStyle(c),col=cs.getPropertyValue("--c").trim(),fl=cs.getPropertyValue("--film").trim(),gl=cs.getPropertyValue("--gl").trim()||".44",ink=cs.getPropertyValue("--ink").trim(),txt=function(q){var e=c.querySelector(q);return e?e.textContent.trim():""};
  var two=Array.from(c.querySelectorAll(".gl b")).map(function(b){return b.textContent}),last=txt(".nm em"),first=txt(".nm").slice(0,-last.length).trim(),kr=txt(".kr"),rare=c.querySelector(".ftag"),tag=txt(".ftag");rare&&rare.remove();var no=txt(".serial"),lines=tag?[no,tag]:[no];t.remove();
  var u=W/100,H=W/.69,R=W*.054;
- x.save();x.shadowColor="rgba(60,6,20,.30)";x.shadowBlur=70;x.shadowOffsetX=10;x.shadowOffsetY=34;x.fillStyle=col;x.beginPath();x.roundRect(0,0,W,H,R);x.fill();x.shadowColor="rgba(60,6,20,.22)";x.shadowBlur=14;x.shadowOffsetX=2;x.shadowOffsetY=7;x.fill();x.restore();
+ x.save();x.shadowColor="rgba(40,8,18,.26)";x.shadowBlur=56;x.shadowOffsetY=26;x.fillStyle=col;x.beginPath();x.roundRect(0,0,W,H,R);x.fill();x.restore();
  x.save();x.beginPath();x.roundRect(0,0,W,H,R);x.clip();x.fillStyle=col;x.fillRect(0,0,W,H);
  if(fl)film(x,fl,W,H).forEach(function(g){x.fillStyle=g;x.fillRect(0,0,W,H)});
- // the two letters of the day
- x.textBaseline="alphabetic";x.fillStyle="rgba(255,255,255,.68)";x.font="400 "+57*u+"px 'Inyeon Hangul', sans-serif";var gy=base(x,43*u,57*u,.86);x.textAlign="left";x.fillText(two[0],-u,gy);x.textAlign="right";x.fillText(two[1],W+u,gy);x.textAlign="left";
+ // the two letters of the day: white and faint, on a rare card stamped in its foil
+ x.textBaseline="alphabetic";x.textAlign="left";x.font="400 "+57*u+"px 'Inyeon Hangul', sans-serif";
+ two.forEach(function(t,i){var w=x.measureText(t).width;x.save();x.translate(i?W+u-w:-u,43*u);x.globalAlpha=+gl;x.fillStyle=ink?film(x,ink,w,49.02*u)[0]:"#fff";x.fillText(t,0,base(x,0,57*u,.86));x.restore()});
  // the character. wider viewBox than the page's: an <img> clips at it, and ears and horns reach past the original
  var k=W/320,cy=H+13*u-300*k,sv=(window.__CHARF?__CHARF(r.ds,r.P.day[1],false):"").replace('width="100%" height="100%"','width="1200" height="1140"').replace('viewBox="-160 -175 320 300"','viewBox="-200 -235 400 380"'),im=await pic("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(sv));
  if(im)x.drawImage(im,-40*k,cy-60*k,400*k,380*k);
@@ -43,10 +44,8 @@ async function draw(r){var el=window.__H.sEl(r.ds);
  var W=578,H=W/.69;x.save();x.translate(540,704+H/2);x.rotate(-3*Math.PI/180);x.translate(-W/2,-H/2);await card(x,r,el,W);x.restore();
  // where to find yours
  x.textAlign="center";
- var b=await pic("img/ui/btn.webp"),bx=X,by=1589,bw=1080-2*X,bh=91;
- if(b){var f=bh/182,Lw=120*f,Rw=141*f,x0=bx-14*f,y0=by-11*f,w=bw+48*f,h=231*f;x.drawImage(b,0,0,120,231,x0,y0,Lw,h);x.drawImage(b,120,0,828,231,x0+Lw-.5,y0,w-Lw-Rw+1,h);x.drawImage(b,948,0,141,231,x0+w-Rw,y0,Rw,h)}
- else{x.fillStyle="#8c0f2c";x.beginPath();x.roundRect(bx,by,bw,bh,38);x.fill()}
- x.fillStyle="#fff";x.font="600 38px AP, sans-serif";x.fillText("Find yours at inyeonseoul.com",540,by+59);x.letterSpacing="0px";
+ var by=1589,bh=91;x.fillStyle=WINE;x.beginPath();x.roundRect(X,by,1080-2*X,bh,28);x.fill();
+ x.fillStyle="#faf7f2";x.font="600 38px AP, sans-serif";x.fillText("Find yours at inyeonseoul.com",540,by+59);x.letterSpacing="0px";
  return c}
 window.__SHARE19=draw;
 /* the finished picture gets a screen of its own: nothing lies over it, the whole of it is in sight, and what to do with it stands right below */
