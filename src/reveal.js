@@ -12,6 +12,13 @@
   /* the shadow of a roof falls across the top of the wall. It slides up a little when the card is there: the sun has moved on to it */
   .scene:before{content:'';position:absolute;z-index:0;left:-20%;width:140%;top:-60vmax;height:60vmax;background:rgba(20,1,7,.56);box-shadow:0 0 2px rgba(20,1,7,.56);transform-origin:50% 100%;transform:translateY(calc(70px + 21vw)) rotate(17deg);transition:transform 1.1s cubic-bezier(.4,0,.2,1)}
   .go:before{transform:translateY(calc(34px + 21vw)) rotate(17deg)}
+  /* when the card turns, the sun reaches the whole wall and it is pink: the light comes up from below, along the line of the roof. The words and the button change to burgundy */
+  .lit{position:absolute;z-index:0;inset:0;overflow:hidden;background:var(--p-btnc,#ffb0c6) var(--p-lit,url(img/ui/paint-p.webp)) 50% 0/240px 240px;visibility:hidden;clip-path:polygon(0 100%,100% calc(100% + 30.6vw),100% calc(100% + 32vw),0 calc(100% + 32vw))}
+  .lit:after{content:'';position:absolute;left:-20%;width:140%;top:-60vmax;height:60vmax;background:rgba(190,30,84,.26);box-shadow:0 0 2px rgba(190,30,84,.26);transform-origin:50% 100%;transform:translateY(-31vw) rotate(17deg)}
+  .sun .lit{visibility:visible;clip-path:polygon(0 -32vw,100% -1.4vw,100% calc(100% + 32vw),0 calc(100% + 32vw));transition:clip-path .4s cubic-bezier(.45,.05,.3,1)}.sun .lit:after{transform:translateY(calc(34px + 21vw)) rotate(17deg);transition:transform .7s cubic-bezier(.2,.8,.3,1) .34s}
+  .leave .lit{clip-path:polygon(0 -32vw,100% -1.4vw,100% 0,0 -30vw);transition-duration:.24s}
+  .sun .logo,.sun .tools,.sun .message{color:#721826;transition:color .12s .2s}.sun .mk span{color:#a61b45}.sun .shadow{background:rgba(150,20,62,.46)}
+  .sun .primary{--p-btn:url(img/ui/btn.webp);--p-btnc:#8c0f2c;--p-btnt:#fff0f4}.sun.scene:not(.open) .primary{color:#721826}
   .row{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;width:min(100%,460px);margin:0 auto}
   .logo{display:flex;gap:9px;align-items:center;font:400 19px/1 WL,sans-serif;cursor:pointer;margin-left:-3px}.logo svg{width:38px;height:38px;flex:none}.mk{display:inline-block;font:400 1em/.84 WL,sans-serif;white-space:nowrap;text-align:left}.mk span{display:block;font-size:.46em;margin:.42em 0 0;color:var(--key)}
   .mini{font:700 13.5px/1 AP,Arial,sans-serif;letter-spacing:-.005em}.tools{display:flex;gap:16px}
@@ -114,7 +121,7 @@
     function finish(skip){
       const scene=root.querySelector('.scene');if(!scene)return;
       if(skip){scene.classList.add('still','loose','pick','go');scene.classList.remove('saju','born');if(S){S.ang=S.target=0;S.vel=0;S.opened=S.settled=S.born=true}}
-      scene.classList.add('open');host.classList.add('open'); // the sticker of a rare card lands on it now (card.css)
+      scene.classList.add('open','sun');host.classList.add('open'); // the sticker of a rare card lands on it now (card.css)
       if(info&&!skip)later(330,()=>{cue(196,.16,.09);cue(2400,.05,.05,true)});
       const m=root.querySelector('.message');m.classList.remove('hint','on');m.style.opacity='';m.innerHTML='There <br>you are.';
       requestAnimationFrame(()=>m.classList.add('on'));
@@ -130,7 +137,7 @@
       cancel();
       host.classList.remove('open');
       root.innerHTML=`<style>${css}</style><section class="scene wait${reduced?'':' saju'}" style="--rows:${keys.length}">
-      <div class="room" aria-hidden="true"><div class="cap"><span>Your birthday,<br>the Korean way</span><span>This one<br>is <em>you</em></span></div><div class="wall">${rows.join('')}</div></div>
+      <div class="lit" aria-hidden="true"></div><div class="room" aria-hidden="true"><div class="cap"><span>Your birthday,<br>the Korean way</span><span>This one<br>is <em>you</em></span></div><div class="wall">${rows.join('')}</div></div>
       <div class="row"><div class="logo">${window.__SEAL||""}<span class="mk">INYEON <span>SEOUL</span></span></div><div class="tools"><button class="mini replay">Replay</button><button class="mini sound"></button></div></div>
       <div class="stage"><div class="lift"><div class="shadow"></div><div class="card">
       <div class="face back"><i class="sheen"></i><i class="dim"></i></div>
@@ -158,7 +165,7 @@
       const my=++loop;let last=performance.now();
       const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), wrap=d=>((d%360)+540)%360-180;
       function loosen(){if(scene.classList.contains('loose'))return;scene.classList.add('loose');msg.classList.remove('on');msg.style.opacity=0;cue(3200,.5,.035,true)}
-      function open(to,delay){st.opened=true;loosen();later(delay,()=>{st.opened=true;st.target=to;cue(1250,.35,.05,true)})}
+      function open(to,delay){st.opened=true;loosen();later(delay,()=>{st.opened=true;st.target=to;scene.classList.add('sun');cue(1250,.35,.05,true)})}
       function frame(now){
         if(my!==loop)return;
         const dt=Math.min(.032,Math.max(.001,(now-last)/1000));last=now;
