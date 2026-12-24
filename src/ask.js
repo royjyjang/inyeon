@@ -118,7 +118,7 @@ function form(){S.gd=S.gd||gdNow();const r=window.__R,L=lib().filter(x=>String(x
 /* a question that does not say what it is about: one tap tells us, before anything is read or priced. Health and safety end here */
 const TOP=[["love","Love"],["work","Work or school"],["money","Money"],["home","Home or moving"],["people","Family or friends"],["body","Health or safety, mine or someone else’s"],["else","Something else"]];
 function about(go){shell(`<div class="abt"><div class="lab">Your question</div><h1>What is this <i>about?</i></h1><p class="lede">“${esc(S.q)}”</p>
- <div class="q"><div class="chips" data-k="top">${TOP.map(([k,t])=>`<button type="button" data-v="${k}">${t}</button>`).join("")}</div></div><p class="fine">One tap, and we read the right part of your chart<br>Korean saju for reflection and fun</p></div>`);
+ <div class="q"><div class="chips" data-k="top">${TOP.map(([k,t])=>`<button type="button" data-v="${k}">${t}</button>`).join("")}</div></div><p class="fine">One tap, and we read the right part of your chart<br>Korean saju for reflection and fun</p><p class="fine help1">Hurting, or not safe? That matters more than a chart. <a href="https://findahelpline.com" target="_blank" rel="noopener"><b>findahelpline.com</b></a> lists free lines near you</p></div>`);
  root.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>b.dataset.v==="body"?stop("stop"):go())}
 /* questions a chart must not answer */
 function stop(g){
