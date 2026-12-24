@@ -91,7 +91,7 @@ body.v20 footer.band>.wrap{max-width:1000px!important;margin:40px auto 0!importa
 #ask .rest{padding-top:30px}#ask .rest #askRec{display:grid;grid-template-columns:repeat(3,1fr);gap:0 30px}#ask .rest>.rec{margin-top:26px!important}
 #ask .rest>#askShare,#ask .rest>.more2{display:block;width:100%;max-width:460px;margin-left:auto!important;margin-right:auto!important}
 @media(min-height:620px){#ask .side>.price{position:sticky;top:84px}#ask .sticky{display:none!important}}
-#ask .care{max-width:640px}#ask .care .go{max-width:420px}
+#ask :is(.care,.abt){max-width:640px}#ask .abt .fine{text-align:left}#ask .care .go{max-width:420px}
 /* ---- sheets that slide in: in the middle ---- */
 #ps19,#dn19,#rar19,#ws20{align-items:center!important}:is(#ps19 .in,#dn19 .in,#rar19 .sh,#ws20 .in){border-radius:22px!important}
 }

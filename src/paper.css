@@ -345,7 +345,7 @@ body.v20 footer.band>.wrap{margin:26px 24px 0!important;padding:0 0 96px!importa
 @keyframes ppLay{0%{opacity:0;transform:translateY(-26px) rotate(8deg) scale(1.12)}22%{opacity:1}45%,100%{opacity:1;transform:rotate(var(--r))}}
 /* the reading: one long sheet */
 #ask .sheet{position:relative;isolation:isolate;margin:6px -8px 0;padding:26px 22px 34px}#ask .sheet::before{border-radius:20px}
-#ask .care{padding:18px 0}
+#ask :is(.care,.abt){padding:18px 0}#ask .care a{white-space:nowrap}
 #ask .care p,#ask .care a{color:var(--p-ink)}
 #ask .ahero{padding:0 0 18px}
 #ask .ahero h1{font-size:32px!important}

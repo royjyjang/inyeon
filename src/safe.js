@@ -2,7 +2,7 @@
    1. __BOX: what a visitor types stays in this tab and is gone when the tab closes. It is kept on the phone only if they ask for it,
       or for one day while they pay, or because they opened a paid reading. */
 window.__BOX=(function(){
-var MINE=["saju-in","inyeon-gd","inyeon-city","inyeon-readings","inyeon-unlocked","inyeon-pending","inyeon-chat","inyeon-coll","inyeon-wait"];
+var MINE=["saju-in","inyeon-gd","inyeon-city","inyeon-readings","inyeon-unlocked","inyeon-pending","inyeon-chat","inyeon-coll","inyeon-wait","inyeon-codes","inyeon-credits"];
 var KEEP="inyeon-keep",HOLD="inyeon-hold",DAY=864e5,mem={};
 function store(n){try{var s=window[n];s.setItem("inyeon-t","1");s.removeItem("inyeon-t");return s}catch(e){return null}}
 var phone=store("localStorage"),tab=store("sessionStorage");

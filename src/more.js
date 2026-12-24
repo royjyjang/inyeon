@@ -7,7 +7,7 @@ const SEAT=["your birth year, where family sits","your birth month, where work s
 const act=t=>({h:`<p class="do"><b>Do this</b> ${t}</p>`});
 const mon=(m,n)=>{const d=new Date(Date.UTC(m.y,m.mi+n,1));return MONL[d.getUTCMonth()]+(d.getUTCFullYear()===2027?"":" "+d.getUTCFullYear())};
 /* "from October", or "now" when that month has already started */
-const from=(m,n)=>new Date(Date.UTC(m.y,m.mi-n,1))<=new Date()?"Now":mon(m,-n);
+const from=(m,n)=>Date.UTC(m.y,m.mi-n,1)<=(window.__AT||Date.now())?"Now":mon(m,-n);
 const ranked=(x,K,gs)=>{const e=gs.map(x.el),v=m=>(e.includes(K.sEl(m.s))?2:0)+(e.includes(K.bEl(m.b))?1:0);return x.LV.filter(m=>m!==x.hard&&v(m)>0).sort((a,b)=>v(b)-v(a)||a.k-b.k)};
 const spots=(x,K,g)=>{let n=0;const L=[];[x.P.year,x.P.month,x.P.day,x.P.hour].forEach((z,i)=>{if(!z)return;const a=i!==2&&K.grpOf(x.me,K.sEl(z[0]))===g,b=K.grpOf(x.me,K.bEl(z[1]))===g;n+=a+b;if(a||b)L.push("in "+SEAT[i])});
  return {n,at:L.length<2?L.join(""):L.slice(0,-1).join("; ")+(L.length>2?"; and ":", and ")+L[L.length-1]}};

@@ -19,7 +19,8 @@ const WORK=[["student","Student"],["job","Working a job"],["own","Building my ow
 const EXQ=["Will we get back together?","Should I quit my job this year?","When will I meet my person?","Is 2027 my year for money?"];
 const LIB="inyeon-readings";
 const lib=()=>{try{return JSON.parse(__BOX.get(LIB)||"[]")}catch(e){return[]}};
-const saveLib=x=>{try{const L=lib().filter(r=>r.id!==x.id);L.unshift(x);__BOX.set(LIB,JSON.stringify(L.slice(0,10)))}catch(e){}};
+/* the last ten questions, and every reading that was paid for */
+const saveLib=x=>{try{const L=lib().filter(r=>r.id!==x.id);L.unshift(x);__BOX.set(LIB,JSON.stringify(L.filter((r,i)=>i<10||isOpen(r.id))))}catch(e){}};
 /* who asks: saju reads love and the 10-year cycles differently for women and men, so nobody gets a reading on a guess. null = not told yet */
 const GD=[["f","Woman"],["m","Man"],["x","Rather not say"]],gdNow=()=>{const g=$("gd")?$("gd").value:"x";if(g!=="x")return g;try{return __BOX.get("inyeon-gd")}catch(e){return null}};
 let S={love:null,work:null,q:"",name:"",tb:""},root;
@@ -62,8 +63,12 @@ async function redeem(c){let key=c.trim().toUpperCase().replace(/\s+/g,""),h="";
 /* the reading someone went to pay for. TikTok, Instagram and others open links in their own small browser, where a new tab often does nothing: there we pay in the same tab */
 const INAPP=/Instagram|FBAN|FBAV|musical_ly|Bytedance|TikTok|Snapchat|KAKAOTALK|Line\/|Barcelona/i.test(navigator.userAgent),PEND="inyeon-pending";
 const pend=()=>{try{const v=JSON.parse(__BOX.get(PEND)||"null"),r=window.__R;return v&&v.id&&r&&Date.now()-v.t<864e5&&!isOpen(v.id)&&v.id.split("|")[0]===String(r.bnum)?v.id:null}catch(e){return null}};
+/* the words of a paid reading are kept with it, so neither a later day nor a later version of this page can change them */
+const keep=(id,words)=>{try{const L=lib(),x=L.find(y=>y.id===id);if(x){x.kept=words;__BOX.set(LIB,JSON.stringify(L))}}catch(e){}};
+/* t and dy: the day it was opened, and the ten-year cycle and age of that day */
+const record=(id,t)=>({id,t,dy:window.__DY,bt:window.__R.btype,love:S.love,work:S.work,q:S.q,name:S.name,tb:S.tb});
 const recall=id=>{const z=parse(id),x=lib().find(y=>y.id===id)||{};S={love:z.love,work:z.work,q:z.q,name:x.name||"",tb:z.tb}};
-function unlock(id){__BOX.keep(true);setCred(cred()-1);markOpen(id);try{__BOX.del(PEND)}catch(e){}report(true);document.dispatchEvent(new Event("inyeon-open"));backBar()}
+function unlock(id){__BOX.keep(true);setCred(cred()-1);markOpen(id);saveLib(record(id,Date.now()));try{__BOX.del(PEND)}catch(e){}report(true);document.dispatchEvent(new Event("inyeon-open"));backBar()}
 function backBar(){let b=$("askBack");const id=pend();if(!id||(root&&!root.hidden)){b&&b.remove();return}if(b)return;
  b=document.createElement("div");b.id="askBack";b.innerHTML=`<button type="button" class="go2"><b>Paid already?</b> Enter your code and open your reading →</button><button type="button" class="x2" aria-label="Dismiss">×</button>`;document.body.appendChild(b);
  b.querySelector(".go2").onclick=()=>{track("ask-back");recall(id);report(true);backBar();const h=$("askHave");if(h){h.click();$("askPrice").scrollIntoView({block:"center"})}};
@@ -90,7 +95,7 @@ function form(){S.gd=S.gd||gdNow();const r=window.__R,L=lib().filter(x=>String(x
  shell(`<div class="lab">Ask your chart · first 2 parts free</div>
  <h1>What's on your mind, <i>${esc(r.btype)}</i>?</h1>
  <p class="lede">Four quick taps, read against your four pillars<br>Your first reading has 24 parts, and 2 are free</p>
- ${L.length?`<div class="lib"><div class="lab" style="color:#6b5f57">Your readings</div>${L.slice(0,3).map(x=>`<button type="button" data-id="${x.id}">${esc(x.q||"My reading")}<br><small>${new Date(x.t).toLocaleDateString("en-US",{month:"short",day:"numeric"})} · ${esc(x.bt)}</small></button>`).join("")}</div>`:""}
+ ${L.length?`<div class="lib"><div class="lab" style="color:#6b5f57">Your readings</div>${L.filter((x,i)=>i<3||isOpen(x.id)).map(x=>`<button type="button" data-id="${x.id}">${esc(x.q||"My reading")}<br><small>${new Date(x.t).toLocaleDateString("en-US",{month:"short",day:"numeric"})} · ${esc(x.bt)}</small></button>`).join("")}</div>`:""}
  <div class="q"><div class="lab">1 of 4 · Love</div><h3>Where's your heart right now?</h3><div class="chips" data-k="love">${LOVE.map(([k,t])=>`<button type="button" data-v="${k}">${t}</button>`).join("")}</div>
  <div class="tb" id="askTb"${S.love&&S.love!=="single"||S.tb?"":" hidden"}><b>Their birthday</b> <small>optional · we read both charts together</small>${BD(S.tb)}</div></div>
  <div class="q"><div class="lab">2 of 4 · Work</div><h3>And your days?</h3><div class="chips" data-k="work">${WORK.map(([k,t])=>`<button type="button" data-v="${k}">${t}</button>`).join("")}</div></div>
@@ -108,25 +113,33 @@ function form(){S.gd=S.gd||gdNow();const r=window.__R,L=lib().filter(x=>String(x
  $("askN").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)$("askGo").click()};
  $("askGo").onclick=()=>{S.q=q.value.trim();S.name=$("askN").value.trim();const g=__READ.guard(S.q);if(g)return stop(g);
   const [m,d,y]=[...root.querySelectorAll(".bd3 select")].map(e=>+e.value);S.tb=!$("askTb").hidden&&m&&d&&y?`${y}-${String(m).padStart(2,"0")}-${String(Math.min(d,new Date(y,m,0).getDate())).padStart(2,"0")}`:"";
-  track("ask-read");window.__GD(S.gd);
-  shell(`<div class="load"><div class="orb"><i></i><i></i><i></i><i></i></div><b>Reading your four pillars…</b></div>`);setTimeout(()=>report(false),1300)}}
+  const go=()=>{track("ask-read");window.__GD(S.gd);
+  shell(`<div class="load"><div class="orb"><i></i><i></i><i></i><i></i></div><b>Reading your four pillars…</b></div>`);setTimeout(()=>report(false),1300)};__READ.unclear(S.q,S.love)?about(go):go()}}
+/* a question that does not say what it is about: one tap tells us, before anything is read or priced. Health and safety end here */
+const TOP=[["love","Love"],["work","Work or school"],["money","Money"],["home","Home or moving"],["people","Family or friends"],["body","Health or safety, mine or someone else’s"],["else","Something else"]];
+function about(go){shell(`<div class="abt"><div class="lab">Your question</div><h1>What is this <i>about?</i></h1><p class="lede">“${esc(S.q)}”</p>
+ <div class="q"><div class="chips" data-k="top">${TOP.map(([k,t])=>`<button type="button" data-v="${k}">${t}</button>`).join("")}</div></div><p class="fine">One tap, and we read the right part of your chart<br>Korean saju for reflection and fun</p><p class="fine help1">Hurting, or not safe? That matters more than a chart. <a href="https://findahelpline.com" target="_blank" rel="noopener"><b>findahelpline.com</b></a> lists free lines near you</p></div>`);
+ root.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>b.dataset.v==="body"?stop("stop"):go())}
 /* questions a chart must not answer */
-function stop(g){track("ask-stop");
- shell(`<div class="care"><div class="lab">Before anything else</div><h1>${{care:"You matter more than any reading",safe:"You deserve to be safe",stop:"This one isn't for a chart"}[g]}</h1>
- ${{care:`<p>What you wrote sounds heavy, and a birth chart is not the right thing for it. Please talk to someone today, even if it feels small or strange to say.</p><p>In the US, call or text <a href="tel:988"><b>988</b></a>, any time. In other countries, <a href="https://findahelpline.com" target="_blank" rel="noopener"><b>findahelpline.com</b></a> lists free lines near you. If you're in danger right now, call your local emergency number.</p>`,
- safe:`<p>If someone is hurting you, please don't wait for a better month. It isn't your fault, and you don't have to decide everything today.</p><p>In the US, the National Domestic Violence Hotline is free and open all day: <a href="tel:18007997233"><b>1-800-799-7233</b></a>, or text START to 88788. In other countries, <a href="https://findahelpline.com" target="_blank" rel="noopener"><b>findahelpline.com</b></a> lists free lines near you. If you're in danger right now, call your local emergency number.</p>`,
- stop:`<p>We don't read charts for life, death, illness or treatment. A doctor, or someone who loves you, can really help with this one.</p><p>You can ask us about love, work, money, people or timing instead.</p>`}[g]}
+function stop(g){
+ shell(`<div class="care"><div class="lab">Before anything else</div><h1>${{care:"You matter more than any reading",safe:"You deserve to be safe",stop:"This one isn’t for a chart"}[g]}</h1>
+ ${{care:`<p>What you wrote sounds heavy, and a birth chart is not the right thing for it. Please talk to someone today, even if it feels small or strange to say.</p><p>In the US, call or text <a href="tel:988"><b>988</b></a>, any time. In other countries, <a href="https://findahelpline.com" target="_blank" rel="noopener"><b>findahelpline.com</b></a> lists free lines near you. If you’re in danger right now, call your local emergency number.</p>`,
+ safe:`<p>If someone is hurting you, please don’t wait for a better month. It isn’t your fault, and you don’t have to decide everything today.</p><p>In the US, the National Domestic Violence Hotline is free and open all day: <a href="tel:18007997233"><b>1-800-799-7233</b></a>, or text START to 88788. In other countries, <a href="https://findahelpline.com" target="_blank" rel="noopener"><b>findahelpline.com</b></a> lists free lines near you. If you’re in danger right now, call your local emergency number.</p>`,
+ stop:`<p>We don’t read charts for life, death, illness or treatment. A doctor, or someone who loves you, can really help with this one.</p><p>If you don’t feel safe, or your thoughts are heavy, please call or text <a href="tel:988"><b>988</b></a> in the US, any time. In other countries, <a href="https://findahelpline.com" target="_blank" rel="noopener"><b>findahelpline.com</b></a> lists free lines near you.</p><p>You can ask us about love, work, money, people or timing instead.</p>`}[g]}
  <button class="go" type="button" id="askOther">Ask something else</button></div>`);$("askOther").onclick=()=>{S.q="";form()}}
-function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=window.__GEOK||{},P=r.P,ds=P.day[0],db=P.day[1];
+/* a reading somebody paid for stays word for word as it was on the day they opened it, however late they read it again */
+function report(fromLib){const id=idOf(window.__R,S),was=isOpen(id)&&lib().find(x=>x.id===id);const dy=window.__DY;window.__AT=was?was.t:0;if(was&&was.dy)window.__DY=was.dy;try{draw(fromLib,id,was)}finally{window.__AT=0;window.__DY=dy}}
+function draw(fromLib,id,was){const r=window.__R,H=window.__H,DB=window.__DB,GX=window.__GEOK||{},P=r.P,ds=P.day[0],db=P.day[1];
  const di=(()=>{for(let i=0;i<60;i++)if(i%10===ds&&i%12===db)return i;return 0})();
- const g=__READ.guard(S.q);if(g)return stop(g);
- const kM=__READ.full(__READ.months(r).key);
+ const g=isOpen(id)?"":__READ.guard(S.q);if(g)return stop(g);
+ const K=was&&was.kept||{},kM=K.kM||__READ.full(__READ.months(r).key);
  const C=(window.__DY||{}).cur,strong=(GX.ratio||0)>=0.5;
- const id=idOf(r,S);if(!fromLib)saveLib({id,t:Date.now(),bt:r.btype,love:S.love,work:S.work,q:S.q,name:S.name,tb:S.tb});
+ if(!fromLib)saveLib(was||record(id,Date.now()));
+ const wrote=new Date(was?was.t:Date.now()).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
  const day=DB&&DB.DAY?DB.DAY[di]:"";const big=DB&&DB.GEOK&&GX.gk!=null?DB.GEOK[GX.gk][strong?0:1]:"";
- const p1=[`In Korean saju, the day you were born is the heart of your chart. Yours is ${pil(ds,db)}${S.name?", "+esc(S.name):""}.`,esc(day.replace(/^\w+: (.)/,(z,c)=>c.toUpperCase())),__DEEP.picture(P.month[1],ds)].filter(Boolean);
- const p2=[esc(big),`Here's the part people miss: the element that balances your chart is <b>${r.useEl}</b>. When ${r.useEl} shows up in a year, a month or a person, things move. The month it shows up strongest is <b>${kM}</b>.`].filter(Boolean);
- const OPEN=isOpen(id),prev=earlier(r,id),T=__READ(r,S,{C,strong,prev});
+ const p1=K.p1||[`In Korean saju, the day you were born is the heart of your chart. Yours is ${pil(ds,db)}${S.name?", "+esc(S.name):""}.`,esc(day.replace(/^\w+: (.)/,(z,c)=>c.toUpperCase())),__DEEP.picture(P.month[1],ds)].filter(Boolean);
+ const p2=K.p2||[esc(big),`Here's the part people miss: the element that balances your chart is <b>${r.useEl}</b>. When ${r.useEl} shows up in a year, a month or a person, things move. The month it shows up strongest is <b>${kM}</b>.`].filter(Boolean);
+ const OPEN=isOpen(id),prev=earlier(r,id),T=K.T||__READ(r,S,{C,strong,prev});if(was&&!K.T)keep(id,{p1,p2,T,kM});
  /* locked: titles only, and the first sentence of the answer with the result blurred */
  const DOT='<b class="bl" aria-label="hidden">●●●●●●●</b>',hide=t=>t.replace(/<b>.*?<\/b>/g,DOT);
  const tease=b=>{const L=((/<p>(.*?)<\/p>/.exec(b)||[])[1]||"").replace(/([.!?])\s+(?=[A-Z<“])/g,"$1\n").split("\n"),n=t=>t.replace(/<b>.*?<\/b>/g,"").split(/\s+/).filter(Boolean).length,k=n(L[0])<4&&L[1]?2:1;return hide(L.slice(0,k).join(" "))+(L.length>k?" "+DOT+DOT:"")};
@@ -148,7 +161,7 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
   <div class="row hot"><span>Your key month</span><b>${kM}</b></div></div>
  <p class="note">A real calculation from your birthday, with the meaning in the parts below</p>
  ${prev.length?`<details class="same"><summary>01 and 02 · Who you are and the big picture <small>Same as last time · tap to read again</small></summary>${free2}</details>`:free2}
- <div class="cnt">${OPEN?`All ${parts} parts are open, yours to keep<small>Saved on this device only · you can delete it in Me</small>`:`${T.length} more parts are ready for ${S.name?esc(S.name):"you"}`}</div>
+ <div class="cnt">${OPEN?`All ${parts} parts are open, yours to keep<small>Written on ${wrote} · Saved on this device only · you can delete it in Me</small>`:`${T.length} more parts are ready for ${S.name?esc(S.name):"you"}`}</div>
  ${list}</div>
  ${OPEN?"":`<aside class="side"><div class="price" id="askPrice"><div class="lab">${SELL?`Unlock all ${parts} parts`:"Opening soon"}</div><h3>${SELL?"Read the rest of your answer":"The full answer opens in a few days"}</h3>
   ${SELL||cred()>0?`<div class="opt on" data-p="1"><i></i><div><b>This reading</b>All ${parts} parts of this answer</div><span class="p">$1.99</span></div>
@@ -184,7 +197,7 @@ function report(fromLib){const r=window.__R,H=window.__H,DB=window.__DB,GX=windo
  $("askShare").onclick=shareFn;
  function shareFn(){return shareIt()}
  async function shareIt(){track("ask-share");const url=location.origin+location.pathname+"?ref=ask";const text=`I'm the ${r.btype}, No. ${r.bnum} of 60 Korean birth types. I asked my chart: “${S.q||"what 2027 holds"}”. What's your type?`;
-  try{if(navigator.share){await navigator.share({title:"My Korean birth type",text,url});return}}catch(e){return}
+  try{if(navigator.share){await navigator.share({title:"My Korean birth type",text,url});return}}catch(e){if(e&&e.name==="AbortError")return}
   try{await navigator.clipboard.writeText(text+" "+url);$("askShare").textContent="Copied. Paste it anywhere"}catch(e){}};
  rec(r,true)}
 /* ---------- recommendations (end of every result) ---------- */
