@@ -28,7 +28,7 @@ function go(){const r=window.__R,[m,d,y]=[...document.querySelectorAll("#matchS 
  $("whyBtn").onclick=()=>window.__ASK("match",{q:"Are we a good match?",tb});
  $("mtDuo").onclick=()=>{track("match-duo");window.__DUO();const i=$("dd");if(i){i.value=tb;i.oninput()}};
  $("mtSh").onclick=async()=>{track("match-share");const text=`We're a ${sc}% ${TAG[rel][0].toLowerCase()}: ${r.btype} × ${t.btype}. What's your Korean birth type?`,url=location.origin+location.pathname+"?ref=match";
-  try{if(navigator.share){await navigator.share({title:"Our Korean birth match",text,url});return}}catch(e){return}
+  try{if(navigator.share){await navigator.share({title:"Our Korean birth match",text,url});return}}catch(e){if(e&&e.name==="AbortError")return}
   try{await navigator.clipboard.writeText(text+" "+url);$("mtSh").textContent="Copied, now paste it to them"}catch(e){}}}
 document.addEventListener("saju",()=>setTimeout(draw,0));if(window.__R)setTimeout(draw,0);
 document.addEventListener("click",e=>{if(e.target&&e.target.id==="collGo"){const b=document.querySelector("#tabs [data-g=match]");b&&b.click()}});

@@ -18,7 +18,8 @@ const NOBLE=[[1,7],[0,8],[11,9],[11,9],[1,7],[0,8],[1,7],[2,6],[5,3],[5,3]],SCHO
 const HOURS=["11 PM to 1 AM","1 to 3 AM","3 to 5 AM","5 to 7 AM","7 to 9 AM","9 to 11 AM","11 AM to 1 PM","1 to 3 PM","3 to 5 PM","5 to 7 PM","7 to 9 PM","9 to 11 PM"];
 /* solar months from Feb 2027 (Tiger, Im-in) on; we always read the next twelve that are not over yet */
 const M27=Array.from({length:24},(_,k)=>{const mi=(k+1)%12;return {b:(2+k)%12,s:(8+k)%10,mi,y:2027+Math.floor((k+1)/12),k}});
-const live=()=>M27.filter(m=>Date.UTC(m.y,m.mi+1,1)>Date.now()).slice(0,12);
+/* __AT: the day a paid reading was opened. ask.js sets it while that reading is drawn, so it stays word for word the same */
+const NOW=()=>window.__AT||Date.now(),live=()=>M27.filter(m=>Date.UTC(m.y,m.mi+1,1)>NOW()).slice(0,12);
 const mName=m=>MONL[m.mi]+(m.y===2027?"":" "+m.y),mFull=m=>MONL[m.mi]+" "+m.y;
 const id60=(s,b)=>{for(let i=0;i<60;i++)if(i%10===s&&i%12===b)return i;return 0};
 const p=t=>`<p>${t}</p>`,cap=t=>t[0].toUpperCase()+t.slice(1),and=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1],or=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" or "+a[a.length-1];
@@ -73,7 +74,7 @@ function chart(r,S,ctx){
  const top=gs=>{const els=gs.map(g=>gEl(me,g)),v=m=>(els.includes(sEl(m.s))?2:0)+(els.includes(bEl(m.b))?1:0);return LV.filter(m=>m!==hard&&v(m)>0).sort((a,b)=>v(b)-v(a)||a.k-b.k)[0]||key};
  /* real calendar days inside a month, by day pillar */
  const day=(m,d)=>window.__pillars(m.y,m.mi+1,d,null,Date.UTC(m.y,m.mi,d,3)).day;
- const find=(m,ok)=>{const o=[],z=new Date(Date.UTC(m.y,m.mi+1,0)).getUTCDate();for(let d=7;d<=z;d++)if(Date.UTC(m.y,m.mi,d+1)>Date.now()&&ok(day(m,d)))o.push(d);return o};
+ const find=(m,ok)=>{const o=[],z=new Date(Date.UTC(m.y,m.mi+1,0)).getUTCDate();for(let d=7;d<=z;d++)if(Date.UTC(m.y,m.mi,d+1)>NOW()&&ok(day(m,d)))o.push(d);return o};
  const say=(m,L,k)=>L.length?`${MONL[m.mi]} ${and(L.slice(0,k))}${m.y===2027?"":", "+m.y}`:mName(m);
  const used1={};const one=(m,L)=>{if(!L.length)return `a quiet day in ${mName(m)}`;const i=used1[m.k]=(used1[m.k]==null?n:used1[m.k])+1;return new Date(Date.UTC(m.y,m.mi,L[(i-1)%L.length])).toLocaleDateString("en-US",Object.assign({weekday:"long",month:"long",day:"numeric",timeZone:"UTC"},m.y===2027?{}:{year:"numeric"}))};
  const is=e=>q=>sEl(q[0])===e&&q[1]!==opp;
@@ -137,11 +138,8 @@ const kindOf=(q,love)=>{const t=(q||"").toLowerCase().replace(/[\u2018\u2019`]/g
  let k=(KINDS.find(z=>z[1].test(t))||["open"])[0];
  if(k==="family"&&/marr|wedding/.test(t))k="marry";if(k==="feel"&&/\b(boss|manager|company)\b/.test(t))k="raise";if(k==="meet"&&/\b(job|work|career)\b/.test(t))k=/stay|leave|quit/.test(t)?"quit":"path";if(k==="meet"&&/love my ?(life|self)/.test(t))k="self";
  if(k==="trust"&&/trust my ?self/.test(t))k="self";return k};
-/* not read: someone in danger, and questions that belong to a doctor */
-const CARE=/suicid|kill(ing)? my ?self|end (my|it) (life|all)|take my (own )?life|want to die|wanna die|don'?t want to (be here|exist|wake up|live(?! (in|with|at|near|there|here|alone)))|better off (dead|without me)|no reason to live|want to disappear|self.?harm|(hurt|cut|harm)(ting|ing)? my ?self|unalive|\bkms\b|quiero morir|matarme|bunuh diri|me matar/i;
-const SAFE=/(he|she|they|husband|wife|boyfriend|girlfriend|partner|dad|father|mom|mum|mother|parents?|brother|uncle|ex) (always |sometimes |still |keeps? )?(hits?|hitting|beats?|beating|chokes?|threatens?|hurts?|hurting) me|\babus(e|ed|ive|ing)\b|domestic violence|\braped?\b|\bassault|\bmolest|\bstalk(er|ing|s)? me/i;
-const STOP=/\b(die|dies|dying|death|dead|survive|pass away|passing away)\b|how long .{0,20}(live|left)|tumou?r|terminal|\bchemo|diagnos|\bsurgery\b|medication|antidepress|abortion|miscarr|\bmuerte|\bmorir\b|\bmeninggal/i;
-const guard=q=>{q=(q||"").replace(/[\u2018\u2019`]/g,"'").replace(/dying to/gi,"want to");if(CARE.test(q))return "care";if(SAFE.test(q))return "safe";if(STOP.test(q))return "stop";return /\bcancer\b/i.test(q)&&!/\b(a|an|am|i'm|is) cancer\b|cancer (sun|moon|rising|sign|season|man|woman|girl|guy)/i.test(q)?"stop":""};
+/* not read: someone in danger, and questions that belong to a doctor (guard.js) */
+const guard=q=>__GUARD(q),unclear=(q,love)=>__GUARD.unclear(kindOf(q,love),q);
 
 const PLACE=["a class, a course or anything you're learning","a concert, an event or a night you almost skipped","a friend of a friend, your own neighborhood or family","work, a project or a decision that puts you in a new room","a trip, a quiet place or a conversation that runs too late"];
 const DIR=["east","south","close to home","west","north"],HOUR=["5 to 9 AM","9 AM to 1 PM","1 to 3 PM","3 to 7 PM","9 PM to midnight"];
@@ -432,5 +430,5 @@ window.__READ=function(r,S,ctx){
   :{e:c.e,l:c.lab,k:c.k,t:typeof c.t==="function"?c.t(x):c.t,b:body(more(c.k,x,c.f(x,KIT)))})};
 /* the judgements the free chat may use, so it never disagrees with the reading */
 const facts=r=>{const X=window.__GEOK||{},x=chart(r,{},{C:(window.__DY||{}).cur,strong:(X.ratio||0)>=0.5});return {yes:x.yes,km:x.kM,hm:x.hM,lm:x.lM,mm:mName(x.top([2])),bond:x.bond>0,f27:x.f27}};
-Object.assign(window.__READ,{facts,dayFor,kind:kindOf,guard,months,loveMonth,full:mFull,score:matchScore});
+Object.assign(window.__READ,{facts,dayFor,kind:kindOf,guard,unclear,months,loveMonth,full:mFull,score:matchScore});
 })();
