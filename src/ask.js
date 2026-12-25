@@ -109,7 +109,7 @@ function form(){S.gd=S.gd||gdNow();const r=window.__R,L=lib().filter(x=>String(x
  const q=$("askQ");root.querySelectorAll(".ex button").forEach(b=>b.onclick=()=>{q.value=b.textContent;ok()});q.oninput=ok;
  root.querySelectorAll(".lib button").forEach(b=>b.onclick=()=>{const x=lib().find(y=>y.id===b.dataset.id);if(x){S={love:x.love,work:x.work,q:x.q,name:x.name,tb:x.tb||""};report(true)}});
  function ok(){$("askGo").disabled=!(S.love&&S.work&&S.gd)}
- ok();
+ ok();__GUARD.warm();
  $("askN").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)$("askGo").click()};
  $("askGo").onclick=()=>{S.q=q.value.trim();S.name=$("askN").value.trim();const g=__READ.guard(S.q);if(g)return stop(g);
   const [m,d,y]=[...root.querySelectorAll(".bd3 select")].map(e=>+e.value);S.tb=!$("askTb").hidden&&m&&d&&y?`${y}-${String(m).padStart(2,"0")}-${String(Math.min(d,new Date(y,m,0).getDate())).padStart(2,"0")}`:"";
