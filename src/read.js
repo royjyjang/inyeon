@@ -139,7 +139,23 @@ const kindOf=(q,love)=>{const t=(q||"").toLowerCase().replace(/[\u2018\u2019`]/g
  if(k==="family"&&/marr|wedding/.test(t))k="marry";if(k==="feel"&&/\b(boss|manager|company)\b/.test(t))k="raise";if(k==="meet"&&/\b(job|work|career)\b/.test(t))k=/stay|leave|quit/.test(t)?"quit":"path";if(k==="meet"&&/love my ?(life|self)/.test(t))k="self";
  if(k==="trust"&&/trust my ?self/.test(t))k="self";return k};
 /* not read: someone in danger, and questions that belong to a doctor (guard.js) */
-const guard=q=>__GUARD(q),unclear=(q,love)=>__GUARD.unclear(kindOf(q,love),q);
+const unclear=(q,love)=>__GUARD.unclear(kindOf(q,love),q),/* the asker's own birthday says under 18, and they ask about somebody clearly older: the same free page as when both ages are typed */
+ teenGap=q=>{const t=__GUARD.plain(q),own=/\b(?:i'?m|i am)(?: (?:only|just|turning|almost|about|already|still|currently))* (\d\d)\b(?! (?:minutes|hours|days|weeks|months|percent|dollars|cm|times|points))/.exec(t),a=own?+own[1]:(window.__DY||{}).age;if(!(a>0))return false;if(/\b(?:sisters?|brothers?|siblings?|cousins?|mom|mum|mother|dad|father|parents?|friends?|boss|coworker|roommate|dog|cat|car|house|phone|sons?|daughters?|kids?|child|children|niece|nephew)\b/.test(t)&&!/\b(?:date|dating|with|see|seeing|marry|love|like) (?:an? )?(?:\d\d ?-?(?:year|yr|yo)|older (?:guy|man|boyfriend|girlfriend|woman|girl))|\bmy \d\d ?-?(?:years?|yrs?|yo) ?-?(?:old )?(?:\w+ )?(?:boyfriend|girlfriend|bf|gf|crush|partner|date|husband|wife|ex)\b/.test(t))return false;
+  const N={two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,fifteen:15,twenty:20},apart=o=>Math.min(a,o)<18&&Math.max(a,o)>=18&&Math.abs(a-o)>=3,
+   g=/\b(\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty)(?: |-)?(?:years?|yrs?|yr)(?: |-)?(older|younger|age (?:gap|difference)|gap|difference|apart|between)\b/.exec(t),
+   o=/\b(?:he|she|they|my (?:\w+ )?(?:crush|boyfriend|girlfriend|bf|gf|date|match|ex|partner))(?:'s|'re| is| are)(?: \w+)? (\d\d)\b(?! (?:minutes|hours|days|weeks|months|cm|feet|percent|dollars|people))/.exec(t)||/\b(?:(?:date|dating|with|see|seeing|marry|like|love|liking) (?:an? )?|my (?=\d\d ?-?(?:years?|yrs?|yo) ?-?(?:old )?(?:\w+ )?(?:boyfriend|girlfriend|bf|gf|crush|partner|date|husband|wife|ex)\b))(\d\d) ?-?(?:year|yr|yo)/.exec(t);
+  if(g){const n=N[g[1]]||+g[1];return n<60&&(g[2]==="younger"?apart(a-n):(g[2]==="older"||a<18)&&apart(a+n))}
+  if(o)return apart(+o[1]);
+  {const y=/\b(?:is|are|would) (?:a |an )?(\d\d?|\w+) (?:years?|yrs?|year|yr)\b.{0,14}\b(?:too (?:much|big|far|many|old|large)|a lot|weird|bad|ok|okay|wrong|a problem)\b/.exec(t),n=y&&(N[y[1]]||+y[1]);if(n&&a<18&&n<60)return apart(a+n);
+   const w=a<18&&/\b(?:man|guy|woman|boy|girl|someone|somebody|person|he|she) (?:\w+ ){0,3}?(?:who's|who is|that's|that is|is|aged|age) (\d\d)\b(?! (?:minutes|hours|days|weeks|months|percent|dollars|cm|times|points))/.exec(t);if(w)return apart(+w[1])}
+  return a<18&&/\b(?:much|a lot|way|far) older\b|\bolder (?:guy|man|men|woman|women|boyfriend|girlfriend|guys|girl)\b|\bage (?:gap|difference|matter)|\btoo old for me\b/.test(t)},
+ guard=q=>__GUARD(q)||(teenGap(q)?"young":""),
+ /* another language, or mostly words that we don't know: nobody here has understood it */
+ foreign=q=>{const t=q.replace(/[\u2018\u2019]/g,"'"),n=(t.match(/[^\s\d.,!?;:"'()\u201c\u201d\u2026\/-]+/g)||[]).length;return n>0&&(t.match(/[^\s\d.,!?;:"()\u201c\u201d\u2026\/-]*[^\x00-\x7f][^\s]*/g)||[]).length+__GUARD.strange(q).length>=Math.max(1,n*.5)},
+ /* a question that must not get a price as it stands. Its words weigh like the ones that need a person more than a chart (uneasy.js), or we didn't understand it at all. We ask what it's about, and then offer clear questions in its place: we never sell an answer to something we haven't understood */
+ rough=(q,love)=>unclear(q,love)?__GUARD.weigh(q)>=-.6||foreign(q):__GUARD.weigh(q)>=.5,
+ /* the free pages say "an adult you trust". To a customer who's grown up that sounds as if we took them for a child */
+ trusted=t=>(window.__DY||{}).age>=19?t.replace(/an adult you trust/g,"somebody you trust"):t;
 
 const PLACE=["a class, a course or anything you're learning","a concert, an event or a night you almost skipped","a friend of a friend, your own neighborhood or family","work, a project or a decision that puts you in a new room","a trip, a quiet place or a conversation that runs too late"];
 const DIR=["east","south","close to home","west","north"],HOUR=["5 to 9 AM","9 AM to 1 PM","1 to 3 PM","3 to 7 PM","9 PM to midnight"];
@@ -430,5 +446,5 @@ window.__READ=function(r,S,ctx){
   :{e:c.e,l:c.lab,k:c.k,t:typeof c.t==="function"?c.t(x):c.t,b:body(more(c.k,x,c.f(x,KIT)))})};
 /* the judgements the free chat may use, so it never disagrees with the reading */
 const facts=r=>{const X=window.__GEOK||{},x=chart(r,{},{C:(window.__DY||{}).cur,strong:(X.ratio||0)>=0.5});return {yes:x.yes,km:x.kM,hm:x.hM,lm:x.lM,mm:mName(x.top([2])),bond:x.bond>0,f27:x.f27}};
-Object.assign(window.__READ,{facts,dayFor,kind:kindOf,guard,unclear,months,loveMonth,full:mFull,score:matchScore});
+Object.assign(window.__READ,{facts,dayFor,kind:kindOf,guard,unclear,rough,trusted,months,loveMonth,full:mFull,score:matchScore});
 })();
