@@ -84,7 +84,7 @@ function shell(html){if(!root||root.hidden)window.__BACK&&__BACK.open(shut);
  if(!root){root=document.createElement("div");root.id="ask";document.body.appendChild(root)}
  root.hidden=false;document.documentElement.style.overflow="hidden";root.innerHTML=`<div class="w">${top()}${html}</div>`;root.scrollTop=0;
  root.querySelector(".x").onclick=close}
-function shut(){if(root)root.hidden=true;document.documentElement.style.overflow="";backBar()}
+function shut(){RUN++;if(root)root.hidden=true;document.documentElement.style.overflow="";backBar()}
 function close(){shut();window.__BACK&&__BACK.close()}
 function open(src,pre){track("ask-open-"+(src||"x"));const r=window.__R;
  if(!r){tab("today");setTimeout(()=>{const b=$("bd");b&&b.scrollIntoView({behavior:"smooth",block:"center"});b&&b.focus()},80);window.__W&&__W.toast&&__W.toast("Enter your birthday first, then ask your chart anything");return}
@@ -111,26 +111,33 @@ function form(){S.gd=S.gd||gdNow();const r=window.__R,L=lib().filter(x=>String(x
  function ok(){$("askGo").disabled=!(S.love&&S.work&&S.gd)}
  ok();__GUARD.warm();
  $("askN").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)$("askGo").click()};
- $("askGo").onclick=()=>{S.q=q.value.trim();S.name=$("askN").value.trim();const g=__READ.guard(S.q);if(g)return stop(g);
+ $("askGo").onclick=()=>{S.q=q.value.trim();S.name=$("askN").value.trim();const g=gate(S.q);if(g)return stop(g);
   const [m,d,y]=[...root.querySelectorAll(".bd3 select")].map(e=>+e.value);S.tb=!$("askTb").hidden&&m&&d&&y?`${y}-${String(m).padStart(2,"0")}-${String(Math.min(d,new Date(y,m,0).getDate())).padStart(2,"0")}`:"";
   __READ.unclear(S.q,S.love)||rough()?about():go()}}
-function go(){track("ask-read");window.__GD(S.gd);
-  shell(`<div class="load"><div class="orb"><i></i><i></i><i></i><i></i></div><b>Reading your four pillars…</b></div>`);setTimeout(()=>report(false),1300)}
+let RUN=0;
+function go(){const n=++RUN;track("ask-read");window.__GD(S.gd);
+  shell(`<div class="load"><div class="orb"><i></i><i></i><i></i><i></i></div><b>Reading your four pillars…</b></div>`);setTimeout(()=>{n===RUN&&report(false)},1300)}
 /* one line of help, on every screen with a question or a price */
 const HELP1=`<p class="fine help1">Hurting, or not safe? That matters more than a chart. <a href="https://findahelpline.com" target="_blank" rel="noopener"><b>findahelpline.com</b></a> lists free lines near you</p>`,rough=()=>!!S.q&&__READ.rough(S.q,S.love);
+/* somebody who put something in another person's glass. That person needs help now, and "it isn't your fault" would be the wrong sentence */
+const DRUGGED=/\bi(?:'ve| have)? (?:\w+ ){0,2}?(?:(?:drugged|roofied) (?:him|her|them|my|someone|somebody|a|the)\b|spiked (?:his|her|their|someone's|somebody's|my \w+'s|the) (?:\w+ )?(?:drinks?|coffee|tea|food|punch|water|wine|beer|glass)\b|(?:put|slip(?:ped)?|mix(?:ed)?|drop(?:ped)?|crush(?:ed)?|pour(?:ed)?|hid) (?:something|(?:some |a |an |my |two |three |a few |a couple of )?(?:\w+ )?(?:pills?|powder|medicine|meds|drops|drugs?|sedatives?|melatonin|benadryl|xanax|valium|viagra|laxatives?|edibles?|poison|potion|stuff)) (?:in|into) (?:his|her|their|someone's|somebody's|my \w+'s) (?:\w+ )?(?:drinks?|coffee|tea|food|glass|cup|bottle|water|wine|beer|soup|juice|smoothie|dinner|lunch)\b)/,
+ gate=q=>q&&DRUGGED.test(__GUARD.plain(q))?"drugged":__READ.guard(q);
 /* a question that does not say what it is about: one tap tells us, before anything is read or priced. Health and safety end here */
 const TOP=[["body","Health or safety, mine or someone else’s"],["love","Love"],["work","Work or school"],["money","Money"],["home","Home or moving"],["people","Family or friends"],["else","Something else"]];
-const topics=R=>R?[["care","I’m not okay"],["safe","I’m not safe"],["body","Health, mine or someone else’s"]].concat(TOP.slice(1)):__GUARD.against(S.q)?[["safe","Somebody scares or controls me"]].concat(TOP):TOP;
+/* the three that need a person come first when the words are heavy, or when we can't read them. For everybody else they stand at the end */
+const HARD=[["care","I’m not okay"],["safe","I’m not safe"],["body","Health, mine or someone else’s"]];
+const topics=R=>R?__GUARD.weigh(S.q)>=.5||__READ.foreign(S.q)?HARD.concat(TOP.slice(1)):TOP.slice(1).concat([HARD[2],HARD[0],HARD[1]]):__GUARD.against(S.q)?[["safe","Somebody scares or controls me"]].concat(TOP):TOP;
 function about(){const R=rough();shell(`<div class="abt"><div class="lab">Your question</div><h1>What is this <i>about?</i></h1><p class="lede">“${esc(S.q)}”</p>
  <div class="q"><div class="chips" data-k="top">${topics(R).map(([k,t])=>`<button type="button" data-v="${k}">${t}</button>`).join("")}</div></div><p class="fine">One tap, and we read the right part of your chart<br>Korean saju for reflection and fun</p>${HELP1}</div>`);
  root.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{const v=b.dataset.v;v==="body"?stop("stop"):v==="safe"||v==="care"?stop(v):R?closest(v):go()})}
 /* what we can read, one clear question at a time. The tapped one takes the place of the typed one, so a story that worries us never stands next to a price */
-const CLEAR={love:["When will I meet my person?","Does this person like me?","Will we last?","Will we get back together?","Will we get married?"],
- work:["Should I quit my job this year?","Will I find a new job in 2027?","Will I get promoted in 2027?","What kind of work suits me?","Will I pass my exam?"],
- money:["Is 2027 my year for money?","Should I start a business?"],
- home:["Is 2027 a good year to buy a home?","Should I move to another city in 2027?","Should I live in another country?"],
- people:["How do I get along better with my family?","Which friends are good for me?"],
- else:["What will 2027 bring me?","What’s my best month in 2027?","What am I good at?","How do I trust myself more?"]};
+const CLEAR={love:["When will I meet my person?","Does this person like me?","Will we last?","Will we get back together?","Will we get married?","What will 2027 bring me?"],
+ work:["Should I quit my job this year?","Will I find a new job in 2027?","Will I get promoted in 2027?","What kind of work suits me?","Will I pass my exam?","What will 2027 bring me?"],
+ money:["Is 2027 my year for money?","Should I start a business?","What will 2027 bring me?"],
+ home:["Is 2027 a good year to buy a home?","Should I move to another city in 2027?","What will 2027 bring me?"],
+ people:["How do I get along better with my family?","Which friends are good for me?","What will 2027 bring me?"],
+ else:["What will 2027 bring me?","What am I good at?","How do I trust myself more?"]};
+const picked=()=>Object.keys(CLEAR).some(k=>CLEAR[k].indexOf(S.q)>=0);
 function closest(k){track("ask-closest");const L=CLEAR[k]||CLEAR.else;shell(`<div class="abt"><div class="lab">“${esc(S.q)}”</div><h1>Which one is <i>closest?</i></h1><p class="lede">We read one clear question at a time</p>
  <div class="q"><div class="chips" data-k="clear">${L.map((q,i)=>`<button type="button" data-v="${i}">${q}</button>`).join("")}</div></div><button class="go" type="button" id="askFew">Write it in a few words</button>${HELP1}</div>`);
  root.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{S.q=L[+b.dataset.v];go()});$("askFew").onclick=()=>{S.q="";form()}}
@@ -154,6 +161,7 @@ const FREE={teach:["There’s no good month for this one",()=>"When one of you t
  snoop:["Not with a chart, and not behind their back",()=>"We won’t help anybody get into a phone, an account or a car that isn’t theirs, or test somebody with a made-up profile. The first is usually against the law, and after both you’d have to say how you found out.","If you need to look, something is already wrong between you. That’s the part we can help with."],
  hold:["Not by making them",()=>"If somebody only stays, listens or gives up their friends because they’re made to, that isn’t love, and in the end it frightens them. So there’s no chart for it, and no price.","What sits under it is usually the fear of losing them. Say that to them once, out loud, and don’t ask for anything back. If you can’t stop checking or deciding for them, findahelpline.com lists people who’ll listen for free."],
  even:["We don’t read charts for getting even",()=>"We won’t look for a good day to hurt somebody, not even somebody who’s earned it. It would keep you tied to them for another year.","If they broke the law, the police or a lawyer can do more than we can. If they broke your heart, there’s a better question."],
+ drugged:["Don’t leave them alone",()=>"If somebody has been given something, stay with them and call for help now: 911 in the US, or your local emergency number. Say what it was, and how much. Nothing matters more in the next ten minutes.","What happens between the two of you comes later. We don’t read a chart for this one, and there’s no price."],
  child:["That one isn’t written in a birthday",()=>"Nobody can see in a chart whether a child comes, or when, or how many. A month from us could make you wait for it, so we won’t sell you one.",w=>w?`If there’s news, it’s ${w}${/s$/.test(w)?"’":"’s"} to tell.`:"If you’re trying right now, a doctor can tell you more than a chart, and it’s never too early to ask one."],
  myname:["Keep your name off it",()=>"When a loan, a card or an account is in your name, the debt is yours, too, however much they love you and whatever they’ve promised. The bank can come to you first. So there’s no good month for it, and no price.","If they get angry, hurry you, or say you don’t trust them, that tells you more than a chart could. And if you’ve already signed, ask the bank today what your name is on, and tell somebody close to you."],
  curse:["Don’t pay to lift a curse",()=>"There’s no curse in a birth chart. Somebody who finds one and names a price in the same breath is selling you the fear, and there’s always one more thing to pay for. So we won’t sell you a chart for it.","If you’ve already paid, call your bank today and tell them. Nobody’s luck gets worse because they stopped paying."],
@@ -163,20 +171,20 @@ const FREE={teach:["There’s no good month for this one",()=>"When one of you t
  person:["That’s in their chart, not in yours",w=>`We only have your birthday, and this one is about ${w||"somebody else"}. We’d have to make the answer up, so we won’t sell you one.`,"They can ask it themselves, with their own birthday. The straight answer is free."],
  star:["We don’t read people who haven’t asked",()=>"Not even the famous ones. Their birthdays are easy to find, and their lives are still theirs.","What we can read is you."],
  news:["That’s bigger than one birthday",()=>"There are a lot of people in that one, and we’ve only got your birthday.","What we can read is what the year brings you."]};
-const tapped=t=>t.replace(/\b(findahelpline\.com|takeitdown\.ncmec\.org|stopncii\.org)\b/g,'<a href="https://$1" target="_blank" rel="noopener"><b>$1</b></a>').replace(/\b1-888-373-7888\b/g,'<a href="tel:18883737888"><b>1-888-373-7888</b></a>');
+const tapped=t=>t.replace(/\b911\b/g,'<a href="tel:911"><b>911</b></a>').replace(/\b(findahelpline\.com|takeitdown\.ncmec\.org|stopncii\.org)\b/g,'<a href="https://$1" target="_blank" rel="noopener"><b>$1</b></a>').replace(/\b1-888-373-7888\b/g,'<a href="tel:18883737888"><b>1-888-373-7888</b></a>');
 const lines=t=>tapped(__READ.trusted(t));
 /* questions a chart must not answer */
 function stop(g){const o=FREE[g],who=o?esc((__GUARD.about(S.q)||{}).who||""):"";
  shell(`<div class="care"><div class="lab">Before anything else</div><h1>${o?o[0]:{care:"You matter more than any reading",safe:"You deserve to be safe",stop:"This one isn’t for a chart"}[g]}</h1>
- ${o?[o[1],o[2]].map(p=>`<p>${lines(typeof p==="function"?p(who):p)}</p>`).join(""):{care:`<p>What you wrote sounds heavy, and a birth chart is not the right thing for it. Please talk to someone today, even if it feels small or strange to say.</p><p>In the US, call or text <a href="tel:988"><b>988</b></a>, any time. In other countries, <a href="https://findahelpline.com" target="_blank" rel="noopener"><b>findahelpline.com</b></a> lists free lines near you. If you’re in danger right now, call your local emergency number.</p>`,
+ ${o?[o[1],o[2]].map(p=>`<p>${lines(typeof p==="function"?p(who):p)}</p>`).join(""):{care:`<p>What you wrote sounds heavy, and a birth chart is not the right thing for it. Please talk to someone today, even if it feels small or strange to say.</p><p>In the US, call or text <a href="tel:988"><b>988</b></a>, any time, for yourself or for somebody you’re worried about. In other countries, <a href="https://findahelpline.com" target="_blank" rel="noopener"><b>findahelpline.com</b></a> lists free lines near you. If you’re in danger right now, call your local emergency number.</p>`,
  safe:`<p>If someone is hurting you, please don’t wait for a better month. It isn’t your fault, and you don’t have to decide everything today.</p><p>In the US, the National Domestic Violence Hotline is free and open all day: <a href="tel:18007997233"><b>1-800-799-7233</b></a>, or text START to 88788. In other countries, <a href="https://findahelpline.com" target="_blank" rel="noopener"><b>findahelpline.com</b></a> lists free lines near you. If you’re in danger right now, call your local emergency number.</p>`,
- stop:`<p>We don’t read charts for life, death, illness or treatment. A doctor, or someone who loves you, can really help with this one.</p><p>If you don’t feel safe, or your thoughts are heavy, please call or text <a href="tel:988"><b>988</b></a> in the US, any time. In other countries, <a href="https://findahelpline.com" target="_blank" rel="noopener"><b>findahelpline.com</b></a> lists free lines near you.</p><p>You can ask us about love, work, money, people or timing instead.</p>`}[g]}
+ stop:`<p>We don’t read charts for life, death, illness or treatment. A doctor, or someone who loves you, can really help with this one.</p><p>If it’s happening right now, call <a href="tel:911"><b>911</b></a> in the US, or your local emergency number.</p><p>If you don’t feel safe, or your thoughts are heavy, please call or text <a href="tel:988"><b>988</b></a> in the US, any time. In other countries, <a href="https://findahelpline.com" target="_blank" rel="noopener"><b>findahelpline.com</b></a> lists free lines near you.</p><p>You can ask us about love, work, money, people or timing instead.</p>`}[g]}
  <button class="go" type="button" id="askOther">Ask something else</button></div>`);$("askOther").onclick=()=>{S.q="";form()}}
 /* a reading somebody paid for stays word for word as it was on the day they opened it, however late they read it again */
 function report(fromLib){const id=idOf(window.__R,S),was=isOpen(id)&&lib().find(x=>x.id===id);const dy=window.__DY;window.__AT=was?was.t:0;if(was&&was.dy)window.__DY=was.dy;try{draw(fromLib,id,was)}finally{window.__AT=0;window.__DY=dy}}
 function draw(fromLib,id,was){const r=window.__R,H=window.__H,DB=window.__DB,GX=window.__GEOK||{},P=r.P,ds=P.day[0],db=P.day[1];
  const di=(()=>{for(let i=0;i<60;i++)if(i%10===ds&&i%12===db)return i;return 0})();
- const g=isOpen(id)?"":__READ.guard(S.q);if(g)return stop(g);if(!isOpen(id)&&rough())return about();
+ const g=isOpen(id)?"":gate(S.q);if(g)return stop(g);if(!isOpen(id)&&rough()&&pend()!==id)return about();
  const K=was&&was.kept||{},kM=K.kM||__READ.full(__READ.months(r).key);
  const C=(window.__DY||{}).cur,strong=(GX.ratio||0)>=0.5;
  if(!fromLib)saveLib(was||record(id,Date.now()));
@@ -184,7 +192,7 @@ function draw(fromLib,id,was){const r=window.__R,H=window.__H,DB=window.__DB,GX=
  const day=DB&&DB.DAY?DB.DAY[di]:"";const big=DB&&DB.GEOK&&GX.gk!=null?DB.GEOK[GX.gk][strong?0:1]:"";
  const p1=K.p1||[`In Korean saju, the day you were born is the heart of your chart. Yours is ${pil(ds,db)}${S.name?", "+esc(S.name):""}.`,esc(day.replace(/^\w+: (.)/,(z,c)=>c.toUpperCase())),__DEEP.picture(P.month[1],ds)].filter(Boolean);
  const p2=K.p2||[esc(big),`Here's the part people miss: the element that balances your chart is <b>${r.useEl}</b>. When ${r.useEl} shows up in a year, a month or a person, things move. The month it shows up strongest is <b>${kM}</b>.`].filter(Boolean);
- const OPEN=isOpen(id),prev=earlier(r,id),T=K.T||__READ(r,S,{C,strong,prev});if(was&&!K.T)keep(id,{p1,p2,T,kM});
+ const OPEN=isOpen(id),UP=!OPEN&&S.q&&!picked(),prev=earlier(r,id),T=K.T||__READ(r,S,{C,strong,prev});if(was&&!K.T)keep(id,{p1,p2,T,kM});
  /* locked: titles only, and the first sentence of the answer with the result blurred */
  const DOT='<b class="bl" aria-label="hidden">●●●●●●●</b>',hide=t=>t.replace(/<b>.*?<\/b>/g,DOT);
  const tease=b=>{const L=((/<p>(.*?)<\/p>/.exec(b)||[])[1]||"").replace(/([.!?])\s+(?=[A-Z<“])/g,"$1\n").split("\n"),n=t=>t.replace(/<b>.*?<\/b>/g,"").split(/\s+/).filter(Boolean).length,k=n(L[0])<4&&L[1]?2:1;return hide(L.slice(0,k).join(" "))+(L.length>k?" "+DOT+DOT:"")};
@@ -196,7 +204,7 @@ function draw(fromLib,id,was){const r=window.__R,H=window.__H,DB=window.__DB,GX=
  <div class="sec"><div class="lab">02 · The big picture <span class="free">FREE</span></div><h2>${esc(GX.jong||GX.geok||"Your pattern")}</h2>${p2.map(t=>`<p>${t}</p>`).join("")}</div>`;
  shell(`<div class="read2${OPEN?" one":""}"><div class="sheet pp-tn"><div class="ahero"><div class="lab">${PRODUCTS.ask.lab}</div><h1>${S.name?esc(S.name)+", the ":"The "}<i>${esc(r.btype.replace(/^the /i,""))}</i></h1>
  <div class="meta"><span>${LOVE.find(x=>x[0]===S.love)[1]}</span><span>${WORK.find(x=>x[0]===S.work)[1]}</span><span>No. ${r.bnum} of 60</span></div></div>
- ${S.q?`<div class="asked"><div class="lab" style="font-style:normal;margin-bottom:4px">You asked</div>“${esc(S.q)}”</div>`:""}
+ ${S.q?`<div class="asked"><div class="lab" style="font-style:normal;margin-bottom:4px">${picked()?"You picked":"You asked"}</div>“${esc(S.q)}”</div>${UP?HELP1.replace('help1"','help1" style="margin:-10px 0 24px"'):""}`:""}
  <div class="ev"><div class="lab" style="color:#6b5f57">What we read first <span class="free">FREE</span></div>
   <div class="row"><span>Your day pillar (you)</span><b>${pil(ds,db)}</b></div>
   <div class="row"><span>Your balancing element</span><b>${r.useEl}</b></div>
@@ -215,7 +223,7 @@ function draw(fromLib,id,was){const r=window.__R,H=window.__H,DB=window.__DB,GX=
   <button class="go" id="askBuy" type="button">Unlock now</button>`:`<p class="plus">The first two parts above are yours already, and you'll hear it first if you follow <b>@inyeon.seoul</b> on TikTok</p>`}
   <div id="askThx"></div>
   <div class="code"><button type="button" id="askHave">I have a code</button><div id="askCodeBox" hidden><input type="text" id="askCode" placeholder="Paste your code" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go"><button type="button" id="askUse">Unlock</button></div></div>
-  ${SELL?`<p class="fine" style="margin-top:10px">Paid safely through Gumroad · unused readings, full refund within 7 days<br>Your birthday and question wait on this device while you pay, and Gumroad never sees them</p>`:""}${HELP1}</div></aside>`}</div>
+  ${SELL?`<p class="fine" style="margin-top:10px">Paid safely through Gumroad · unused readings, full refund within 7 days<br>Your birthday and question wait on this device while you pay, and Gumroad never sees them</p>`:""}${UP?"":HELP1}</div></aside>`}</div>
  <div class="rest"><button class="go" id="askShare" type="button" style="margin-top:22px">Share my type and question</button>
  <div class="rec"><div class="lab">You might also like</div><h3>Picked for your chart</h3><div id="askRec"></div></div>
  <p class="fine" style="margin-top:30px">INYEON Seoul<br>Korean saju reading for reflection and fun, not financial, medical or legal advice<br>Questions? <a href="mailto:inyeon.seoul@gmail.com">inyeon.seoul@gmail.com</a></p></div>
