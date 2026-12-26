@@ -15,7 +15,7 @@ def old_phones(c):
         o.append(sel.strip()+'{'+';'.join(d)+'}')
     return '\n@supports not (width:1cqw){'+'\n'.join(o)+'}\n'
 css+=old_phones(css)
-js='\n'.join(rd(f) for f in ['v19.js','share.js','shop.js','reveal.js','reveal_hook.js','deep.js','more.js','guard.js','read.js','ask.js','match.js','city.js','privacy.js','paper.js','you.js','dots.js'])
+js='\n'.join(rd(f) for f in ['v19.js','share.js','shop.js','reveal.js','reveal_hook.js','deep.js','more.js','guard.js','uneasy.js','read.js','ask.js','match.js','city.js','privacy.js','paper.js','you.js','dots.js'])
 layer='\n<style id="v19css">'+css+'</style>\n<script id="v19js">'+js+'</script>\n'
 j=base.rindex('</body>')
 out=base[:j]+layer+base[j:]
