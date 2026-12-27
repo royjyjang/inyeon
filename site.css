@@ -1,0 +1,169 @@
+html,body{margin:0;height:100%;background:#4938cc}#inyeon{position:fixed!important;left:0;top:0;right:0;bottom:0}
+/* INYEON SEOUL: a wall of sixty cards, one that came forward, one sentence, one dark box, one white button.
+   Drawn at 390 x 664 (the part of a phone page that shows before scrolling). 1u is one of those 390 parts, so every edge is set at its real size and stays sharp */
+@font-face{font-family:Tilt;src:url(fonts/tilt-warp.woff2?v=09fc4b4b) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:Fig;src:url(fonts/figtree.woff2?v=822cfe55) format("woff2");font-weight:300 900;font-display:block}
+@font-face{font-family:Hansans;src:url(fonts/black-han-sans.woff2?v=7258eaa9) format("woff2");font-weight:400;font-display:block}
+.screen{position:relative;overflow:hidden;overflow:clip;container-type:size;background:var(--bg);color:var(--ink);font-family:Fig,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:none;-webkit-user-select:none;user-select:none}
+.screen *{margin:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.room,.stage,.sheet{--u:min(100cqw / 390,100cqh / 664);--v:min(100cqw / 390,100cqh / 664)}
+.stage{position:absolute;left:calc(50% - calc(195*var(--u)));top:calc(50% - calc(332*var(--u)));width:calc(390*var(--u));height:calc(664*var(--u))}
+
+/* the wall: sixty cards leaning away. it sinks into the colour of the page towards the top and at its foot, so the card in front stays the brightest thing */
+.room{position:absolute;left:0;right:0;top:calc(50% - calc(332*var(--u)));height:calc(400*var(--u));overflow:hidden;overflow:clip;pointer-events:none;transition:opacity .6s cubic-bezier(.23,1,.32,1),visibility 0s;-webkit-mask-image:linear-gradient(180deg,transparent calc(32*var(--u)),rgba(0,0,0,.34) calc(96*var(--u)),rgba(0,0,0,.72) calc(208*var(--u)),#000 calc(280*var(--u)),#000 calc(338*var(--u)),transparent calc(390*var(--u)));mask-image:linear-gradient(180deg,transparent calc(32*var(--u)),rgba(0,0,0,.34) calc(96*var(--u)),rgba(0,0,0,.72) calc(208*var(--u)),#000 calc(280*var(--u)),#000 calc(338*var(--u)),transparent calc(390*var(--u)))}
+.scene,.air{position:absolute;top:0;width:calc(390*var(--u));height:calc(400*var(--u));perspective:calc(700*var(--u));perspective-origin:calc(195*var(--u)) calc(160*var(--u));pointer-events:none}.scene{left:calc(50% - calc(195*var(--u)))}.air{left:0}
+.plane{position:absolute;left:calc(-85*var(--u));bottom:calc(62*var(--u));width:calc(560*var(--u));height:0;transform-origin:50% 100%;transform:rotateX(46deg);transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.shelf{position:absolute;bottom:0;display:block;will-change:transform}
+.mine .room{opacity:.5}.reading .room{opacity:.22}
+.row{position:absolute;left:calc(22*var(--u));right:calc(22*var(--u));top:calc(17*var(--u));display:flex;justify-content:space-between;font-size:calc(12*var(--u));line-height:calc(14*var(--u))}
+.screen .row button{position:relative;height:calc(14*var(--u));padding:0;font:500 calc(12*var(--u))/calc(14*var(--u)) Fig,system-ui,sans-serif;white-space:nowrap}.row button::after{content:"";position:absolute;inset:calc(-16*var(--u)) calc(-12*var(--u))}
+.screen .row .brand{font:400 calc(12*var(--u))/calc(14*var(--u)) Tilt,Fig,sans-serif;letter-spacing:.02em}
+.hint{position:absolute;left:0;right:0;top:calc(37*var(--u));text-align:center;font-size:calc(12*var(--u));line-height:calc(14*var(--u));font-weight:500;pointer-events:none}
+.screen h1{position:absolute;display:flex;flex-direction:column;align-items:flex-start;left:calc(21*var(--u));right:calc(20*var(--u));bottom:calc(188*var(--u));font:400 calc(41*var(--u))/1 Tilt,Fig,sans-serif;letter-spacing:-.035em;white-space:nowrap;outline:0}
+.screen h1 span{display:block;overflow:hidden;overflow:clip;overflow-clip-margin:0;margin:-.12em -.1em -.2em;padding:.12em .1em .2em}.screen h1 i{display:inline-block;font-style:normal;will-change:transform}
+
+/* the card. the drawing is 228 units wide and stands 212 wide on the page, so inside it the unit is a little smaller */
+.fly{position:absolute;left:0;top:0;width:calc(212*var(--u));height:calc(307.4*var(--u));margin:calc(-153.7*var(--u)) 0 0 calc(-106*var(--u))!important;will-change:transform}
+.hold{--u:calc(var(--v) * .92982);position:absolute;inset:0;perspective:calc(1200*var(--u));pointer-events:auto;touch-action:none;-webkit-touch-callout:none;cursor:grab;outline:0;border-radius:calc(12.5*var(--u))}
+.hold i{position:absolute;display:block;pointer-events:none}
+.far,.near{position:absolute;pointer-events:none;will-change:transform,opacity}.far{left:calc(-66*var(--u));top:calc(-66*var(--u));width:calc(360*var(--u));height:calc(463*var(--u))}.near{left:calc(-18*var(--u));top:calc(-18*var(--u));width:calc(264*var(--u));height:calc(367*var(--u))}
+.turn{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform}
+.core,.back,.front{position:absolute;inset:0;border-radius:calc(12.5*var(--u))}
+.core{background:var(--edge);transform:translateZ(calc(-1.2*var(--u)))}.core+.core{transform:translateZ(calc(-2.4*var(--u)))}.core+.core+.core{transform:translateZ(calc(-3.6*var(--u)))}
+.back{background:var(--card);transform:translateZ(calc(-4.6*var(--u))) rotateY(180deg);-webkit-backface-visibility:hidden;backface-visibility:hidden;display:grid;place-items:center;overflow:hidden}
+.back b{font:400 calc(14.1*var(--u))/1 Tilt,Fig,sans-serif;color:#2c1f22}
+.front{overflow:hidden;background:var(--c);-webkit-backface-visibility:hidden;backface-visibility:hidden}.front.under{transform:translateZ(calc(-.4*var(--u)))}
+.front .w{position:absolute;inset:0;color:#2c1f22;will-change:transform;pointer-events:none}
+.nm{position:absolute;left:calc(16.4*var(--u));top:calc(13.7*var(--u));font:400 calc(33.3*var(--u))/.95 Tilt,Fig,sans-serif;letter-spacing:-.035em;white-space:nowrap}.kr{position:absolute;left:calc(16.9*var(--u));top:calc(81.4*var(--u));font:400 calc(13.7*var(--u))/1.2 Hansans,sans-serif;white-space:nowrap}
+.no{position:absolute;right:calc(16*var(--u));top:calc(17.3*var(--u));text-align:right;font:600 calc(8.45*var(--u))/1.32 Fig,system-ui,sans-serif}.no b{display:block;font:700 calc(9.35*var(--u))/1.25 "Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif}
+.who{position:absolute;inset:0;transform-origin:50% 100%;will-change:transform}
+.l{position:absolute;left:calc(-13.6*var(--u));top:calc(101.76*var(--u));width:calc(255.2*var(--u));height:calc(263.18*var(--u));overflow:visible;will-change:transform;pointer-events:none}
+.ears{transform-origin:50% 62%}
+/* light on the card itself, under the words and the character, so they stand clear of it */
+.sheen{left:-160%;top:0;width:420%;height:100%;will-change:transform;background:linear-gradient(112deg,transparent 40.5%,rgba(255,255,255,.34) 45.6%,rgba(255,255,255,.1) 48.4%,rgba(255,255,255,.22) 50.6%,transparent 54.5%)}
+.rare .sheen{background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.26) 38%,rgba(255,240,170,.46) 41.5%,rgba(255,255,255,.7) 45%,rgba(255,206,238,.5) 48%,rgba(255,255,255,.3) 50.5%,rgba(190,238,255,.5) 54%,rgba(255,255,255,.36) 57%,transparent 62%)}
+.glint{left:-60%;top:0;width:220%;height:100%;opacity:0;will-change:transform,opacity;background:linear-gradient(112deg,transparent 42%,rgba(255,255,255,.12) 44.5%,rgba(255,255,255,.86) 48.6%,rgba(255,255,255,.3) 50%,rgba(255,255,255,.62) 51.2%,transparent 55%)}
+.rare .glint{background:linear-gradient(112deg,transparent 39%,rgba(255,236,150,.75) 43.5%,rgba(255,255,255,.92) 47%,rgba(255,176,228,.8) 50%,rgba(168,236,255,.85) 53.5%,transparent 58%)}
+.lit,.dim{inset:0;opacity:0;will-change:opacity}.lit{background:linear-gradient(150deg,#fff,rgba(255,255,255,.35))}.dim{background:var(--cd)}
+.rim{inset:0;border-radius:inherit;box-shadow:inset 0 0 0 calc(.75*var(--u)) rgba(255,255,255,.34),inset 0 calc(1*var(--u)) calc(.5*var(--u)) rgba(255,255,255,.4)}
+
+/* ---------- under the headline ---------- */
+/* two arrangements. in: something to fill in, then the white button, then a small line. on: a line, the white button, a dark one under it */
+.low,.part{position:absolute;inset:0;pointer-events:none}.low{left:calc(22*var(--u));right:calc(22*var(--u))}
+.at{position:absolute;left:0;right:0;pointer-events:auto}.screen .go{position:absolute;left:0;right:0;pointer-events:auto}
+[data-lay=in] .box{top:calc(494*var(--u))}[data-lay=in] .go{top:calc(552*var(--u))}[data-lay=in] .under{top:calc(606*var(--u));height:calc(39*var(--u))}
+[data-lay=on] h1{bottom:calc(206*var(--u))}[data-lay=on] .line{top:calc(464*var(--u));height:calc(66*var(--u))}[data-lay=on] .go{top:calc(536*var(--u))}[data-lay=on] .second{top:calc(598*var(--u));height:calc(46*var(--u))}
+.g{display:flex;height:calc(50*var(--u));border-radius:calc(14*var(--u));background:var(--box);color:var(--on)}
+.g label{position:relative;display:block;flex:var(--w)}.g label:nth-child(1){--w:1.16}.g label:nth-child(2){--w:.9}.g label:nth-child(3){--w:1.02}
+.g label span,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.g label+label::before{content:"";position:absolute;left:0;top:calc(13*var(--u));bottom:calc(13*var(--u));width:1px;background:var(--on);opacity:.2}
+.g label::after{content:"";position:absolute;right:calc(15*var(--u));top:50%;width:calc(6.5*var(--u));height:calc(6.5*var(--u));border:solid var(--on);border-width:0 calc(1.7*var(--u)) calc(1.7*var(--u)) 0;transform:translateY(calc(-6*var(--u))) rotate(45deg);opacity:.7;pointer-events:none}
+.g select,.g input{appearance:none;-webkit-appearance:none;display:block;width:100%;height:calc(50*var(--u));padding:0 calc(26*var(--u)) 0 calc(15*var(--u));border:0;border-radius:calc(14*var(--u));background:none;color:var(--on);font:560 16.5px/1.2 Fig,system-ui,sans-serif;font-size:max(16px,calc(16.5*var(--u)));outline-offset:-3px;touch-action:manipulation}
+.g input{padding:0 calc(15*var(--u));text-align:left;-webkit-user-select:text;user-select:text}.g input::placeholder{color:var(--on);opacity:.62}
+.g select option{color:#17171a;background:#fff}
+.g .bad select,.g.bad{box-shadow:inset 0 0 0 2px var(--on)}.g .bad select{border-radius:calc(14*var(--u))}
+.line{display:flex;flex-direction:column;justify-content:center;font-size:calc(16.5*var(--u));line-height:1.26;font-weight:540}.line p{text-wrap:balance}.line .small{font-size:calc(13*var(--u));line-height:1.3;font-weight:500;text-wrap:pretty}
+.screen button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+/* the one white button, and the dark ones: a choice, a list, the way on inside a pile */
+.screen .go,.screen .main{display:block;height:calc(54*var(--u));padding:0;border-radius:calc(14*var(--u));background:var(--btn);color:var(--word);font:400 calc(18*var(--u))/1 Tilt,Fig,sans-serif;letter-spacing:-.02em;text-align:center;overflow:hidden;overflow:clip;transition:transform .16s cubic-bezier(.23,1,.32,1),opacity .16s}
+.screen .go:active,.screen .main:active,.too:active{transform:scale(.97);transition-duration:.08s}.screen .go.off{opacity:0;visibility:hidden}
+/* while something is on its way, the button fills from the left */
+.go::before{content:"";position:absolute;inset:0;background:currentColor;opacity:0;transform:scaleX(var(--p,0));transform-origin:0 50%;transition:opacity .2s}.go.wait::before{opacity:.16}
+.go i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;will-change:transform}
+.screen .too{display:flex;align-items:center;justify-content:center;width:100%;min-height:calc(46*var(--u));padding:calc(6*var(--u)) calc(14*var(--u));border-radius:calc(14*var(--u));background:var(--box);color:var(--on);font:560 calc(16*var(--u))/1.18 Fig,system-ui,sans-serif;text-align:center;text-wrap:balance;transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.second{display:flex;gap:calc(8*var(--u))}.second .too{height:calc(46*var(--u))}
+[data-lay=on] .grid{bottom:calc(20*var(--u));display:grid;grid-template-columns:1fr 1fr;gap:calc(8*var(--u))}.grid .too:last-child:nth-child(odd){grid-column:1/3}
+.under{display:flex;justify-content:center;align-items:flex-start;gap:calc(14*var(--u))}
+.screen .n{margin:0;padding-top:calc(13*var(--u));font-size:calc(12*var(--u));line-height:calc(14*var(--u));font-weight:500;text-align:center;text-wrap:balance}.n.say{font-weight:700}.n.say+.again{display:none}.under .n.say:not(:only-child){text-align:center}.n{-webkit-user-select:text;user-select:text}button.n{width:100%}
+.under .n+.again{margin-left:auto}.under .n:not(:only-child){text-align:left}
+.screen .again{flex:none;height:calc(38*var(--u));padding:0 calc(2*var(--u));font-size:calc(14*var(--u));line-height:calc(16*var(--u));font-weight:560;text-decoration:underline;text-underline-offset:calc(3*var(--u));text-decoration-thickness:1px}
+/* where one is in a pile: back, a list of everything, on. the same box as the birthday */
+.steps{display:flex;width:100%;height:calc(46*var(--u));border-radius:calc(14*var(--u));background:var(--box);color:var(--on)}
+.steps button{position:relative;height:calc(46*var(--u));border-radius:calc(14*var(--u))}.steps .prev,.steps .next{flex:0 0 calc(76*var(--u))}.screen .steps .mid{flex:1;font:560 calc(15.5*var(--u))/1.2 Fig,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.steps button+button::before{content:"";position:absolute;left:0;top:calc(12*var(--u));bottom:calc(12*var(--u));width:1px;background:var(--on);opacity:.2}
+.steps .prev::after,.steps .next::after{content:"";position:absolute;left:50%;top:50%;width:calc(8.5*var(--u));height:calc(8.5*var(--u));border:solid var(--on);border-width:0 calc(2*var(--u)) calc(2*var(--u)) 0;transform:translate(-68%,-50%) rotate(-45deg)}.steps .prev::after{transform:translate(-32%,-50%) rotate(135deg)}
+.steps button:active{opacity:.6}
+/* three numbers in one box */
+.three{display:flex;width:100%;height:calc(46*var(--u));border-radius:calc(14*var(--u));background:var(--box);color:var(--on)}.three div{position:relative;flex:1;display:flex;align-items:center;justify-content:center;gap:calc(7*var(--u));font:500 calc(13*var(--u))/1 Fig,system-ui,sans-serif}.three b{font:400 calc(19*var(--u))/1 Tilt,Fig,sans-serif}.three div+div::before{content:"";position:absolute;left:0;top:calc(12*var(--u));bottom:calc(12*var(--u));width:1px;background:var(--on);opacity:.2}
+.screen :focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}.g select:focus-visible,.g input:focus-visible,.steps button:focus-visible{outline-color:var(--on);outline-offset:-3px}.screen h1:focus-visible,.sheet:focus-visible,.page h2:focus-visible,.sheet h2:focus-visible{outline:0}
+[hidden]{display:none!important}
+/* what is sent, shown here when the phone cannot open its own share sheet */
+#send{position:fixed;inset:0;z-index:30;background:rgba(12,12,16,.95);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px;box-sizing:border-box;font:560 15px/1.3 Fig,system-ui,sans-serif;text-align:center}#send img,#send video{max-width:100%;max-height:calc(100% - 62px);flex:none;border-radius:14px;display:block}#send p{margin:0}#send>div{flex:none;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}#send a,#send button{display:block;height:46px;padding:0 24px;border:0;border-radius:14px;background:#fff;color:#17171c;font:700 16px/46px Fig,system-ui,sans-serif;text-decoration:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .16s cubic-bezier(.23,1,.32,1)}#send a+button{background:rgba(255,255,255,.16);color:#fff}#send a:active,#send button:active{transform:scale(.97)}
+
+/* ---------- the pile: one thing on a card ---------- */
+.pile{position:absolute;left:0;top:0;width:calc(330*var(--u));height:calc(478.5*var(--u));margin:calc(-239.25*var(--u)) 0 0 calc(-165*var(--u))!important;pointer-events:auto;touch-action:none;will-change:transform}
+.away{visibility:hidden!important;pointer-events:none!important}.away *{visibility:hidden!important;pointer-events:none!important}
+.turner{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.pages{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}.pback{position:absolute;inset:0;border-radius:calc(18*var(--u));background:var(--card);transform:rotateY(180deg);-webkit-backface-visibility:hidden;backface-visibility:hidden;display:grid;place-items:center}
+.pback b{font:400 calc(20*var(--u))/1 Tilt,Fig,sans-serif;color:#2c1f22}.page-room{position:absolute;inset:0;visibility:hidden;pointer-events:none;contain:strict}
+.alone .page[inert]{visibility:hidden}
+.page{--rule:rgba(44,31,34,.22);position:absolute;inset:0;border-radius:calc(18*var(--u));overflow:hidden;background:var(--c);color:#2c1f22;padding:calc(18*var(--u)) calc(22*var(--u)) calc(20*var(--u));box-shadow:0 0 0 calc(.5*var(--u)) rgba(40,16,90,.1),0 calc(12*var(--u)) calc(30*var(--u)) rgba(18,6,80,.3)}
+.page *{margin:0;box-sizing:border-box}
+.top{display:flex;justify-content:space-between;gap:calc(12*var(--u));font:700 calc(13*var(--u))/calc(18*var(--u)) Fig,system-ui,sans-serif}
+.page h2{margin-top:calc(12*var(--u));font:400 calc(31*var(--u))/1.03 Tilt,Fig,sans-serif;letter-spacing:-.032em;text-wrap:balance;outline:0}
+.page h2.small{margin-top:calc(9*var(--u));font-size:calc(18*var(--u));line-height:1.15;letter-spacing:-.02em}
+.text{margin-top:calc(14*var(--u));font:490 max(16px,calc(16.5*var(--u)))/1.43 Fig,system-ui,sans-serif;-webkit-user-select:text;user-select:text}
+.text p,.li{text-wrap:pretty}.text p+p,.text .li+p,.text figure+p{margin-top:.62em}
+.text b{font-weight:750}.text .big b,.text .say b,.text .last b{font-weight:400}.text em{font-style:normal;font-weight:650}
+.text h3{font:400 calc(18*var(--u))/1.2 Tilt,Fig,sans-serif;letter-spacing:-.015em}.text *+h3{margin-top:calc(15*var(--u))}.text h3+.li{border-top:0;padding-top:calc(5*var(--u))}
+.text p+.li,.text figure+.li{margin-top:calc(15*var(--u))}.li{padding:calc(8*var(--u)) 0;border-top:1px solid var(--rule)}.li:first-child{border-top:0;padding-top:0}.li b:first-child{display:block;font:400 calc(16.5*var(--u))/1.3 Tilt,Fig,sans-serif;letter-spacing:-.01em}
+.text p.say,.text p.last{font:400 calc(25*var(--u))/1.16 Tilt,Fig,sans-serif;letter-spacing:-.025em;text-wrap:balance}.text p.say+p{margin-top:.8em}
+.text p.big{font:400 calc(var(--fs) * var(--u))/1.18 Tilt,Fig,sans-serif;letter-spacing:-.022em;text-wrap:pretty}
+.text p.hero{font:400 calc(var(--fs) * var(--u))/.94 Tilt,Fig,sans-serif;letter-spacing:-.04em;text-wrap:balance}.text .hero+.li{margin-top:calc(22*var(--u))}
+.dots{display:flex;gap:calc(7*var(--u));padding:calc(8*var(--u)) 0 calc(4*var(--u))}.dots i{width:calc(19*var(--u));height:calc(19*var(--u));border-radius:50%;background:#2c1f22}
+.text p.how,.text figcaption{font-size:max(13px,calc(13.5*var(--u)));line-height:1.4;font-weight:520}.text *+p.how{margin-top:.9em}
+/* twelve months in one row */
+.bars{margin-top:calc(14*var(--u))}.bars:first-child{margin-top:0}
+.plot{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:calc(4*var(--u));height:calc(104*var(--u));margin-top:calc(10*var(--u))}
+.plot>div{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}.plot i{display:block;flex:none;height:calc(calc(84*var(--u)) * var(--h));border-radius:calc(4*var(--u));background:rgba(44,31,34,.26)}.plot small{flex:none;height:calc(20*var(--u));padding-top:calc(4*var(--u));font:650 max(11px,calc(11.5*var(--u)))/calc(16*var(--u)) Fig,system-ui,sans-serif;text-align:center}
+.plot .now i,.key .now::before{box-shadow:inset 0 0 0 calc(2*var(--u)) #2c1f22}.plot .now small{font-weight:800;text-decoration:underline;text-underline-offset:calc(2.5*var(--u));text-decoration-thickness:calc(1.6*var(--u))}.plot .hi i,.key .hi::before{background:#2c1f22}.plot .lo i{background:none;box-shadow:inset 0 0 0 calc(1.8*var(--u)) #2c1f22}
+.key{display:flex;flex-wrap:wrap;gap:calc(4*var(--u)) calc(16*var(--u));margin-top:calc(9*var(--u))!important;font-size:max(13px,calc(14*var(--u)));font-weight:650;line-height:1.3}.key span{display:flex;align-items:center;gap:calc(6*var(--u))}.key span::before{content:"";flex:none;width:calc(11*var(--u));height:calc(11*var(--u));border-radius:calc(3*var(--u));background:rgba(44,31,34,.26)}.key .lo::before{background:none;box-shadow:inset 0 0 0 calc(1.8*var(--u)) #2c1f22}
+/* somebody at the edge of the card */
+.bust{position:absolute;pointer-events:none;width:calc(228*var(--u));height:calc(330.6*var(--u));--u:calc(var(--v) * var(--k))}
+/* what they asked stands over the answer, and the line of help right under it */
+.quote{font:600 max(14px,calc(15*var(--u)))/1.34 Fig,system-ui,sans-serif;text-wrap:pretty}.page .quote{margin-top:calc(13*var(--u))}
+.help{font:500 max(13px,calc(13*var(--u)))/1.38 Fig,system-ui,sans-serif}.help a{font-weight:700;text-underline-offset:calc(2.5*var(--u));text-decoration-thickness:1px}.page .help{margin-top:calc(9*var(--u));padding:calc(9*var(--u)) 0;border:solid rgba(44,31,34,.22);border-width:1px 0}.page .help+h2{margin-top:calc(15*var(--u))}.page .quote+h2{margin-top:calc(9*var(--u))}
+.screen a{color:inherit;touch-action:manipulation}
+.screen .page .in{position:relative;padding:0;font-family:inherit;font-size:inherit;line-height:inherit;font-weight:700;text-decoration:underline;text-underline-offset:calc(3*var(--u));text-decoration-thickness:1px;color:#2c1f22;text-align:left}
+.screen .page .add{display:block;width:100%;height:calc(46*var(--u));margin-top:calc(16*var(--u));border-radius:calc(12*var(--u));background:#2c1f22;color:#fff;font:560 calc(16*var(--u))/1 Fig,system-ui,sans-serif}
+.night{--rule:rgba(255,255,255,.34);color:#fff}
+/* what is still closed: a title, and somebody who will not tell */
+.page .in::after{content:"";position:absolute;inset:calc(-14*var(--u)) calc(-10*var(--u))}
+/* a card to write on */
+.blank .text{margin-top:calc(16*var(--u));font-size:0}.blank textarea{display:block;width:100%;height:calc(236*var(--u));padding:0;border:0;background:none;resize:none;color:#2c1f22;caret-color:#2c1f22;font:400 calc(30*var(--u))/1.1 Tilt,Fig,sans-serif;letter-spacing:-.03em;outline:0;touch-action:manipulation;-webkit-user-select:text;user-select:text}.blank textarea::placeholder{color:#2c1f22;opacity:.42}
+.screen .blank textarea:focus-visible{outline:0}.typing .blank{height:var(--tall)}.typing .blank textarea{height:calc(150*var(--u))}.typing .bust{transform:scale(.7);transform-origin:100% 100%}
+.blank .n{position:absolute;left:calc(22*var(--u));bottom:calc(20*var(--u));width:calc(150*var(--u));color:#2c1f22;text-align:left!important;font-size:max(13px,calc(13*var(--u)))!important;line-height:1.3!important}
+/* a birthday, as four pairs of letters */
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:calc(14*var(--u))!important;text-align:center}.four div{padding:calc(2*var(--u)) calc(2*var(--u)) calc(8*var(--u));border-radius:calc(10*var(--u))}.four small{display:block;font:600 max(12px,calc(12*var(--u)))/calc(20*var(--u)) Fig,system-ui,sans-serif}.four b{display:block;font:700 calc(25*var(--u))/1.2 "Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif}.four span{display:block;font:560 max(12px,calc(12*var(--u)))/1.3 Fig,system-ui,sans-serif}.four b+span{margin-top:calc(3*var(--u))}.four .me{background:rgba(255,255,255,.5)}
+.score{font:400 calc(74*var(--u))/.9 Tilt,Fig,sans-serif!important;letter-spacing:-.04em}
+
+/* ---------- a question on a small card ---------- */
+.nm.ask{right:calc(14*var(--u));font-size:calc(var(--fs) * var(--u));line-height:.98;white-space:normal;text-wrap:balance}
+
+/* ---------- two cards next to each other ---------- */
+.tile{left:50%;top:calc(284*var(--u));width:calc(92*var(--u));height:calc(60*var(--u));margin-left:calc(-46*var(--u))!important;border-radius:calc(14*var(--u));background:var(--box);color:var(--on);display:grid;place-items:center;font:400 calc(40*var(--u))/1 Tilt,Fig,sans-serif;letter-spacing:-.03em;right:auto;pointer-events:none}
+
+/* ---------- a screen of words: everything that is a list ---------- */
+.sheet{position:absolute;inset:0;z-index:5;overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:var(--bg);outline:0}
+.sheet .in{position:relative;width:calc(390*var(--u));min-height:100%;margin:0 auto;padding:calc(50cqh - calc(332*var(--u)) + calc(50*var(--u))) calc(22*var(--u)) calc(34*var(--u));display:flex;flex-direction:column}.sheet .row{top:calc(50cqh - calc(332*var(--u)) + calc(17*var(--u)))}
+.sheet h2{font:400 calc(34*var(--u))/1.02 Tilt,Fig,sans-serif;letter-spacing:-.035em;text-wrap:balance;margin-top:calc(12*var(--u))}.sheet h3{font:400 calc(19*var(--u))/1.1 Tilt,Fig,sans-serif;letter-spacing:-.015em;margin-top:calc(26*var(--u))}
+.sheet p{font-size:max(15px,calc(16*var(--u)));line-height:1.38;font-weight:500;text-wrap:pretty}.sheet h2+p{margin-top:calc(9*var(--u))}.sheet .quote{font-size:max(15px,calc(16.5*var(--u)))}.sheet .help{margin-top:calc(8*var(--u));font-size:max(14px,calc(14.5*var(--u)))}.sheet .said{margin-top:calc(12*var(--u));font-size:max(15px,calc(16*var(--u)));line-height:1.42;font-weight:500}.sheet .said p+p{margin-top:.7em}.sheet .said a{font-weight:700;text-underline-offset:calc(2.5*var(--u));white-space:nowrap}
+.sheet .rows+.little{margin-top:calc(16*var(--u))}.sheet .little{font-size:max(13px,calc(13*var(--u)));line-height:1.42;font-weight:500}
+.rows{display:flex;flex-direction:column;gap:calc(8*var(--u));margin-top:calc(18*var(--u))!important}.sheet .rows .too{min-height:calc(50*var(--u));justify-content:space-between;gap:calc(12*var(--u));padding:calc(9*var(--u)) calc(16*var(--u));text-align:left;text-wrap:pretty}.sheet .closed{color:rgba(255,255,255,.74)}.rows .too small{flex:none;font:500 max(13px,calc(13*var(--u)))/1.2 Fig,system-ui,sans-serif;opacity:.86}
+.sheet .again{align-self:center;height:calc(46*var(--u));margin-top:calc(10*var(--u))}
+.big-rows{display:flex;flex-direction:column;align-items:flex-start;margin-top:calc(10*var(--u))!important}.screen .big-rows button{padding:calc(7*var(--u)) 0;font:400 calc(31*var(--u))/1.1 Tilt,Fig,sans-serif;letter-spacing:-.03em;text-align:left;transition:opacity .16s}.big-rows button:active{opacity:.6}
+.foot{margin-top:auto!important;padding-top:calc(26*var(--u));display:flex;flex-wrap:wrap;gap:calc(4*var(--u)) calc(20*var(--u))}.screen .foot button,.foot a{height:calc(36*var(--u));padding:0;font:560 max(14px,calc(14*var(--u)))/calc(36*var(--u)) Fig,system-ui,sans-serif;text-decoration:underline;text-underline-offset:calc(3*var(--u));text-decoration-thickness:1px}
+.sheet .main{position:relative;width:100%;margin-top:calc(8*var(--u));line-height:calc(54*var(--u));text-decoration:none;flex:none}
+/* a small still card in a list or a picture */
+.mini{position:absolute;--u:calc(var(--v) * var(--k));width:calc(228*var(--u));height:calc(330.6*var(--u));border-radius:calc(12.5*var(--u));overflow:hidden;box-shadow:0 calc(6*var(--u)) calc(26*var(--u)) rgba(18,6,80,.34)}
+.mini{left:50%;top:0;transform-origin:50% 60%}.mini *{will-change:auto!important}
+.fan{position:relative;height:calc(222*var(--u));margin-top:calc(16*var(--u))!important;flex:none}
+/* the two ways to pay, in one box */
+.pay{display:flex;margin-top:calc(16*var(--u))!important;border-radius:calc(14*var(--u));background:var(--box);color:var(--on);flex:none}.pay label{position:relative;flex:1;display:block;height:calc(90*var(--u));padding:calc(12*var(--u)) calc(14*var(--u)) 0;border-radius:calc(14*var(--u));cursor:pointer;touch-action:manipulation}.pay input{position:absolute;opacity:0;pointer-events:none}.pay b{display:block;font:400 calc(25*var(--u))/1 Tilt,Fig,sans-serif;letter-spacing:-.03em}.pay span{display:block;margin-top:calc(5*var(--u));font:560 max(13px,calc(13.5*var(--u)))/1.25 Fig,system-ui,sans-serif}.pay label.on{box-shadow:inset 0 0 0 calc(2.5*var(--u)) var(--on)}.pay label:has(:focus-visible){outline:2.5px solid var(--ink);outline-offset:2px}
+.why{margin-top:calc(12*var(--u))!important;padding:0;list-style:none}.why li{font-size:max(13px,calc(13.5*var(--u)));line-height:1.42;font-weight:500}.why li+li{margin-top:calc(5*var(--u))}.why+.little{margin-top:calc(14*var(--u))}
+.inside{margin-top:calc(12*var(--u))!important}.inside div{display:flex;justify-content:space-between;gap:calc(14*var(--u));padding:calc(10*var(--u)) 0;border-top:1px solid rgba(255,255,255,.24);font-size:max(15px,calc(15.5*var(--u)));line-height:1.3;font-weight:540}.inside div b{flex:none;font-weight:700}
+.g input::-webkit-calendar-picker-indicator{filter:invert(1);opacity:.7;margin:0}.g input::-webkit-date-and-time-value{text-align:left}.sheet .field{margin-top:calc(8*var(--u))!important;flex:none;align-items:center}.sheet p+.field{margin-top:calc(18*var(--u))!important}.field b{flex:none;width:calc(62*var(--u));padding-left:calc(16*var(--u));font:560 max(14px,calc(14.5*var(--u)))/1.2 Fig,system-ui,sans-serif;opacity:.78}.field input{flex:1;min-width:0;padding-left:0!important}
+/* an iPhone writes the time in the middle of its box only as long as the box is a flexible one */
+.field input[type=time]{display:flex;align-items:center}
+/* the ring stands around the whole box, not through its words */
+.screen .field input:focus-visible{outline:0}.field:focus-within{outline:2.5px solid var(--on);outline-offset:-3px}.sheet .cities{margin-top:calc(8*var(--u))!important}
