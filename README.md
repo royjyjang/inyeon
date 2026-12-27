@@ -1,3 +1,3 @@
-# INYEON
+# INYEON SEOUL
 
-Korean birth type site (static). `index.html` is built by `src/build.py` from the base page plus the v19 layer (`src/*.css`, `src/*.js`).
+The site at https://inyeonseoul.com. This folder is the finished site: every file is served as it stands, and nothing is built here.
