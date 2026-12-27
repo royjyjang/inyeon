@@ -31,8 +31,8 @@ const Inyeon = (() => {
     box.innerHTML = `<div class="room" aria-hidden="true"><div class="scene"><div class="plane"></div></div></div><div class="stage"><header class="row"><button type="button" class="to-back" hidden>Back</button><button type="button" class="brand">INYEON SEOUL</button><button type="button" class="wis">Saju is how Korea reads a birthday</button><button type="button" class="to-menu" hidden>Menu</button></header><p class="hint"></p><h1 tabindex="-1"></h1>
 <div class="air"><div class="fly two away"><div class="hold"></div></div><div class="fly one"><div class="hold"></div></div><div class="pile away"></div></div><form class="low" novalidate><div class="part"></div><button class="go" type="submit"><i></i></button></form></div><div class="sheet" hidden tabindex="-1"></div>`;
     const $ = (s, r = box) => r.querySelector(s), st = $(".stage"), h = $("h1"), F = $("form"), go = $(".go"), hint = $(".hint"), sheet = $(".sheet"), flyE = $(".one"), twoE = $(".two"), pileE = $(".pile"), bar = { back: $(".to-back"), brand: $(".brand"), wis: $(".wis"), menu: $(".to-menu") };
-    /* somebody who was here before and is remembered comes back to their own card */
-    const last = E.last(), known = last && E.born(last), old = known && !known.error ? known : null; if (old) first = old.no;
+    /* the door opens on the first screen, for everybody. where this phone still knows a birthday, it stands in the box already. only the link on a receipt leads past it: the reading they paid for opens from their own card */
+    const last = E.last(), known = last && E.born(last), old = known && !known.error ? known : null, code = /[?&]code=/.test(location.search), past = !!old && code, resumed = history.state?.inyeon != null; if (past) first = old.no;
     let me = old, who = "", film = null, turn = 0, u = 1, label = "", busy = false, moving = true, still = 0, home = null, from = null, part = $(".part"), main = null, centre = "card", V = {}, hurry = null, duo = null; const used = [first];
     const card = Alive.card($(".one .hold"), first, calm), wall = Wall.make($(".plane")), fly = Wall.flight(flyE, wall, WIDE, (k) => card.shade(k)), bring = Wall.flight(pileE, wall, Deck.W, () => {});
     const pile = Deck.make(pileE, { life: card, calm, who: () => me?.no || first, turned: (i, at) => V.turned?.(i, at), before: () => V.before?.(), after: () => V.after?.() });
@@ -82,7 +82,8 @@ const Inyeon = (() => {
       });
       /* [month, day, year], or null and a word about what is missing */
       const read = () => { if (B.every((b) => b.value)) return B.map((b) => +b.value); B.forEach((b) => b.parentNode.classList.toggle("bad", !b.value)); say(`Pick ${other ? "their" : "your"} ` + list(["month", "day", "year"].filter((_, i) => !B[i].value))); card.shake(); return null; };
-      return { e, read, empty: () => B.every((b) => !b.value && b !== document.activeElement), set(d) { const [y, m, dd] = d.split("-").map(Number); B[0].value = m; B[2].value = y; dayBox(); B[1].value = dd; } };
+      let filled = "||"; const now = () => B.map((b) => b.value).join("|"); /* still: nobody has touched it */
+      return { e, read, empty: () => B.every((b) => !b.value && b !== document.activeElement), still: () => now() === filled && !B.includes(document.activeElement), set(d) { const [y, m, dd] = d.split("-").map(Number); B[0].value = m; B[2].value = y; dayBox(); B[1].value = dd; filled = now(); } };
     }
 
     /* ---------- the cards on the wall take turns ---------- */
@@ -146,16 +147,19 @@ const Inyeon = (() => {
     function alone() { if (!duo?.on) return; duo.on = false; twoE.classList.add("away"); duo.c.film(true); fly.straight(true); fly.stand(211, 1); if (calm) fly.settle(); }
 
     /* ---------- where we are, and the way back ---------- */
-    const trail = [{ v: old ? "mine" : "home" }]; let here = 0, flat = false, jump = null; const mark = (f) => { if (!flat) try { history[f]({ inyeon: here }, ""); } catch (e) { flat = true; } };
+    const trail = [past ? { v: "mine" } : { v: "home", known: 1 }]; let here = 0, flat = false, jump = null; const mark = (f) => { if (!flat) try { history[f]({ inyeon: here }, ""); } catch (e) { flat = true; } };
     const to = (v, a = {}) => { trail.length = ++here; trail.push({ v, ...a }); mark("pushState"); show(1); }, instead = (v, a = {}) => { trail[here] = { v, ...a }; show(1); }, back = () => { if (flat) { here = Math.max(0, here - 1); show(-1); } else history.back(); };
     /* a reading that was paid for does not lead back to the till: everything between it and the character is forgotten */
-    function root(then) { const n = trail.findIndex((s) => s.v === "mine"), far = here - n; if (n < 0 || far < 1) { then(); return; } if (flat) { here = n; trail.length = n + 1; then(); return; } jump = then; history.go(-far); }
+    const where = (v) => trail.findIndex((s) => s.v === v), root = (then) => rewind(Math.max(0, where("mine")), then);
+    function rewind(n, then) { const far = here - n; if (far < 1) { then(); return; } if (flat) { here = n; trail.length = n + 1; then(); return; } jump = then; history.go(-far); }
     addEventListener("popstate", (e) => { here = clamp(e.state?.inyeon ?? 0, 0, trail.length - 1); if (jump) { const f = jump; jump = null; trail.length = here + 1; f(); return; } show(-1); });
     function show(dir) {
       const s = trail[here], t = ++turn; if (V.leave) V.leave(); V = {}; busy = false; hurry = null; document.activeElement?.blur?.(); if (!me && NEEDS(s.v)) { here = 0; trail.length = 1; trail[0] = { v: "home" }; VIEW.home(trail[0], dir, t); return; }
       const deep = s.v !== "home" && s.v !== "mine"; bar.back.hidden = !deep || !here; bar.wis.hidden = s.v !== "home"; bar.menu.hidden = !me || s.v === "home"; if (sheet.firstChild && !SHEETS.has(s.v)) shut(); VIEW[s.v](s, dir, t);
     }
-    const NEEDS = (v) => !["home", "saju", "privacy"].includes(v), brand = () => { const v = trail[here].v; if (v === "mine" || v === "home") card.hop(); else if (me) root(() => show(-1)); else back(); };
+    const NEEDS = (v) => !["home", "saju", "privacy"].includes(v), toCard = () => where("mine") < 0 ? instead("mine") : root(() => show(-1)), toDoor = () => where("home") < 0 ? to("home", { known: 1 }) : rewind(where("home"), () => show(-1));
+    /* the name at the top leads to one's own card, and from there to the first screen */
+    const brand = () => { const v = trail[here].v; if (v === "home") card.hop(); else if (v === "mine") toDoor(); else if (me) toCard(); else back(); };
     bar.brand.onclick = brand; bar.back.onclick = back; bar.menu.onclick = () => to("menu"); bar.wis.onclick = () => { E.hit("what-is-saju"); to("saju"); };
 
     /* ---------- a screen of words: lists, the till, everything longer than a card ---------- */
@@ -233,9 +237,9 @@ const Inyeon = (() => {
     /* ---------- the screens ---------- */
     const VIEW = {
       home(s, dir) {
-        film?.stop(); film = null; const born = birthday({ note: FREE }); box.classList.remove("mine"); fly.straight(false); fly.stand(218, 1); if (calm) fly.settle(); wall.sleep(false); if (duo) alone();
-        V = { idle: () => born.empty(), change: () => swap(), tapWall: (x) => swap(x), tap: () => card.hop(), flick: (d) => card.throw(d) };
-        wear({ lay: "in", head: ["Your birthday", "has a character"], box: born.e, go: ["Meet my character", () => { const d = born.read(); if (d) meet(d); }], note: FREE }); if (dir) swap();
+        film?.stop(); film = null; const born = birthday({ note: FREE }), had = s.known && me?.born; if (had) born.set(had.date); box.classList.remove("mine"); fly.straight(false); fly.stand(218, 1); if (calm) fly.settle(); wall.sleep(false); if (duo) alone();
+        V = { idle: () => born.still(), change: () => swap(), tapWall: (x) => swap(x), tap: () => card.hop(), flick: (d) => card.throw(d) };
+        wear({ lay: "in", head: ["Your birthday", "has a character"], box: born.e, go: ["Meet my character", () => { const d = born.read(); if (d) { s.known = 1; meet(d, had && had.date === iso(d) && had); } }], note: FREE }); if (dir) swap();
       },
 
       /* the character, and the two things to do with it */
@@ -332,7 +336,7 @@ const Inyeon = (() => {
       /* ---------- everything else ---------- */
       menu() {
         const big = (t, f) => el("button", { type: "button", textContent: t, onclick: f }), keep = () => E.remembered(), sw = line(["Remember my birthday", () => { E.remember(!keep()); if (keep()) E.store(me); E.hit(keep() ? "remember-on" : "remember-off"); tell(); }, " "]), tell = () => { sw.lastChild.textContent = keep() ? "On" : "Off"; sw.setAttribute("aria-pressed", keep()); }; tell(); let sure = 0; const del = line(["Delete everything from this phone", () => { if (!sure) { sure = 1; del.firstChild.textContent = "Tap again to delete everything"; setTimeout(() => { sure = 0; del.firstChild.textContent = "Delete everything from this phone"; }, 6000); return; } wipe(); }]);
-        lay(el("div", { className: "big-rows" }, big("My card", () => root(() => show(-1))), ...[["Today", "today"], ["Ask a question", "ask"], ["Compare with someone", "pair"], ["My readings", "shelf"], ["Another birthday", "home"]].map(([t, v]) => big(t, () => instead(v)))), rows(sw, line(["I have a code", () => instead("code")]), del), el("div", { className: "foot" }, el("button", { type: "button", textContent: "What is saju?", onclick: () => instead("saju") }), el("button", { type: "button", textContent: "Your privacy", onclick: () => instead("privacy") }), el("a", { href: "mailto:" + E.mail, textContent: "Write to us" })), p(E.fine, "little"));
+        lay(el("div", { className: "big-rows" }, big("My card", toCard), ...[["Today", "today"], ["Ask a question", "ask"], ["Compare with someone", "pair"], ["My readings", "shelf"], ["Another birthday", "home"]].map(([t, v]) => big(t, () => instead(v)))), rows(sw, line(["I have a code", () => instead("code")]), del), el("div", { className: "foot" }, el("button", { type: "button", textContent: "What is saju?", onclick: () => instead("saju") }), el("button", { type: "button", textContent: "Your privacy", onclick: () => instead("privacy") }), el("a", { href: "mailto:" + E.mail, textContent: "Write to us" })), p(E.fine, "little"));
       },
       shelf() { once(() => { const L = E.library(me), n = E.left(); lay(h2("My readings"), n > 0 && p(`${n} reading${n > 1 ? "s" : ""} left, for any question`), L.length ? rows(...L.map((x) => Object.assign(line([x.q, () => x.open ? to("reading", { z: x.ask }) : advance(x.ask), x.open ? "Open" : ""]), { className: "too" + (x.open ? "" : " closed") }))) : fan(["Nothing here yet"], "hush"), white("Ask a question", () => to("ask"))); }); },
       time(s) {
@@ -365,8 +369,8 @@ const Inyeon = (() => {
 
     /* ---------- birthday in, character out ---------- */
     /* the card in front goes home, the wall runs, and yours steps out with its back to you */
-    async function meet(d) {
-      const got = E.born({ date: iso(d) }); if (got.error) { say(got.error); return; } busy = true; document.activeElement?.blur?.(); film?.stop(); film = null; const n = got.no, t = ++turn; moving = true; V = {}; card.watch(null); part.inert = true; E.store(got); E.hit("meet"); E.load("inyeon-read.js?v=c1d87fc6");
+    async function meet(d, same) {
+      const got = E.born(same || { date: iso(d) }); if (got.error) { say(got.error); return; } busy = true; document.activeElement?.blur?.(); film?.stop(); film = null; const n = got.no, t = ++turn; moving = true; V = {}; card.watch(null); part.inert = true; E.store(got); E.hit("meet"); E.load("inyeon-read.js?v=c1d87fc6");
       [...h.querySelectorAll("i")].forEach((i, k) => move(i, [{ transform: "none" }, { transform: "translateY(-118%)" }], { duration: 300, delay: k * 35, easing: MOVE, fill: "both" })); move(part, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.985)" }], { duration: 200, fill: "both" });
       let landed; if (calm) landed = card.deal(n, { own: true });
       else { card.rest(); const s = dock(), was = typeof card.n === "number" ? card.n : s.n, run = wall.run(n); fly.back(s); fly.until((k) => k < .02).then(() => wall.fill(s, was)); await run.near; if (t !== turn) return; home = run.slot; wall.open(home, n); fly.stand(211, 1); fly.from(home); landed = card.deal(n, { turns: 2, secret: true, own: true }); await card.after(.46); if (t !== turn) return; }
@@ -413,16 +417,18 @@ const Inyeon = (() => {
     /* ---------- the door opens ---------- */
     /* the worker is called before anybody has picked a birthday, so nothing is asked for afterwards */
     if (!calm) Wall.faces.catch(() => {}).then(() => Clip.call()); E.hit("view");
-    const code = /[?&]code=/.test(location.search); mark("replaceState"); go.lastElementChild.textContent = label = old ? "Send it to a friend" : "Meet my character"; title(...(old ? ["You’re the", old.nickname] : ["Your birthday", "has a character"])); if (old) card.put(first, true);
-    fly.stand(old ? 211 : 218, 1); if (old) fly.straight(true); fly.settle(); home = { j: 1, c: 1 }; wall.open(home, first); fly.front(home); bar.wis.hidden = !!old; bar.menu.hidden = !old; turn = -1; VIEW[trail[0].v](trail[0], 0, 0); turn = 0; moving = true; [go, ...part.children].forEach(stop);
+    mark("replaceState"); go.lastElementChild.textContent = label = past ? "Send it to a friend" : "Meet my character"; title(...(past ? ["You’re the", old.nickname] : ["Your birthday", "has a character"])); if (past) card.put(first, true);
+    fly.stand(past ? 211 : 218, 1); if (past) fly.straight(true); fly.settle(); home = { j: 1, c: 1 }; wall.open(home, first); fly.front(home); bar.wis.hidden = past; bar.menu.hidden = !past; turn = -1; VIEW[trail[0].v](trail[0], 0, 0); turn = 0; moving = true; [go, ...part.children].forEach(stop);
     new ResizeObserver(fit).observe(box); fit(); document.fonts?.ready.then(fit);
     /* the first card waits on the wall until its neighbours have their faces, but never longer than a moment */
     (async () => {
       const drawn = Wall.faces.then(() => wall.redraw(), () => {}); if (calm) { moving = false; return; } wall.start();
-      fly.from(home); card.rest(); fly.back(home); await Promise.race([drawn, new Promise((r) => setTimeout(r, 1200))]); if (turn) return; const t = ++turn; fly.from(home); if (await card.deal(first, { own: !!old }) && t === turn) { card.wake(); moving = false; if (old) card.after(1.2).then(() => { if (!film && t === turn) shoot(); }); }
+      fly.from(home); card.rest(); fly.back(home); await Promise.race([drawn, new Promise((r) => setTimeout(r, 1200))]); if (turn) return; const t = ++turn; fly.from(home); if (await card.deal(first, { own: past }) && t === turn) { card.wake(); moving = false; if (past) card.after(1.2).then(() => { if (!film && t === turn) shoot(); }); }
     })();
     /* "Open my reading" on the receipt brings the code along, and somebody who went to pay finds the place where it goes */
-    if (old || code) { soon(); E.ready.then(async () => { const t = turn, z = me && E.waiting(me), p = code && E.fromLink(me); if (code) mark("replaceState"); const a = code && await p; if (a && !a.ok) { if (me) to("code", { z, note: a.say }); else say(a.say); return; } if (a?.ok) { if (me && a.ask) opened(a.ask); else if (me) to("ask"); else say("Your code works. Now your birthday, then your question"); return; } if (z && trail[here].v === "mine" && turn - t < 2) to("code", { z, paid: true }); }); }
+    if (old || code) { soon(); E.ready.then(async () => { const t = turn, z = me && E.waiting(me), p = code && E.fromLink(me); if (code) mark("replaceState"); const a = code && await p; if (a && !a.ok) { if (me) to("code", { z, note: a.say }); else say(a.say); return; } if (a?.ok) { if (me && a.ask) opened(a.ask); else if (me) to("ask"); else say("Your code works. Now your birthday, then your question"); return; } if (!z || here || turn - t > 1) return; const pasted = () => to("code", { z, paid: true });
+      /* the same tab, still waiting for a code: they go on where they were. a new visit stays on the first screen, with a way there */
+      if (past || resumed && V.idle?.()) pasted(); else if (trail[0].v === "home") $(".under .n", part)?.after(el("button", { type: "button", className: "again", textContent: "I have a code", onclick: pasted })); }); }
 
     return { get me() { return me; }, get u() { return u; }, get moving() { return moving; }, get home() { return home; }, get film() { return film; }, get view() { return trail[here].v; }, get trail() { return trail; }, get centre() { return centre; }, card, wall, fly, pile, to, back, meet: (m, d, y) => meet([m, d, y]), swap };
   }
