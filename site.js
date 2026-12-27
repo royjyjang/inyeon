@@ -158,8 +158,8 @@ const Inyeon = (() => {
       const deep = s.v !== "home" && s.v !== "mine"; bar.back.hidden = !deep || !here; bar.wis.hidden = s.v !== "home"; bar.menu.hidden = !me || s.v === "home"; if (sheet.firstChild && !SHEETS.has(s.v)) shut(); VIEW[s.v](s, dir, t);
     }
     const NEEDS = (v) => !["home", "saju", "privacy"].includes(v), toCard = () => where("mine") < 0 ? instead("mine") : root(() => show(-1)), toDoor = () => where("home") < 0 ? to("home", { known: 1 }) : rewind(where("home"), () => show(-1));
-    /* the name at the top leads to one's own card, and from there to the first screen */
-    const brand = () => { const v = trail[here].v; if (v === "home") card.hop(); else if (v === "mine") toDoor(); else if (me) toCard(); else back(); };
+    /* the name at the top leads to the first screen, from everywhere, with one tap */
+    const brand = () => trail[here].v === "home" ? card.hop() : toDoor();
     bar.brand.onclick = brand; bar.back.onclick = back; bar.menu.onclick = () => to("menu"); bar.wis.onclick = () => { E.hit("what-is-saju"); to("saju"); };
 
     /* ---------- a screen of words: lists, the till, everything longer than a card ---------- */
