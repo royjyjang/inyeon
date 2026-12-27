@@ -356,7 +356,10 @@ const Inyeon = (() => {
     /* ---------- from a question to its answer ---------- */
     /* the engine says what is missing. every step keeps its own copy, so the way back finds what was there */
     function step(z, a, swapIt) { const go2 = swapIt ? instead : to, s = { z, a }; if (a.next === "answer") go2("answer", { z }); else if (a.next === "pick") go2(a.safety ? "choose" : "pick", s); else if (a.next === "birthday") go2("theirs", s); else if (a.next === "closest") go2("choose", s); else if (a.next === "help" || a.next === "other") go2("words", s); else say(a.say || ""); }
-    async function advance(z) { if (busy) return; const t = turn, ok = await need(); if (t !== turn) return; if (!ok) { say("That didn’t load. Check your connection and tap again"); return; } z = { ...z }; if (who && !z.who) z.who = who; step(z, E.ask(me, z)); }
+    /* answers that were taken out. their questions get the small question back and then our own ones to choose from, like any other words we can't read */
+    const GONE = new Set(["isai", "madeby", "reviews", "merch", "rent"]);
+    function ask(z) { const a = E.ask(me, z), b = z.top ? E.ask(me, { ...z, top: "" }) : a; return b.next === "other" && GONE.has(b.kind) ? E.ask(me, { ...z, q: "this and that" }) : a; }
+    async function advance(z) { if (busy) return; const t = turn, ok = await need(); if (t !== turn) return; if (!ok) { say("That didn’t load. Check your connection and tap again"); return; } z = { ...z }; if (who && !z.who) z.who = who; step(z, ask(z)); }
     function opened(z) { if (!E.unlock(me, z)) { to("till", { z }); return; } E.hit("open"); root(() => to("reading", { z, fresh: true })); }
     function wipe() { film?.stop(); film = null; E.forget(); E.hit("delete"); me = null; who = ""; pile.empty(); const f = () => { trail.length = 1; trail[0] = { v: "home" }; here = 0; mark("replaceState"); show(-1); }; if (flat || !here) f(); else { jump = f; history.go(-here); } }
 
