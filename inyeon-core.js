@@ -404,7 +404,7 @@ const rank=(D,q)=>{const al=Object.keys(ALIAS).filter(k=>k.startsWith(q)||(q.sta
 function cities(text){var q=fold(String(text||"").trim());if(q.length<2)return Promise.resolve([]);
  CITY=CITY||fetch(API.citiesUrl).then(function(r){return r.json()}).then(function(j){return j.c.map(function(c){return {n:c[0],co:c[1],pr:c[2],lon:c[3],tz:j.tz[c[4]],k:fold(c[0])}})}).catch(function(){CITY=null;return []});
  return CITY.then(function(D){return rank(D,q).map(function(c){return {label:c.n+(c.pr?", "+c.pr:"")+", "+c.co,city:c.n+(c.pr?", "+c.pr:"")+", "+c.co,tz:c.tz,lon:c.lon}})})}
-var part2,API={version:"c15fa61c",citiesUrl:"cities.json",born:born,character:function(no){return character(no)},today:today,cities:cities,
+var part2,API={version:"06e0f5f9",citiesUrl:"cities.json",born:born,character:function(no){return character(no)},today:today,cities:cities,
  store:store,last:last,remember:function(on){return BOX.keep(!!on)},remembered:function(){return BOX.kept()},forget:function(){BOX.wipe()},hit:function(n){HIT(n)},
  /* part 2 with the gate, the readings and the payment: put both scripts in the page with defer, or call load() when the first screen stands */
  ready:new Promise(function(ok){part2=ok}),
