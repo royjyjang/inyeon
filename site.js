@@ -77,7 +77,7 @@ const Inyeon = (() => {
       fill(B[0], "Month", MON.map((t, i) => opt(i + 1, t))); dayBox(); fill(B[2], "Year", range(...YEARS).map((v) => opt(v, v)));
       /* while a box is open, the character looks down at it */
       B.forEach((b, i) => {
-        b.addEventListener("focus", () => { card.watch([[-2, 123, 239][i], 489]); E.load("inyeon-read.js?v=081a8043"); }); b.addEventListener("blur", () => card.watch(null));
+        b.addEventListener("focus", () => { card.watch([[-2, 123, 239][i], 489]); E.load("inyeon-read.js?v=4c803344"); }); b.addEventListener("blur", () => card.watch(null));
         b.addEventListener("change", () => { b.parentNode.classList.remove("bad"); say("", note); card.watch(null); if (i !== 1) { const had = B[1].value; dayBox(); if (had && !B[1].value) { B[1].parentNode.classList.add("bad"); say(`${MON[B[0].value - 1]} has ${limit()} days, so pick the day again`); card.shake(); return; } } B.every((x) => x.value) ? card.hop() : card.nod(); });
       });
       /* [month, day, year], or null and a word about what is missing */
@@ -179,7 +179,7 @@ const Inyeon = (() => {
     async function need() {
       if (E.ask) return true; let k = .1;
       /* a phone between two networks gets two more tries. after that nobody is left waiting */
-      const miss = () => new Promise((ok) => { E.load("inyeon-read.js?v=081a8043"); const e = document.querySelector('script[src^="inyeon-read.js"]'); if (e) e.addEventListener("error", ok, { once: true }); else ok(); }), rest = (ms) => new Promise((r) => setTimeout(r, ms)), lost = (async () => { for (const ms of [0, 900, 2400]) { await rest(ms); if (E.ask) return true; await miss(); } return false; })();
+      const miss = () => new Promise((ok) => { E.load("inyeon-read.js?v=4c803344"); const e = document.querySelector('script[src^="inyeon-read.js"]'); if (e) e.addEventListener("error", ok, { once: true }); else ok(); }), rest = (ms) => new Promise((r) => setTimeout(r, ms)), lost = (async () => { for (const ms of [0, 900, 2400]) { await rest(ms); if (E.ask) return true; await miss(); } return false; })();
       const slow = setTimeout(() => { busy = true; go.classList.add("wait"); }, 160), creep = setInterval(() => { k += (.94 - k) * .05; go.style.setProperty("--p", k.toFixed(3)); }, 120), late = new Promise((r) => setTimeout(r, 25000, false));
       const ok = await Promise.race([E.ready.then(() => true), lost, late]); clearTimeout(slow); clearInterval(creep); busy = false; go.classList.remove("wait"); return ok;
     }
@@ -253,7 +253,7 @@ const Inyeon = (() => {
       ask(s, dir) {
         let i = s.i || 0, wild = s.i == null, n = 0; const L = ASKS.map(([ask, face], k) => ({ n: me.no, ask, color: hue(k), face })), turnTo = async (k) => { i = s.i = (k + L.length) % L.length; const m = turn; moving = true; still = 0; say("", SWIPE); if (await card.flip(L[i]) && m === turn) { moving = false; card.wake(.8, false); } }, choose = () => advance({ q: L[i].ask });
         stage(L[i], { pause: 3.4, idle: () => wild, change: () => { if (++n >= L.length) wild = false; turnTo(i + 1); }, tap: () => { wild = false; s.i = i; choose(); }, flick: (d) => { wild = false; turnTo(i + (d < 0 ? 1 : -1)); } });
-        wear({ head: ["What do you", "want to know?"], line: SWIPE, go: ["Ask this one", () => { s.i = i; choose(); }], too: ["Write my own", () => to("write")] }); E.load("inyeon-read.js?v=081a8043");
+        wear({ head: ["What do you", "want to know?"], line: SWIPE, go: ["Ask this one", () => { s.i = i; choose(); }], too: ["Write my own", () => to("write")] }); E.load("inyeon-read.js?v=4c803344");
       },
       /* a blank card, and their own words on it */
       write(s) {
@@ -287,10 +287,10 @@ const Inyeon = (() => {
 
       /* ---------- the till: what one gets, two ways to pay, one button ---------- */
       till(s, dir) {
-        const z = s.z, f = s.f || E.free(me, z), P = E.price, r = f.hidden.rows, pay = el("a", { className: "main", rel: "noopener", href: "#" }); if (dir > 0) E.hit("till"); const set = (n) => { s.n = n; pay.textContent = `Pay ${(n === 6 ? P.six : P.one).price}`; [...ways.children].forEach((e, i) => e.classList.toggle("on", (i ? 6 : 1) === n)); };
+        const z = s.z, f = s.f || E.free(me, z); if (f.next !== "free") { step(z, f, true); return; } const P = E.price, r = f.hidden.rows, pay = el("a", { className: "main", rel: "noopener", href: "#" }); if (dir > 0) E.hit("till"); const set = (n) => { s.n = n; pay.textContent = `Pay ${(n === 6 ? P.six : P.one).price}`; [...ways.children].forEach((e, i) => e.classList.toggle("on", (i ? 6 : 1) === n)); };
         const way = (x, ...L) => el("label", {}, el("input", { type: "radio", name: "way", value: x.n, checked: x.n === (s.n || 1), onchange: () => set(x.n) }), el("b", { textContent: x.price }), ...L.map((t) => el("span", { textContent: t }))), ways = el("div", { className: "pay" }, way(P.one, P.one.name), way(P.six, P.six.name, P.six.save)); ways.setAttribute("role", "radiogroup"); ways.setAttribute("aria-label", "How many readings"); set(s.n || 1);
         /* the way to the payment opens next to this page. what they were going to open waits here */
-        pay.addEventListener("click", () => { const b = E.buy(me, z, s.n); pay.href = b.url; pay.target = b.sameTab ? "" : "_blank"; setTimeout(() => { if (trail[here] === s) instead("code", { z, paid: true }); }, 80); });
+        pay.addEventListener("click", (ev) => { const b = E.buy(me, z, s.n); /* the engine judges once more before the money. no address: it is open already, or it has something to say first */ if (!b.url) { ev.preventDefault(); if (b.open) root(() => to("reading", { z })); else step(z, b.ask || ask(z), true); return; } pay.href = b.url; pay.target = b.sameTab ? "" : "_blank"; setTimeout(() => { if (trail[here] === s) instead("code", { z, paid: true }); }, 80); });
         const row = (a, b) => el("div", {}, el("span", { textContent: a }), b && el("b", { textContent: b })), groups = []; f.titles.forEach((x) => { const g = groups.find((y) => y[0] === x.group); g ? g[1]++ : groups.push([x.group, 1]); });
         /* what they get, in cards and in words. counted over 2,900 readings: none with 24 cards had fewer than 2,495 words, and none of the shorter ones, for somebody who already has a few, fewer than 74 on a card */
         const words = (f.parts >= 24 ? 2400 : Math.floor(f.parts * .7) * 100).toLocaleString("en-US");
@@ -380,7 +380,7 @@ const Inyeon = (() => {
     /* ---------- birthday in, character out ---------- */
     /* the card in front goes home, the wall runs, and yours steps out with its back to you */
     async function meet(d, same) {
-      const got = E.born(same || { date: iso(d) }); if (got.error) { say(got.error); return; } busy = true; document.activeElement?.blur?.(); film?.stop(); film = null; const n = got.no, t = ++turn; moving = true; V = {}; card.watch(null); part.inert = true; E.store(got); E.hit("meet"); E.load("inyeon-read.js?v=081a8043");
+      const got = E.born(same || { date: iso(d) }); if (got.error) { say(got.error); return; } busy = true; document.activeElement?.blur?.(); film?.stop(); film = null; const n = got.no, t = ++turn; moving = true; V = {}; card.watch(null); part.inert = true; E.store(got); E.hit("meet"); E.load("inyeon-read.js?v=4c803344");
       [...h.querySelectorAll("i")].forEach((i, k) => move(i, [{ transform: "none" }, { transform: "translateY(-118%)" }], { duration: 300, delay: k * 35, easing: MOVE, fill: "both" })); move(part, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.985)" }], { duration: 200, fill: "both" });
       let landed; if (calm) landed = card.deal(n, { own: true });
       else { card.rest(); const s = dock(), was = typeof card.n === "number" ? card.n : s.n, run = wall.run(n); fly.back(s); fly.until((k) => k < .02).then(() => wall.fill(s, was)); await run.near; if (t !== turn) return; home = run.slot; wall.open(home, n); fly.stand(211, 1); fly.from(home); landed = card.deal(n, { turns: 2, secret: true, own: true }); await card.after(.46); if (t !== turn) return; }
@@ -390,7 +390,7 @@ const Inyeon = (() => {
       await landed; if (t !== turn) return; moving = false; if (!calm) card.wake(1, false); card.after(1.4).then(() => { if (t === turn) { whisper(OVER); if (!film) shoot(); } }); soon();
     }
     /* what the next screens need is made ready while the visitor looks at the card */
-    const soon = () => { E.load("inyeon-read.js?v=081a8043"); E.ready.then(() => setTimeout(() => E.warm(), 1800)); };
+    const soon = () => { E.load("inyeon-read.js?v=4c803344"); E.ready.then(() => setTimeout(() => E.warm(), 1800)); };
 
     /* ---------- something for a friend ---------- */
     /* the clip is made while the visitor is still reading, by a worker, so the page goes on moving. nothing leaves the phone. a phone that is too slow for it, and a visitor who asked for less motion, send the still picture */
@@ -412,7 +412,7 @@ const Inyeon = (() => {
     /* ---------- the finger ---------- */
     /* the card leans under it and the character looks at it. what a tap and a flick do depends on the screen */
     const onPage = (e) => { const r = st.getBoundingClientRect(); return [(e.clientX - r.left) / u, (e.clientY - r.top) / u]; }, spot = (e) => { const [x, y] = onPage(e), a = fly.at; return [(x - a.x) / (Z * a.s) + 114, (y - a.y) / (Z * a.s) + 165.3]; };
-    st.addEventListener("pointerdown", (e) => { E.load("inyeon-read.js?v=081a8043"); if (hurry) { hurry(); hurry = null; return; } if (centre !== "card") return; if (e.target.closest("select,button,input,textarea,a")) { card.watch(spot(e)); return; } from = { x: e.clientX, y: e.clientY, t: e.timeStamp, card: !!e.target.closest(".hold"), px: e.clientX, pt: e.timeStamp, v: 0 }; if (!moving) card.finger(spot(e)); if (from.card) { card.press(true); st.setPointerCapture?.(e.pointerId); } });
+    st.addEventListener("pointerdown", (e) => { E.load("inyeon-read.js?v=4c803344"); if (hurry) { hurry(); hurry = null; return; } if (centre !== "card") return; if (e.target.closest("select,button,input,textarea,a")) { card.watch(spot(e)); return; } from = { x: e.clientX, y: e.clientY, t: e.timeStamp, card: !!e.target.closest(".hold"), px: e.clientX, pt: e.timeStamp, v: 0 }; if (!moving) card.finger(spot(e)); if (from.card) { card.press(true); st.setPointerCapture?.(e.pointerId); } });
     st.addEventListener("pointermove", (e) => { if (centre !== "card") return; if (from) { const dt = e.timeStamp - from.pt; if (dt > 0) { from.v = from.v * .6 + (e.clientX - from.px) / dt * .4; from.px = e.clientX; from.pt = e.timeStamp; } if (!moving) card.finger(spot(e)); } else if (e.pointerType === "mouse") card.finger(moving || e.target.closest("select,input") ? null : spot(e)); });
     const up = (e) => {
       if (centre === "card") card.watch(null); if (!from) return; const f = from; from = null; still = 0; card.press(false); if (e.pointerType !== "mouse") card.finger(null); if (e.type === "pointercancel" || busy) return; const dx = e.clientX - f.x, far = Math.hypot(dx, e.clientY - f.y), quick = far < 9 && e.timeStamp - f.t < 420;
