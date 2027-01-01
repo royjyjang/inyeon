@@ -3,7 +3,7 @@
 const Clip = (() => {
   const W = 1080, H = 1920, S = W / 390, FPS = 30, ROW = 34, WIDE = 212, Z = WIDE / 228, K = 2.9, TOP = 262, INK = "#2c1f22", L = 72, R = W - L;
   /* seconds. run: the wall starts. the rest counts from the moment the card leaves it. hello: the character does its habit */
-  const CUE = { run: 1.15, say: .42, line: .7, ask: 1.65, hello: 2.0 }, LONG = 6, STEPS = [...Wall.STEPS.slice(0, 5), [318, 1], [372, 0]];
+  const CUE = { run: 1.15, say: .42, line: .7, ask: 1.65, hello: 2.0, all: 2.55 }, LONG = 10, STEPS = [...Wall.STEPS.slice(0, 5), [318, 1], [372, 0]];
   const el = (t, w, h) => Object.assign(document.createElement(t), w ? { width: Math.ceil(w), height: Math.ceil(h) } : {}), clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), M = (s) => new DOMMatrix(s), load = (u) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
   const rgb = (h) => Alive.hex(h).map((v) => v / 255), bitmap = (c, ...cut) => createImageBitmap(c, ...cut, { premultiplyAlpha: "premultiply" }), rest = () => new Promise((r) => setTimeout(r, 0));
   /* the easing curves of the stylesheet, worked out by halves */
@@ -13,6 +13,8 @@ const Clip = (() => {
   function write(x, s, X, Y, track) { if (!track || "letterSpacing" in x) { if ("letterSpacing" in x) x.letterSpacing = track + "px"; x.fillText(s, X, Y); return; } [...s].forEach((c, i, A) => x.fillText(c, X + x.measureText(A.slice(0, i + 1).join("")).width - x.measureText(c).width + i * track, Y)); }
   const pen = el("canvas", 8, 8).getContext("2d"), wide = (s, font, track = 0) => { pen.font = font; if ("letterSpacing" in pen) pen.letterSpacing = "0px"; return pen.measureText(s).width + track * s.length; }, TILT = (n) => `400 ${n}px Tilt`, FIG = (n) => `500 ${n}px Fig, system-ui, sans-serif`;
   /* one line of words as a picture, and where it stands */
+  /* the name, as a drawing */
+  async function mark(X, Y, w, ink = "#fff") { const c = el("canvas", w, Math.ceil(Logo.tall(w))); Logo.draw(c.getContext("2d"), 0, 0, w, { ink }); return { img: await bitmap(c), x: X, y: Y, w: c.width, h: c.height }; }
   async function words(s, X, Y, size, font, color, track = 0) { const f = font(size), t = track * size, p = Math.ceil(size * .3), w = Math.ceil(wide(s, f, t)) + 2 * p, h = Math.ceil(size * 1.6), up = Math.round(size * 1.15), c = el("canvas", w, h), x = c.getContext("2d"); x.font = f; x.fillStyle = color; x.textBaseline = "alphabetic"; write(x, s, p, up, t); return { img: await bitmap(c), x: X - p, y: Y - up, w, h }; }
 
   /* ---------- the card's face, taken apart into the same pieces the page moves ---------- */
@@ -50,13 +52,15 @@ const Clip = (() => {
     card.size(1); card.cast(Alive.mix(set.bg, "#000000", .7)); wall.size(S, 390, 1); fly.size(S); fly.stand(187, 1); if (bare) { fly.settle(); fly.straight(true); fly.settle(); }
     const skins = []; let ids = 6; const add = (img) => { skins.push([ids, img]); return ids++; }, plate = (draw) => { const c = el("canvas", w * K, h * K); draw(c.getContext("2d")); return bitmap(c); };
     for (const p of parts) p.id = add(p.img);
-    const T = { lit: add(await light(w, h, 150, [[O, 1, 0], [O, .35, 100]])), sheen: add(await light(w * 4.2, h, 112, rare ? SHEEN2 : SHEEN)), glint: add(await light(w * 2.2, h, 112, rare ? GLINT2 : GLINT)), words: add(await plate((x) => Wall.letter(x, me.n, 0, 0, w * K, true))), back: add(await plate((x) => { x.fillStyle = INK; x.textAlign = "center"; x.textBaseline = "middle"; x.font = TILT(14.1 * K); x.fillText("INYEON SEOUL", w * K / 2, h * K / 2); })), far: add(await bitmap(card.shadows[0])), near: add(await bitmap(card.shadows[1])) };
+    const T = { lit: add(await light(w, h, 150, [[O, 1, 0], [O, .35, 100]])), sheen: add(await light(w * 4.2, h, 112, rare ? SHEEN2 : SHEEN)), glint: add(await light(w * 2.2, h, 112, rare ? GLINT2 : GLINT)), words: add(await plate((x) => Wall.letter(x, me.n, 0, 0, w * K, true))), back: add(await plate((x) => { const W = w * K * .5; Logo.draw(x, (w * K - W) / 2, (h * K - Logo.tall(W)) / 2, W, { ink: INK, dot: "#fff" }); })), far: add(await bitmap(card.shadows[0])), near: add(await bitmap(card.shadows[1])) };
     await rest();
     /* the words. a headline is two whole lines, each behind its own edge */
     const line = async (...a) => { const v = await words(...a, set.ink); v.id = add(v.img); return v; }, fit = (A) => { const m = Math.max(...A.map((s) => wide(s, TILT(114), -.035 * 114))); return m > R - L ? 114 * (R - L) / m : 114; }, head = async (A) => { const s = fit(A), out = []; for (let i = 0; i < 2; i++) out.push(Object.assign(await words(A[i], L - 3, 1338 + i * s, s, TILT, set.ink, -.035), { size: s, base: 1338 + i * s })); out.forEach((v) => { v.id = add(v.img); }); return out; };
-    const url = "inyeonseoul.com", brand = [await words("INYEON SEOUL", L, 284, 36, TILT, set.ink, .02), await words(url, R - wide(url, FIG(33)), 283, 33, FIG, set.ink)]; brand.forEach((v) => { v.id = add(v.img); });
+    const url = "inyeonseoul.com", brand = [await mark(L - 4, 206, 236), await words(url, R - wide(url, FIG(33)), 283, 33, FIG, set.ink)]; brand.forEach((v) => { v.id = add(v.img); });
     const ask = await words("What’s yours?", L, 1674, 44, TILT, set.ink, -.02); ask.id = add(ask.img); const hook = await head(bare ? ["Guess who", "I am"] : ["Guess which", "one’s me"]), name = await head(["I’m the", me.nick]);
     const quote = await Promise.all(said(me.line).map((l) => words(l.text, l.x, l.y, 44, FIG, set.ink))); quote.forEach((v) => { v.id = add(v.img); });
+    /* then the rest of the reading, all of it at once: four short lines take the place of the name */
+    const all = []; for (const [i, [k, v]] of (me.all || []).entries()) { const q = Math.min(44, 44 * (R - L) / wide(v, TILT(44), -.88)), a = [await words(k, L, 1282 + i * 96, 28, (n) => `600 ${n}px Fig, system-ui, sans-serif`, set.ink), await words(v, L, 1328 + i * 96, q, TILT, set.ink, -.02)]; a.forEach((o) => { o.id = add(o.img); }); all.push(a); }
 
     let t = 0, out0 = 1e9, gone = false, cue = 0; const sent = wall.rows.map(() => -1), edge = rgb(Alive.mix(color, "#ffffff", .66)), face = rgb(color), dark = rgb(Alive.mix(color, INK, .52)); let last = wall.scroll;
     const start = (r) => { if (r) { wall.open(r.slot, me.n); fly.from(r.slot); } out0 = t; fly.straight(true); card.deal(me.n, { turns: 2, secret: true, own: true }).then(() => { card.wake(1, false); }); };
@@ -88,7 +92,7 @@ const Clip = (() => {
       const say = (v, a = 1, dy = 0, edge) => put(v.id, page, rect(v.x, v.y + dy, v.w, v.h), a, { edge }); brand.forEach((v) => say(v));
       /* p: 0 waits below, 1 in place, 2 gone above */
       const both = (A, p) => A.forEach((v, i) => { const q = p(i); if (q > 0 && q < 2) say(v, 1, (1 - q) * v.size * 1.18, [v.base - v.size * .93, v.size * 1.2]); }), r = t - CUE.run, s = t - out0;
-      both(hook, (i) => 1 + MOVE((r - .06 - i * .035) / .3)); both(name, (i) => UP((s - CUE.say - i * .07) / .76)); const q = UP((s - CUE.line) / .62), y = UP((s - CUE.ask) / .6); if (q > 0) quote.forEach((v) => say(v, q, (1 - q) * 27)); if (y > 0) say(ask, y, (1 - y) * 27); return ops;
+      both(hook, (i) => 1 + MOVE((r - .06 - i * .035) / .3)); const o = all.length ? MOVE((s - CUE.all) / .34) : 0; both(name, (i) => o > 0 ? 1 + MOVE((s - CUE.all - i * .035) / .34) : UP((s - CUE.say - i * .07) / .76)); all.forEach((a, i) => { const k = UP((s - CUE.all - .22 - i * .13) / .6); if (k > 0) a.forEach((v) => say(v, k, (1 - k) * 27)); }); const q = UP((s - CUE.line) / .62) * (1 - o), y = UP((s - CUE.ask) / .6); if (q > 0) quote.forEach((v) => say(v, q, (1 - q) * 27)); if (y > 0) say(ask, y, (1 - y) * 27); return ops;
     }
     /* the rows of the wall that were drawn anew since the last frame */
     async function fresh(f) { const out = []; if (!bare) for (const [i, r] of wall.rows.entries()) if (r.seen !== sent[i]) { if (sent[i] < 0) await rest(); sent[i] = r.seen; out.push([f, i, await bitmap(r.e)]); } return out; }

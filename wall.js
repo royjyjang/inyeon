@@ -16,9 +16,11 @@ const Wall = (() => {
   const load = async (src) => { const r = await fetch(src); if (!r.ok) throw new Error(src + " " + r.status); const b = await r.blob(); try { return await createImageBitmap(b); } catch (e) { const i = new Image(), u = URL.createObjectURL(b); await new Promise((ok, no) => { i.onload = ok; i.onerror = no; i.src = u; }); await i.decode?.().catch(() => {}); return i; } };
   /* on a phone with the wider colours the same numbers are read on the wider scale, as everywhere else on the page */
   const reread = (img) => { const c = el("canvas"), d = el("canvas"); c.width = d.width = img.width; c.height = d.height = img.height; const x = c.getContext("2d", { willReadFrequently: true }), y = d.getContext("2d", { colorSpace: "display-p3" }); x.drawImage(img, 0, 0); const p = x.getImageData(0, 0, c.width, c.height); y.putImageData(new ImageData(p.data, c.width, c.height, { colorSpace: "display-p3" }), 0, 0); c.width = c.height = 0; return d; };
-  const again = (f, n = 0) => f().catch((e) => n < 5 ? new Promise((r) => setTimeout(r, 900 << n)).then(() => again(f, n + 1)) : Promise.reject(e));
-  const faces = Promise.all([again(() => load("faces.webp?v=62c22d63")), document.fonts.load("20px Tilt", "Aa"), document.fonts.load("20px Hansans", "가")]).then(([i]) => { plain = i; try { sheet = wide ? reread(i) : i; } catch (e) { sheet = i; } });
   const pen = (c, p3 = wide) => c.getContext("2d", p3 ? { colorSpace: "display-p3" } : undefined);
+  /* the wall stands back: the same faces, all in the violet of the page, so the one card in front is the only colour */
+  const calmer = (img, p3) => { const c = el("canvas"); c.width = img.width; c.height = img.height; const x = pen(c, p3); x.drawImage(img, 0, 0); x.globalCompositeOperation = "color"; x.globalAlpha = .86; x.fillStyle = "#7466ea"; x.fillRect(0, 0, c.width, c.height); x.globalAlpha = 1; x.globalCompositeOperation = "destination-in"; x.drawImage(img, 0, 0); return c; };
+  const again = (f, n = 0) => f().catch((e) => n < 5 ? new Promise((r) => setTimeout(r, 900 << n)).then(() => again(f, n + 1)) : Promise.reject(e));
+  const faces = Promise.all([again(() => load("faces.webp?v=62c22d63")), document.fonts.load("20px Tilt", "Aa"), document.fonts.load("20px Hansans", "가")]).then(([i]) => { plain = i; try { sheet = calmer(wide ? reread(i) : i, wide); plain = wide ? calmer(i, false) : sheet; } catch (e) { sheet = i; } });
 
   /* the words of a card, drawn. every size is a share of the card's width, the same shares as in the stylesheet */
   function letter(x, n, X, Y, w, small) {
@@ -32,7 +34,7 @@ const Wall = (() => {
   function draw(x, n, X, Y, w, how, shadow, p3 = wide) {
     const h = w * H / W, r = w * .055, q = w / W; if (how === "gone") { plate(x, X, Y, w, h, r); x.fillStyle = "rgba(0,0,0,.17)"; x.fill(); return; }
     if (shadow) x.drawImage(shadow, X - PAD * q, Y - PAD * q, w + 2 * PAD * q, h + 2 * PAD * q); const c = list[n - 1].color, from = p3 ? sheet : plain, face = from && how !== "back";
-    if (!face) { plate(x, X, Y, w, h, r); x.fillStyle = p3 ? css(c) : c; x.fill(); if (how === "back") { x.fillStyle = INK; x.textAlign = "center"; x.textBaseline = "middle"; if ("letterSpacing" in x) x.letterSpacing = "0px"; x.font = `400 ${w * .062}px Tilt`; x.fillText("INYEON SEOUL", X + w / 2, Y + h / 2); } return; }
+    if (!face) { plate(x, X, Y, w, h, r); x.fillStyle = p3 ? css(c) : c; x.fill(); if (how === "back") { const W = w * .5; Logo.draw(x, X + (w - W) / 2, Y + (h - Logo.tall(W)) / 2, W, { ink: INK, dot: "#fff" }); } return; }
     x.imageSmoothingQuality = "high"; x.drawImage(from, ((n - 1) % 10) * TW, Math.floor((n - 1) / 10) * TH, TW, TH, X, Y, w, h); letter(x, n, X, Y, w);
   }
   const shade = (q) => { const c = el("canvas"); c.width = Math.ceil((W + 2 * PAD) * q); c.height = Math.ceil((H + 2 * PAD) * q); const x = c.getContext("2d"); x.shadowColor = "rgba(10,4,40,.42)"; x.shadowBlur = 5 * q; x.shadowOffsetY = 2 * q; x.fillStyle = "#000"; plate(x, (PAD + 1.5) * q, (PAD + 1) * q, (W - 3) * q, (H - 3) * q, W * .05 * q); x.fill(); return c; };
@@ -88,7 +90,7 @@ const Wall = (() => {
       if (!to && k < .012) k = v = 0; else if (to && Math.abs(1 - k) < 4e-4 && Math.abs(v) < 4e-3) { k = 1; v = 0; } draw();
       for (let i = 0; i < waits.length; i++) if (waits[i].f(k)) waits.splice(i--, 1)[0].ok();
     });
-    return { draw, size(n) { u = n; was = ""; draw(); }, from(p) { slot = p; k = v = 0; to = 1; draw(); }, back(p) { slot = p; to = 0; }, come() { to = 1; }, front(p) { slot = p; k = to = 1; v = 0; was = ""; draw(); }, straight(on) { tiltTo = on ? 0 : -4; }, tip(t) { tiltTo = t; }, stand(at, size = 1, across = 195) { xTo = across; yTo = at; sTo = size; }, settle() { tilt = tiltTo; x = xTo; y = yTo; s = sTo; was = ""; draw(); }, until: (f) => f(k) ? Promise.resolve() : new Promise((ok) => waits.push({ f, ok })), get k() { return k; }, get at() { return { x, y, s, slot }; } };
+    return { draw, size(n) { u = n; was = ""; draw(); }, from(p) { slot = p; k = v = 0; to = 1; draw(); }, back(p) { slot = p; to = 0; }, come() { to = 1; }, front(p) { slot = p; k = to = 1; v = 0; was = ""; draw(); }, straight(on) { tiltTo = on ? 0 : -4; }, tip(t) { tiltTo = t; }, stand(at, size = 1, across = 195) { xTo = across; yTo = at; sTo = size; }, settle() { tilt = tiltTo; x = xTo; y = yTo; s = sTo; was = ""; draw(); }, until: (f) => f(k) ? Promise.resolve() : new Promise((ok) => waits.push({ f, ok })), get k() { return k; }, get leaving() { return !to; }, get at() { return { x, y, s, slot }; } };
   }
 
   /* ---------- the same wall in the picture for a friend: laid out flat, then leaned back line by line ---------- */

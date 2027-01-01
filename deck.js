@@ -42,7 +42,7 @@ const Deck = (() => {
     for (const part of parts(c)) {
       let p = sheet(part, first && !part.more); room.append(p.e); all.push(p); first = false; if (part.more) p.e.classList.add("on");
       const end = room.clientHeight - parseFloat(getComputedStyle(p.e).paddingBottom), over = () => p.text.offsetTop + p.text.offsetHeight > end + .5;
-      const lay = (n) => { p.text.append(n); if (over() && p.text.childElementCount > 1) { n.remove(); /* a heading never stays behind alone */ const last = p.text.lastElementChild, take = last && last.tagName === "H3" && p.text.childElementCount > 1 ? last : null; take?.remove(); p = sheet(part, false); room.append(p.e); all.push(p); if (take) p.text.append(take); p.text.append(n); } if (over()) split(n); };
+      const lay = (n) => { p.text.append(n); if (over() && p.text.childElementCount > 1) { /* the answer starts on its first card: as many whole sentences as fit */ if (c.cut && p.first && n.tagName === "P" && !n.children.length && /[.!?”] /.test(n.textContent)) { const t = n.textContent; n.textContent = t.match(/.+?[.!?]”?(?:\s+|$)|.+$/g)[0].trim(); const ok = !over(); n.textContent = t; if (ok) { split(n); return; } } n.remove(); /* a heading never stays behind alone */ const last = p.text.lastElementChild, take = last && last.tagName === "H3" && p.text.childElementCount > 1 ? last : null; take?.remove(); p = sheet(part, false); room.append(p.e); all.push(p); if (take) p.text.append(take); p.text.append(n); } if (over()) split(n); };
       /* one paragraph that is longer than a whole card is cut between two sentences */
       const split = (n) => { if (n.tagName !== "P" || n.children.length || !/[.!?”] /.test(n.textContent)) return; const L = n.textContent.match(/.+?[.!?]”?(?:\s+|$)|.+$/g), rest = []; while (L.length > 1 && over()) { rest.unshift(L.pop()); n.textContent = L.join("").trim(); } if (rest.length) { const m = el("p", n.className, rest.join("").trim()); lay(m); } };
       for (const b of part.blocks) put(b).forEach(lay);
@@ -64,7 +64,8 @@ const Deck = (() => {
   /* the card in front, two more that show their corners behind it, and one that is on its way out. x is where we are, counted in cards, and a finger may stop it anywhere */
   const KX = [0, 8, -7, 0], KY = [0, 5, 7, 5], KR = [0, 2.2, -2.4, 0], KS = [1, .986, .972, .96], knot = (K, d) => { const i = Math.min(2, Math.floor(d)); return K[i] + (K[i + 1] - K[i]) * (d - i); };
   function make(pile, { life, calm, who, turned = () => {}, before = () => {}, after = () => {} }) {
-    const inner = el("div", "pages"), room = el("div", "page-room"), turner = el("div", "turner", el("div", "pback", el("b", "", "INYEON SEOUL")), inner); pile.append(turner, room);
+    const back = () => { const e = el("div", "pback"); e.innerHTML = Logo.svg("stack", "#fff"); return e; };
+    const inner = el("div", "pages"), room = el("div", "page-room"), turner = el("div", "turner", back(), inner); pile.append(turner, room);
     let L = [], cards = [], next = 0, later = 0, tag = null, x = 0, v = 0, to = 0, u = 1, on = false, last = 0, grab = null, front = null; const live = new Set();
     const clear = () => { life.lend(null); clearTimeout(later); for (const i of live) L[i]?.e.remove(); live.clear(); front = null; grab = null; on = false; v = 0; };
     /* the texts are measured in a card that nobody sees, at the size this phone has. a few of them now, the others while nothing else is going on */
@@ -113,5 +114,5 @@ const Deck = (() => {
     };
   }
 
-  return { W, H, el, html, nice, neat, pages, make };
+  return { W, H, el, html, nice, neat, put, pages, make };
 })();

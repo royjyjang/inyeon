@@ -72,7 +72,7 @@ const Alive = (() => {
 
   /* ---------- the card ---------- */
   function card(hold, first, calm, filmed) {
-    hold.innerHTML = `<canvas class="far"></canvas><canvas class="near"></canvas><div class="turn"><i class="core"></i><i class="core"></i><i class="core"></i><div class="back"><b>INYEON SEOUL</b></div></div>`;
+    hold.innerHTML = `<canvas class="far"></canvas><canvas class="near"></canvas><div class="turn"><i class="core"></i><i class="core"></i><i class="core"></i><div class="back">${Logo.svg("stack", "#fff")}</div></div>`;
     const $ = (s) => hold.querySelector(s), turn = $(".turn"), far = $(".far"), near = $(".near"), cores = [...hold.querySelectorAll(".core")];
     let A = front(first), B = null, u = 1, T = 0, lent = null;
     turn.append(A.e);

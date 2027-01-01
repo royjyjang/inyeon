@@ -39,7 +39,7 @@ Expression:{love:"You flirt with words, humor and creativity. You need someone w
 Wealth:{love:"You are attentive and generous, and you like to provide and plan dates properly.",money:"You have a natural nose for money and deals. Keep a system, because what comes in fast can leave fast.",work:"Business, sales, trading and managing resources suit you. You like seeing results in numbers."},
 Power:{love:"You value commitment and reputation. You're drawn to people who have their life together.",money:"Steady income suits you better than gambling: salary, promotion, status. Your money grows with your title.",work:"Structured places reward you: companies, public service, law, management. You rise through responsibility."},
 Resource:{love:"You need emotional safety and someone who listens. You give care and expect loyalty.",money:"Money follows learning for you: certificates, skills, property and long-term holding beat quick wins.",work:"Research, education, healing, writing and advisory roles fit. You do your best work with time to think."}};
-const YEAR27={fav:{Peers:"2027 brings your own kind of energy back to you: new friends, rivals and collaborators. Good for teaming up; keep shared money on paper.",Expression:"2027 asks you to show your work. Creative launches, side projects, content and speaking up all go further than usual.",Wealth:"2027 puts money and opportunity on the table. A good year to negotiate, invest in yourself and build income streams.",Power:"2027 is a year of responsibility and recognition. Promotions, commitments and bigger roles arrive; pace yourself.",Resource:"2027 is a year with people behind you: teachers, helpers, papers that finally go through. Start things with help, not alone."},
+const YEAR27={fav:{Peers:"2027 brings your own kind of energy back to you: new friends, rivals and collaborators. Good for teaming up; keep shared money on paper.",Expression:"2027 asks you to show your work. Creative launches, side projects, content and speaking up all go further than usual.",Wealth:"2027 puts money and opportunity on the table. A good year to negotiate, to learn something that pays and to charge properly.",Power:"2027 is a year of responsibility and recognition. Promotions, commitments and bigger roles arrive; pace yourself.",Resource:"2027 is a year with people behind you: teachers, helpers, good advice. Start things with help, not alone."},
 hard:{Peers:"2027 fills the room with people like you. Good company, crowded prizes. Choose your team early, and keep shared money on paper.",Expression:"2027 asks a lot of you: ideas, favors, words. Give one project your best instead of giving a little to everyone.",Wealth:"2027 puts money on the table, and some of it has strings. Slow down before you sign, and check every deal twice.",Power:"2027 is a year of responsibility. More eyes, more rules, more weight. Pace yourself and lean on your people.",Resource:"2027 is a slow, thoughtful year. Study, rest and home go well. Just don't wait for the perfect plan: one small step a day."}};
 const UNDER27={Peers:"there's company: friends and rivals who want the same things",Expression:"there's a push to make things and say things",Wealth:"there's money and practical work",Power:"there's duty: deadlines, rules, someone to answer to",Resource:"there's rest, learning and people who look after you"};
 const DYT={Peers:"independence, friends and self-reliance",Expression:"creativity, freedom and showing your talent",Wealth:"money, deals and building assets",Power:"career, status and commitment",Resource:"learning, support and inner growth"};
@@ -91,24 +91,32 @@ const tot=Object.values(cnt).reduce((a,b)=>a+b,0),mx=Math.max(...Object.values(c
 $("bars").innerHTML=EL.map(k=>`<div class="bar ${k}"><span>${ELH[k]} ${k}</span><i style="width:${cnt[k]/mx*100}%;opacity:${cnt[k]?1:.15};min-width:4px"></i><span>${cnt[k]}</span></div>`).join("");
 const ds=P.day[0],dme=sEi(ds);
 const g=[0,0,0,0,0];let sup=0,all=0;
-const gw=[0,0,0,0,0];const HID=[[9],[5,9,7],[0,2,4],[1],[4,1,9],[2,6,4],[3,5],[5,3,1],[6,8,4],[7],[4,7,3],[8,0]],HW=[[1],[.7,.3],[.6,.25,.15]];
-cols.forEach(([lab,p])=>{if(!p)return;if(lab!=="Day"){const gi=grp(ds,p[0]);g[gi]++;gw[gi]+=1;all+=1;if(gi===0||gi===4)sup+=1}
-const pw=lab==="Month"?3:lab==="Day"?1.5:1,hs=HID[p[1]];g[grp(ds,BMAIN[p[1]])]++;hs.forEach((st,k)=>{const w=pw*HW[hs.length-1][k],gi=grp(ds,st);all+=w;gw[gi]+=w;if(gi===0||gi===4)sup+=w})});
-const mb=P.month[1],ratio=sup/all,strong=ratio>=0.5;
-const order=strong?[2,1,3]:[4,0];let useEl=EL[(dme+order.map(o=>o).sort((a,b)=>cnt[EL[(dme+a)%5]]-cnt[EL[(dme+b)%5]])[0])%5];
+/* whole numbers, so that exactly half is exactly half: a letter you can see weighs 40, the letters inside an animal share 40 in the year and the hour, 60 in the day and 120 in the month */
+const gw=[0,0,0,0,0];const HID=[[9],[5,9,7],[0,2,4],[1],[4,1,9],[2,6,4],[3,5],[5,3,1],[6,8,4],[7],[4,7,3],[8,0]],HW=[[20],[14,6],[12,5,3]];
+cols.forEach(([lab,p])=>{if(!p)return;if(lab!=="Day"){const gi=grp(ds,p[0]);g[gi]++;gw[gi]+=40;all+=40;if(gi===0||gi===4)sup+=40}
+const pw=lab==="Month"?6:lab==="Day"?3:2,hs=HID[p[1]];g[grp(ds,BMAIN[p[1]])]++;hs.forEach((st,k)=>{const w=pw*HW[hs.length-1][k],gi=grp(ds,st);all+=w;gw[gi]+=w;if(gi===0||gi===4)sup+=w})});
+const mb=P.month[1],ratio=sup/all,strong=2*sup>=all,half=2*sup===all; /* exactly half counts as big (Roy, 2026-12-31), and the customer is told */
+const byNeed=o=>EL[(dme+o.sort((a,b)=>cnt[EL[(dme+a)%5]]-cnt[EL[(dme+b)%5]])[0])%5];let useEl=byNeed(strong?[2,1,3]:[4,0]),other=half?byNeed([4,0]):"";
 const season=[11,0,1].includes(mb)?"winter":[5,6,7].includes(mb)?"summer":null;let why="";
-if(season==="winter"&&cnt.Fire<=1){useEl="Fire";why="You were born in the cold season and your chart has little Fire, so warmth comes first. "}
-else if(season==="summer"&&cnt.Water<=1){useEl="Water";why="You were born in the hot season and your chart has little Water, so cooling comes first. "}
+if(season==="winter"&&cnt.Fire<=1){useEl="Fire";other="";why="You were born in the cold season and your chart has little Fire, so warmth comes first. "}
+else if(season==="summer"&&cnt.Water<=1){useEl="Water";other="";why="You were born in the hot season and your chart has little Water, so cooling comes first. "}
 else why=`Your battery is ${strong?"big: at least half":"on the small side: less than half"} of your chart feeds your own element. `;
 // 격국 (month pillar pattern) and 종격 (follow patterns)
 const tg=st=>grp(ds,st)*2+(st%2===ds%2?0:1);const vis=[P.year[0],P.month[0],P.hour?P.hour[0]:null].filter(x=>x!=null);
 const mh=HID[mb],tou=mh.find(st=>vis.includes(st)&&grp(ds,st)!==0);const gst=tou??mh[0];let gk=tg(gst);
 const YR={0:3,2:6,4:6,6:9,8:0};let geok=["The Self-made pattern","The Blade pattern","The Gourmet pattern","The Genius-Rebel pattern","The Dealmaker pattern","The Builder pattern","The Warrior pattern","The Officer pattern","The Mystic pattern","The Scholar pattern"][gk];
 if(gk<2)geok=YR[ds]===mb?"The Blade pattern":"The Self-made pattern";
+const byPlace=[P.month&&BMAIN[P.month[1]],BMAIN[P.day[1]],P.month&&P.month[0],P.hour&&BMAIN[P.hour[1]],P.hour&&P.hour[0],BMAIN[P.year[1]],P.year[0]].map(st=>st==null?-1:grp(ds,st));let mates=[];
 const rooted=cols.some(([lab,p])=>p&&HID[p[1]].some(st=>grp(ds,st)===0));let jong=null;
-if(ratio>=0.8&&gw[3]<0.5){jong="The One-Force pattern";useEl=EL[dme];why="Your chart is almost all one force, which is rare, so we lean into it instead of fighting it. "}
-else if(ratio<=0.22&&!rooted){const k=[1,2,3].sort((a,b)=>gw[b]-gw[a])[0];jong=["","The Follow-Your-Talent pattern","The Follow-the-Money pattern","The Follow-the-Power pattern"][k];useEl=EL[(dme+k)%5];why="Your chart leans on others almost completely, which is rare. You win by going with its strongest force, not by resisting it. "}
+if(10*sup>=8*all&&gw[3]<20){jong="The One-Force pattern";useEl=EL[dme];why="Your chart is almost all one force, which is rare, so we lean into it instead of fighting it. "}
+/* two or three that are exactly level: Wealth, if it's one of them, because it stands between the other two and lets one feed the next. Expression and Power alone: the place goes by, as below. mates: the elements it could have been just as well */
+else if(100*sup<=22*all&&!rooted){const kt=Math.max(gw[1],gw[2],gw[3]),kl=[1,2,3].filter(i=>gw[i]===kt),k=kl.includes(2)?2:byPlace.find(i=>kl.includes(i))||kl[0];mates=kl.filter(i=>i!==k).map(i=>EL[(dme+i)%5]);jong=["","The Follow-Your-Talent pattern","The Follow-the-Money pattern","The Follow-the-Power pattern"][k];useEl=EL[(dme+k)%5];why="Your chart leans on others almost completely, which is rare. You win by going with its strongest force, not by resisting it. "}
 window.__GEOK={geok,jong,gk,ratio};
+/* until January 2027 these sums ran in fractions, and a few charts that are exactly on the line fell on the other side of it. A reading bought then goes on showing what it was bought with */
+const before=(()=>{let s=0,a=0;const w=[0,0,0,0,0],X=[[1],[.7,.3],[.6,.25,.15]],add=(i,v)=>{a+=v;w[i]+=v;if(i===0||i===4)s+=v};
+cols.forEach(([lab,p])=>{if(!p)return;if(lab!=="Day")add(grp(ds,p[0]),1);const pw=lab==="Month"?3:lab==="Day"?1.5:1,hs=HID[p[1]];hs.forEach((st,k)=>add(grp(ds,st),pw*X[hs.length-1][k]))});
+const q=s/a,big=q>=0.5;let e=EL[(dme+(big?[2,1,3]:[4,0]).sort((a,b)=>cnt[EL[(dme+a)%5]]-cnt[EL[(dme+b)%5]])[0])%5];if(season==="winter"&&cnt.Fire<=1)e="Fire";else if(season==="summer"&&cnt.Water<=1)e="Water";
+if(q>=0.8&&w[3]<0.5)e=EL[dme];else if(q<=0.22&&!rooted)e=EL[(dme+[1,2,3].sort((a,b)=>w[b]-w[a])[0])%5];return {strong:big,useEl:e,dom:GROUPS[[0,1,2,3,4].sort((a,b)=>g[b]-g[a]||w[b]-w[a]||a-b)[0]]}})();
 /* everything that shares the first or the last place is named, so a tie never reads as a contradiction */
 const AND=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1],mostEl=EL.filter(e=>cnt[e]===mx),leastEl=EL.filter(e=>cnt[e]===Math.min(...Object.values(cnt)));
 $("balnote").textContent=`Your birthday gives ${tot} letters. ${mostEl.length>4?"All five elements are even.":`Most: ${AND(mostEl)}. Least: ${AND(leastEl)}.`} ${why}${useEl} is the element that balances you best.${P.solar?` Read at true solar time ${P.solar}.`:""}`;
@@ -116,7 +124,10 @@ const dm=DM[ds],el=sEl(ds);
 const btype=`${dm[0].replace("The ","")} ${ANI[P.day[1]]}`,bnum=(()=>{for(let i=0;i<60;i++)if(i%10===ds&&i%12===P.day[1])return i+1})();
 $("headline").innerHTML=`Your Korean Birth Type: <span style="color:var(--red)">The ${esc(btype)}</span><small style="display:block;font-size:15px;font-weight:400;margin-top:6px">Type ${bnum} of 60 · ${dm[1]} ${STEMS[ds]}${BR[P.day[1]]} (${SR[ds]}-${BRR[P.day[1]]})</small>`;
 $("dm").innerHTML=`<b class="${el}">${dm[0]}</b><p>${strong?"You run on a big battery, so you work best when you spend that energy outward: on people, projects and money.":"Your battery is on the small side, so you do best with support around you: mentors, good friends and enough rest."} The ${ANI[P.day[1]]} is the animal of your birth day${P.day[1]===P.year[1]?", and of your birth year too":`. The animal of your birth year is the ${ANI[P.year[1]]}`}.</p>`;
-const gmax=Math.max(...g,1),/* two forces with the same number of letters: the birth month decides, as it does in every Korean manual */dom=GROUPS[[0,1,2,3,4].sort((a,b)=>g[b]-g[a]||gw[b]-gw[a]||a-b)[0]],lack=GROUPS[g.indexOf(Math.min(...g))];
+/* the loudest force: the most letters, and of those that have as many the one that weighs more, with the birth month counted. Forces that are the same in both are level, and all of them are kept (forces).
+   One of them has to go first on a card, and there the place goes by: the letter of the birth month, then the day, the stem of the month, the hour, the year. even: as many letters, whatever they weigh */
+const even=[0,1,2,3,4].filter(i=>g[i]===Math.max(...g)).sort((a,b)=>gw[b]-gw[a]||byPlace.indexOf(a)-byPlace.indexOf(b)),forces=even.filter(i=>gw[i]===gw[even[0]]).map(i=>GROUPS[i]);
+const gmax=Math.max(...g,1),dom=forces[0],tipped=forces.length<2?"":["month","day","month","hour","hour","year","year"][byPlace.indexOf(even[0])],lack=GROUPS[g.indexOf(Math.min(...g))];
 const FN={Peers:"friends and equals",Expression:"making and showing",Wealth:"money and chances",Power:"duty and status",Resource:"learning and support"};
 $("tg").innerHTML=GROUPS.map((n,i)=>`<div class="bar"><span>${n}<small>${FN[n]}</small></span><i style="width:${g[i]/gmax*100}%;opacity:${g[i]?1:.15};min-width:4px;color:var(--red)"></i><span>${g[i]}</span></div>`).join("");
 const gHi=GROUPS.filter((n,i)=>g[i]===Math.max(...g)),gLo=GROUPS.filter((n,i)=>g[i]===Math.min(...g)),FL=L=>AND(L.map(n=>({Peers:"friends",Expression:"making things",Wealth:"money",Power:"duty",Resource:"learning"})[n]));
@@ -139,7 +150,7 @@ const L=LUCK[useEl],mt=MATCH[P.year[1]];
 $("lucky").innerHTML=`<div><b>Lucky color</b><span><i class="sw" style="background:${L[3]}"></i>${L[0]}</span></div><div><b>Lucky numbers</b><span>${L[1]}</span></div><div><b>Lucky direction</b><span>${L[2]}</span></div><div><b>Best-match signs <small>by birth year</small></b><span>${mt.slice(0,2).map(i=>ANI[i]).join(", ")}, ${ANI[mt[2]]}</span></div>`;
 const t=TAL[useEl];
 
-if($("pcNum"))$("pcNum").textContent=`No.${String(bnum).padStart(2,"0")} · ${btype}`;window.__R={P,ds,useEl,dom,y,gd,utc,dm,mt,el,btype,bnum,tal:t,strong,bal:`${TALW[useEl]} It's the element your chart needs most.`};document.dispatchEvent(new Event("saju"));
+if($("pcNum"))$("pcNum").textContent=`No.${String(bnum).padStart(2,"0")} · ${btype}`;window.__R={P,ds,useEl,dom,forces,even:even.map(i=>GROUPS[i]),mates,tipped,half,other,before,y,gd,utc,dm,mt,el,btype,bnum,mark:[...v].reduce((a,c)=>(a*31+c.charCodeAt(0))%997,7)%97,tal:t,strong,bal:`${TALW[useEl]} It's the element your chart needs most.`};document.dispatchEvent(new Event("saju"));
 lastText=`My Korean birth type is the ${btype}. ${window.__SAY?`"${window.__SAY(window.__R)[0]}" `:""}Find yours free at https://inyeonseoul.com`;
 ["out","out3","out4","out5","matchS","out2","menu"].forEach(i=>$(i).hidden=false);$("out").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
 });
@@ -226,7 +237,7 @@ var TYPE=[
  ["You see the loose screw first", "Your hands are worth money and you give them away. Next time say “I can fix that,” and then the price", "First you fix their shelf, then them", "Some of them weren’t broken. Ask if they want help or company"],
  ["Loyal first, polite second", "You’d drive four hours for a friend, and you know who wouldn’t. Let one old case close this year", "You pick a person and that’s that", "You defend them to everyone, even when they’re wrong. Tell them later, in the car"],
  ["Easygoing, with a list", "You’re quick, you’re funny and you know what looks right. Send people the list. It saves everyone time", "You want to be chosen, and told so", "Not once. Regularly, in words, with examples. That’s a fair thing to ask for"],
- ["You know more than you let on", "You see the whole board and move one piece. Pick a game that’s big enough for you", "They never know what you know", "You solve it alone and tell them afterwards. Tell them while it’s still a problem"],
+ ["You know more than you let on", "You see the whole board and move one piece. Pick a game that’s big enough for you", "They never know what you know", "You solve it alone and tell them afterward. Tell them while it’s still a problem"],
  ["You get through it and mention it later", "Patience is how you win. Next time, tell a friend while it’s still hard. They’d have come over", "You let them in after the storm", "By then it’s a funny story. Let one person see you on the bad day itself"],
  ["You’d rather do it than explain it", "You’re faster alone, up to a certain size. The big things need a second pair of hands", "You don’t need them, you want them", "Say that exact sentence. They’ve been wondering which one it is"],
  ["You say no without saying no", "You’re gentle and you don’t break. Say the no in words for once. It takes four seconds", "You say “I don’t mind,” and you mind", "They aren’t ignoring you, they believed you. Try “I’d like the other one”"],
@@ -297,7 +308,7 @@ var YEAR=[["2027 is a Fire year and you run on Fire, too, so your kind of people
  ["Fire is what you make and say. Things you’ve kept in a drawer get an audience this year","Fire is what you make and say, and everybody asks for some. Give one project your best instead of giving a little to everyone"],
  ["Fire is money and results for you. Deals come closer, and what you ask for gets a real answer","Fire is money and results for you, and not all of it comes free. Slow down before you sign"],
  ["Fire is duty and rank for you. More eyes are on you, and they like what they see","Fire is duty and rank for you. More eyes, more rules, more weight, so pick what you carry"],
- ["Fire feeds you. Teachers, helpers and papers that finally go through: start things with help, not alone","Fire feeds you more than you need. Study, rest and home go well, and the perfect plan can wait"]];
+ ["Fire feeds you. Teachers, helpers and good advice: start things with help, not alone","Fire feeds you more than you need. Study, rest and home go well, and the perfect plan can wait"]];
 window.__LONG={
  year:function(r){return YEAR[window.__G(r.ds,3)][window.__FAV(r,"Fire")?0:1]},
  seat:function(r){return SEAT[r.P.day[1]]},
@@ -373,6 +384,50 @@ function use(me,who){var born=me&&me.born;if(!born)throw new Error("INYEON: this
  var c=me._;if(!c){c=calculate(born);hide(me,c)}
  if(who&&who!==(c.i.who||"x")){me._as=me._as||{};if(!me._as[who])me._as[who]=calculate(Object.assign({},born,{who:who}));c=me._as[who]}
  W.__R=c.r;W.__GEOK=c.geok;W.__DY=c.dy;W.__AT=0;CUR=c.i;return c}
+/* minutes since midnight, and the way a clock says them */
+function mins(t){t=String(t).split(":");return +t[0]*60+ +t[1]}
+function clock(m){var h=Math.floor(m/60);return (h%12||12)+":"+("0"+m%60).slice(-2)+(h<12?" AM":" PM")}
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function plus(date,days){return new Date(Date.parse(date+"T00:00:00Z")+days*864e5)}
+/* the clock somebody was born by, and the sun over that place. A birth a little after midnight can still belong to the evening before, and then the day is read from there: the customer is told.
+   say is for the screen. copy has neither the date nor the time in it: a saved reading holds no birthday, and nothing that leads to one */
+function sun(i,P){if(!i.time||!P.solar)return null;var a=mins(i.time),s=mins(P.solar),by=((s-a+720)%1440+1440)%1440-720,to=a+by<0?-1:a+by>1439?1:0,on=function(k){var d=plus(i.date,k);return MONTHS[d.getUTCMonth()]+" "+d.getUTCDate()};
+ return {clock:{date:i.date,time:i.time},zone:i.tz,longitude:i.lon,sun:{date:plus(i.date,to).toISOString().slice(0,10),time:P.solar},minutes:by,moved:to!==0,where:i.lon==null?"":i.city||"",
+  say:to?"Your clock said "+clock(a)+" on "+on(0)+". By the sun it was "+(to<0?"still ":"already ")+clock(s)+" on "+on(to)+", so your day is read from "+on(to)+".":"",
+  copy:to<0?"Your clock said a little after midnight. By the sun it was still the evening before, so your day is read from there.":to>0?"Your clock said a little before midnight. By the sun it was already the next day, so your day is read from there.":""}}
+/* No birth time: what the two missing letters could change. The day is cut where something can turn, and nowhere else: by the sun at every odd hour (the letter of the hour) and at midnight (the day itself),
+   by the clock where summer time begins or ends, and at the minute the Korean month turns. Between two cuts everything stays the same, so one time from the middle of each piece stands for all of it. About fourteen pieces.
+   others: the other balancing elements and their minutes. loud: the strength or the loudest force changes somewhere. day, month: another day or month card, and when. say is one or two sentences for the free page */
+function hours(me){var i=me.born;if(i.time)return null;if(me._h)return me._h;var c=use(me),r=c.r,at=function(m){return calculate(Object.assign({},i,{time:("0"+Math.floor(m/60)).slice(-2)+":"+("0"+m%60).slice(-2)})).r},
+  by=function(x,m){return ((mins(x.P.solar)-m+720)%1440+1440)%1440-720},key=function(x){return x.P.month.join()},A=at(0),Z=at(1439),C=[0],turn=-1,
+  half=function(f){var a=0,b=1439;while(b-a>1){var m=(a+b)>>1;if(f(at(m),m))a=m;else b=m}return b},add=function(s,a,b){for(var h=0;h<24;h++)if(!h||h%2){var m=((h*60-s)%1440+1440)%1440;if(m>a&&m<b)C.push(m)}};
+ var s0=by(A,0),s1=by(Z,1439);if(s0===s1)add(s0,0,1440);else{var w=half(function(x,m){return by(x,m)===s0});C.push(w);add(s0,0,w);add(s1,w,1440)}
+ if(key(A)!==key(Z)){turn=half(function(x){return key(x)===key(A)});C.push(turn)}
+ C=C.filter(function(x,k){return C.indexOf(x)===k}).sort(function(a,b){return a-b});
+ var H1={},n=0,B1=0,F1={},loud=false,D1=0,dayOf=null,late=false;C.forEach(function(a,k){var b=k+1<C.length?C[k+1]:1440,x=at((a+b)>>1),t=b-a;
+  if(x.useEl!==r.useEl){n+=t;H1[x.useEl]=(H1[x.useEl]||0)+t}if(x.strong!==r.strong)B1+=t;if(x.forces.join()!==r.forces.join())x.forces.forEach(function(f){if(r.forces.indexOf(f)<0)F1[f]=(F1[f]||0)+t});
+  if(x.strong!==r.strong||x.dom!==r.dom)loud=true;if(x.P.day.join()!==r.P.day.join()){D1+=t;dayOf=x.P.day;late=a>720}});
+ use(me);var by2=function(M){return Object.keys(M).sort(function(a,b){return M[b]-M[a]})},E=by2(H1),day=null,month=null;
+ if(D1>4)day={now:type(r.P.day),or:type(dayOf),when:"in the "+(late?"last ":"first ")+D1+" minutes "+(late?"before":"after")+" midnight",minutes:D1};
+ if(turn>=0){var yr=A.P.year.join()!==Z.P.year.join(),q=function(x){return ANI[(yr?x.P.year:x.P.month)[1]]};month={year:yr,now:q(r),or:q(q(A)===q(r)?Z:A),when:(q(A)===q(r)?"after ":"before ")+clock(turn),at:clock(turn)}}
+ // an element that's there for a few minutes of the day doesn't stand next to one with hours of it
+ var tiny=E.length>1&&H1[E[0]]>=15?E.filter(function(e){return H1[e]<15}):[],E9=E.filter(function(e){return tiny.indexOf(e)<0}),few=tiny.length?" For "+(tiny.length>1?"a few minutes":H1[tiny[0]]===1?"one minute":H1[tiny[0]]+" minutes")+" of that day, it would be "+orr(tiny)+".":"";
+ var say="You left out your birth time, so we read six of your eight letters. "+(n===1440?"Whatever the hour, all eight letters together would give you "+orr(E9)+" as your balancing element, not "+r.useEl+"."+few:n?"For "+span(n)+", your balancing element would be "+orr(E9)+", not "+r.useEl+"."+few:"Your balancing element is "+r.useEl+" at any hour of that day.")+(loud?" The hour could still change which part of your chart is the loudest.":"");
+ var o={now:r.useEl,hours:n===1440?24:n<1380?Math.max(n?1:0,Math.round(n/60)):23,of:24,minutes:n,others:H1,battery:B1,forces:F1,loud:loud,day:day,month:month,pieces:C.length,say:say,tip:"If you can find out the time, add it before you open a reading."};Object.defineProperty(me,"_h",{value:o,configurable:true});return o}
+function orr(E){return E.length<2?E.join(""):E.slice(0,-1).join(", ")+" or "+E[E.length-1]}
+function type(p){return H.DM[p[0]][0].replace("The ","")+" "+ANI[p[1]]}
+/* minutes of a day in words */
+function span(n){var k=Math.round(n/60);return n>=1410?"almost all of that day":n<50?"less than an hour of that day":k===1?"about an hour of that day":"about "+k+" of the 24 hours of that day"}
+/* the note about a missing birth time as it was until January 2027: thirteen samples a day, and the sums in fractions. Only a reading that was bought with it still says it (words() in read.js) */
+function hours13(me){var i=me.born,at="_ho",as=function(x){return Object.assign({},x,x.before)};if(i.time)return null;if(me[at])return me[at];var c=use(me),r=as(c.r),H1={},n=0,seen=0,loud=false,by=mins(calculate(Object.assign({},i,{time:"12:00"})).r.P.solar)-720;
+ [[30,1,0]].concat([1,2,3,4,5,6,7,8,9,10,11].map(function(b){return [b*120,2,b]}),[[1410,1,0]]).forEach(function(x){
+  for(var k=0,w;k<3;k++){var t=x[0]-by+[0,-60,60][k],d=Math.floor(t/1440),m=t-d*1440;w=as(calculate(Object.assign({},i,{date:plus(i.date,d).toISOString().slice(0,10),time:("0"+Math.floor(m/60)).slice(-2)+":"+("0"+m%60).slice(-2)})).r);
+   if(w.P.day.join()===r.P.day.join()&&w.P.hour[1]===x[2]){seen+=x[1];if(w.useEl!==r.useEl){n+=x[1];H1[w.useEl]=(H1[w.useEl]||0)+x[1]}else if(w.dom!==r.dom||w.strong!==r.strong)loud=true;break}}});
+ /* by the sun the first minutes after midnight (or the last ones before it) belong to the neighboring day. If they'd change the element, "at any hour" would be wrong */
+ var edge=Math.round(Math.abs(by)),near="";if(edge>4){for(var q=0;q<edge&&!near;q+=5){var g=by<0?q:1439-q;if(as(calculate(Object.assign({},i,{time:("0"+Math.floor(g/60)).slice(-2)+":"+("0"+g%60).slice(-2)})).r).useEl!==r.useEl)near=by<0?"in the first "+edge+" minutes after midnight, which still belong to the day before by the sun":"in the last "+edge+" minutes before midnight, which already belong to the next day by the sun"}}
+ use(me);var E=Object.keys(H1).sort(function(a,b){return H1[b]-H1[a]}),or=E.length<2?E.join(""):E.slice(0,-1).join(", ")+" or "+E[E.length-1],
+  say="You left out your birth time, so we read six of your eight letters. "+(seen<24?"The hour adds the other two, and it can change your balancing element.":n===24?"Whatever the hour, all eight letters together would give you "+or+" as your balancing element, not "+r.useEl+".":n?"For "+n+" of the 24 hours of that day, your balancing element would be "+or+", not "+r.useEl+".":"Your balancing element is "+r.useEl+" at "+(near?"almost ":"")+"any hour of that day."+(near?" Only "+near+", could it be another one.":"")+(loud?" The hour could still change which part of your chart is the loudest.":""));
+ var o={now:r.useEl,hours:seen<24?null:n,of:24,others:H1,loud:loud,say:say,tip:"If you can find out the time, add it before you open a reading."};Object.defineProperty(me,at,{value:o,configurable:true});return o}
 function hide(me,c){Object.defineProperty(me,"_",{value:c,configurable:true});Object.defineProperty(me,"_as",{value:{},writable:true,configurable:true})}
 function foil(P){var k=W.__FOIL(P),f=k&&W.__FOILINFO[k];return k?{key:k,rank:f[0],title:f[1],oneIn:W.__ODDS(k,P),text:f[3]}:null}
 /* two of the sixty names mean something else in everyday Korean. The note stands small, only with these two cards */
@@ -386,7 +441,7 @@ function born(i){var e=wrong(i);if(e)return {error:e};
  [P.year,P.month,P.day,P.hour].forEach(function(p){if(p){n[H.sEl(p[0])]++;n[H.bEl(p[1])]++}});
  Object.assign(me,{more:[say[1],say[2]],about:{title:ty[0],text:ty[1]},inLove:{title:ty[2],text:ty[3]},fallsFor:W.__LONG.seat(r),year:W.__LONG.year(r),
   pillars:[pillar(P.year,"Year"),pillar(P.month,"Month"),pillar(P.day,"Day"),pillar(P.hour,"Hour")],yearAnimal:ANI[P.year[1]],
-  needs:r.useEl,battery:r.strong?"big":"small",force:r.dom,counts:n,foil:foil(P),sunTime:P.solar||"",age:c.dy.age,born:i});
+  needs:r.useEl,battery:r.strong?"big":"small",half:r.half,force:r.dom,forces:r.forces.slice(),even:r.even.slice(),counts:n,foil:foil(P),sunTime:P.solar||"",sun:sun(i,P),age:c.dy.age,born:i});
  hide(me,c);return me}
 /* the last birthday typed on this phone: gone with the tab, unless they asked us to remember it. Same places and names as on the old site, so nobody who was remembered is forgotten */
 function store(me){var i=me.born;BOX.set("saju-in",JSON.stringify({bd:i.date,bt:i.time||"12:00",nt:!i.time,tz:i.tz,gd:i.who}));BOX.set("inyeon-gd",i.who);
@@ -404,12 +459,12 @@ const rank=(D,q)=>{const al=Object.keys(ALIAS).filter(k=>k.startsWith(q)||(q.sta
 function cities(text){var q=fold(String(text||"").trim());if(q.length<2)return Promise.resolve([]);
  CITY=CITY||fetch(API.citiesUrl).then(function(r){return r.json()}).then(function(j){return j.c.map(function(c){return {n:c[0],co:c[1],pr:c[2],lon:c[3],tz:j.tz[c[4]],k:fold(c[0])}})}).catch(function(){CITY=null;return []});
  return CITY.then(function(D){return rank(D,q).map(function(c){return {label:c.n+(c.pr?", "+c.pr:"")+", "+c.co,city:c.n+(c.pr?", "+c.pr:"")+", "+c.co,tz:c.tz,lon:c.lon}})})}
-var part2,API={version:"928e3df0",citiesUrl:"cities.json",born:born,character:function(no){return character(no)},today:today,cities:cities,
+var part2,API={version:"8f88f854",citiesUrl:"cities.json",born:born,character:function(no){return character(no)},today:today,cities:cities,
  store:store,last:last,remember:function(on){return BOX.keep(!!on)},remembered:function(){return BOX.kept()},forget:function(){BOX.wipe()},hit:function(n){HIT(n)},
  /* part 2 with the gate, the readings and the payment: put both scripts in the page with defer, or call load() when the first screen stands */
  ready:new Promise(function(ok){part2=ok}),
  load:function(url){if(!API.ask&&!API._asked){API._asked=1;var s=root.document.createElement("script");s.src=url||"inyeon-read.js";s.onerror=function(){API._asked=0;s.remove()};root.document.head.appendChild(s)}return API.ready},
- _:function(f){f({W:W,DOC:DOC,BOX:BOX,HIT:HIT,H:H,ANI:ANI,API:API,use:use,plain:plain,pillar:pillar,foil:foil,character:character,inside:inside,root:root});part2(API)}};
+ _:function(f){f({hours:hours,hours13:hours13,orr:orr,span:span,W:W,DOC:DOC,BOX:BOX,HIT:HIT,H:H,ANI:ANI,API:API,use:use,plain:plain,pillar:pillar,foil:foil,character:character,inside:inside,root:root});part2(API)}};
 Object.defineProperty(API,"_",{enumerable:false});
 root.INYEON=API;if(typeof module!=="undefined"&&module.exports)module.exports=API;
 })(typeof window!=="undefined"?window:globalThis);
